@@ -1537,6 +1537,22 @@
       return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
     }
 
+    async function fetchAllFirestoreDocs(collectionName, pageSize = 300) {
+      const allDocs = [];
+      let pageToken = '';
+      do {
+        const url = `${FIRESTORE_BASE}/${collectionName}?pageSize=${pageSize}${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}`;
+        const res = await fetch(url);
+        if (!res.ok) break;
+        const json = await res.json();
+        if (Array.isArray(json.documents)) {
+          allDocs.push(...json.documents);
+        }
+        pageToken = json.nextPageToken || '';
+      } while (pageToken);
+      return allDocs;
+    }
+
     async function fetchAnalytics() {
       const refreshBtn = document.getElementById('refreshBtn');
       if (refreshBtn) refreshBtn.style.opacity = '0.5';
@@ -1545,15 +1561,15 @@
         const now = new Date();
         const todayUtcStr = now.toISOString().slice(0, 10);
 
-        // Fetch daily stats, user sessions, and feature counters directly from Firestore in parallel (0 Cloud Run cost!)
-        const [dailyRes, usersRes, featRes] = await Promise.all([
-          fetch(`${FIRESTORE_BASE}/daily_stats?pageSize=50`),
-          fetch(`${FIRESTORE_BASE}/user_sessions?pageSize=100`),
+        // Fetch all daily stats, user sessions, and feature counters directly from Firestore in parallel (0 Cloud Run cost!)
+        const [dailyDocs, userDocs, featRes] = await Promise.all([
+          fetchAllFirestoreDocs('daily_stats', 300),
+          fetchAllFirestoreDocs('user_sessions', 300),
           fetch(`${FIRESTORE_BASE}/system_stats/features`)
         ]);
 
-        const dailyData = dailyRes.ok ? await dailyRes.json() : {};
-        const usersData = usersRes.ok ? await usersRes.json() : {};
+        const dailyData = { documents: dailyDocs };
+        const usersData = { documents: userDocs };
         const featData = featRes.ok ? await featRes.json() : {};
 
         // 1. Process user sessions
@@ -1658,6 +1674,20 @@
             };
           }
         });
+
+        // Ensure Active Today is always computed from user_sessions even if today's daily_stats doc is missing
+        const activeUsersToday = (realUsers || []).filter(u => u.last_active && (u.last_active.startsWith(todayUtcStr) || u.last_date === todayUtcStr));
+        const activeUserIdsToday = activeUsersToday.map(u => u.user_id);
+        const existingTodayIds = dailyHistory[todayUtcStr]?.device_ids || [];
+        const combinedTodayDevices = Array.from(new Set([...existingTodayIds, ...activeUserIdsToday]));
+        todayDevices = combinedTodayDevices.length;
+        if (dailyHistory[todayUtcStr] || combinedTodayDevices.length > 0) {
+          dailyHistory[todayUtcStr] = {
+            opens: dailyHistory[todayUtcStr]?.opens ?? todayOpens,
+            unique_devices: combinedTodayDevices.length,
+            device_ids: combinedTodayDevices
+          };
+        }
 
         // Cross-check new installs against genuine first install dates (ensuring updates/reinstalls are NEVER counted)
         const genuineUsersInstalledToday = realUsers.filter(u => u.effective_install_date === todayUtcStr).length;
@@ -2448,10 +2478,12 @@
 
         const devListStr = devChips.length > 0 ? `<span style="display:inline-flex;align-items:center;gap:3px;margin:0 4px;flex-wrap:wrap;">${devChips.join('')}</span>` : '';
 
+        const isTodayPt = todayPt.dateStr === todayStr;
+        const todaySuffix = isTodayPt ? ' (Today)' : '';
         if (isDevMode) {
-          infoBox.innerHTML = `📅 <strong>${dateLabel} (Today)</strong>: <span style="color:#38bdf8;font-weight:800;">${devCount} Active Phone${devCount === 1 ? '' : 's'}</span> ${devListStr} • <span style="color:var(--text-muted);">${opensCount} opens</span>`;
+          infoBox.innerHTML = `📅 <strong>${dateLabel}${todaySuffix}</strong>: <span style="color:#38bdf8;font-weight:800;">${devCount} Active Phone${devCount === 1 ? '' : 's'}</span> ${devListStr} • <span style="color:var(--text-muted);">${opensCount} opens</span>`;
         } else {
-          infoBox.innerHTML = `📅 <strong>${dateLabel} (Today)</strong>: <span style="color:#c084fc;font-weight:800;">${opensCount} Total Opens</span> across <span style="color:#38bdf8;font-weight:700;">${devCount} phones</span> ${devListStr}`;
+          infoBox.innerHTML = `📅 <strong>${dateLabel}${todaySuffix}</strong>: <span style="color:#c084fc;font-weight:800;">${opensCount} Total Opens</span> across <span style="color:#38bdf8;font-weight:700;">${devCount} phones</span> ${devListStr}`;
         }
       }
 
