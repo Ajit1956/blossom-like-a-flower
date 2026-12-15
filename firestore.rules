@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Flower catalog - public read only
+    match /flower_master_database/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // Analytics: user sessions
+    match /user_sessions/{userId} {
+      allow read, write: if true;
+    }
+    // Analytics: daily statistics
+    match /daily_stats/{date} {
+      allow read, write: if true;
+    }
+    // Analytics: system stats (feature counters)
+    match /system_stats/{stat} {
+      allow read, write: if true;
+    }
+  }
+}

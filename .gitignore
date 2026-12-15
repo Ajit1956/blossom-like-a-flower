@@ -6,4 +6,15 @@ run-build.js
 .env*.local
 .env.local
 .gradle/
-
+android/app/build/
+android/app/.cxx/
+android/build/
+android/.gradle/
+ios/build/
+ios/Pods/
+scratch/
+scripts/
+*.apk
+*.docx
+~$*
+android/.kotlin/

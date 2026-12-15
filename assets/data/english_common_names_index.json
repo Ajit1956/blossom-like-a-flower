@@ -1,42 +1,10 @@
 {
   "total_flowers": 907,
-  "indexed_flowers_count": 531,
-  "total_distinct_names": 497,
+  "indexed_flowers_count": 610,
+  "total_distinct_names": 666,
   "names": [
-    "(subfamily Caesalpinioideae",
-    "(subfamily Caesalpinioideae)",
-    "(subfamily Caesalpinioideae) Asoka",
-    "(subfamily Caesalpinioideae) Barbados pride",
-    "(subfamily Caesalpinioideae) Butterfly tree",
-    "(subfamily Caesalpinioideae) Divi-divi",
-    "(subfamily Caesalpinioideae) Flamboyant",
-    "(subfamily Caesalpinioideae) Golden-shower tree",
-    "(subfamily Caesalpinioideae) Logwood",
-    "(subfamily Caesalpinioideae) Seven golden candlesticks",
-    "(subfamily Caesalpinioideae) St",
-    "(subfamily Mimosoideae)",
-    "(subfamily Mimosoideae) Black wattle",
-    "(subfamily Mimosoideae) Honey mesquite",
-    "(subfamily Mimosoideae) Lead tree",
-    "(subfamily Mimosoideae) Mimosa bush",
-    "(subfamily Mimosoideae) Mungo tree",
-    "(subfamily Mimosoideae) Powderpuff tree",
-    "(subfamily Mimosoideae) Rain tree",
-    "(subfamily Mimosoideae) Red powderpuff",
-    "(subfamily Mimosoideae) Sensitive plant",
-    "(subfamily Papilionoideae)",
-    "(subfamily Papilionoideae) Blue pea",
-    "(subfamily Papilionoideae) Chinese wisteria",
-    "(subfamily Papilionoideae) Clover",
-    "(subfamily Papilionoideae) Common broom",
-    "(subfamily Papilionoideae) Common laburnum",
-    "(subfamily Papilionoideae) Flame of the forest",
-    "(subfamily Papilionoideae) Garden lupine",
-    "(subfamily Papilionoideae) Madre de cacao",
-    "(subfamily Papilionoideae) Moreton Bay chestnut",
-    "(subfamily Papilionoideae) Rattlebox",
-    "(subfamily Papilionoideae) Sun hemp",
-    "(subfamily Papilionoideae) Sweet pea",
+    "Acerola",
+    "Aerva",
     "African daisy",
     "African iris",
     "African marigold",
@@ -45,12 +13,19 @@
     "Alexandrian laurel",
     "Alpine violet",
     "Amaryllis",
+    "Amazon lily",
     "Angel's trumpet",
+    "Angelonia",
+    "Annatto",
     "Annual phlox",
+    "Arabian jasmine",
     "Areca nut palm",
+    "Asoka",
+    "Asparagus",
     "Aubergine",
     "Australian bottle plant",
     "Australian chestnut",
+    "Australian gold vine",
     "Australian gum",
     "Awl tree",
     "Azalea",
@@ -58,27 +33,42 @@
     "Baby orchid",
     "Baby's breath",
     "Bachelor's button",
+    "Badminton ball tree",
+    "Bael",
+    "Balsam",
+    "Barbados cherry",
     "Barbados lily",
+    "Barbados pride",
     "Barberton daisy",
+    "Barleria",
     "Beauty of the night",
     "Begonia",
     "Bejuco de ajo",
+    "Bengal quince",
     "Betel palm",
     "Betel-nut-palm",
     "Big marigold",
     "Bird of paradise",
     "Bird's-eye bush",
+    "Bitter gourd",
+    "Bitter melon",
     "Bitterwood",
     "Black bean",
+    "Black musli",
+    "Black wattle",
     "Black-eyed Susan vine",
     "Blade apple",
     "Blanket flower",
     "Bleeding heart",
     "Blood flower",
     "Blood lily",
+    "Blue pea",
     "Blue potato bush",
     "Blue sage",
     "Blue snakeweed",
+    "Blue vanda orchid",
+    "Blue-bottle",
+    "Bluemink",
     "Bluewings",
     "Boat lily",
     "Bottlebrush",
@@ -93,12 +83,20 @@
     "Brinjal",
     "Brisbane lily",
     "Broad path",
+    "Bull bay",
+    "Bullet wood",
+    "Burflower-tree",
     "Burning bush",
     "Bush violet",
+    "Busy Lizzie",
+    "Buttercup tree",
     "Butterfly bush",
     "Butterfly orchid",
+    "Butterfly tree",
+    "Cabbage palm",
     "Cactus",
     "Calabur",
+    "Calendula",
     "Calico flower",
     "Caltrop",
     "Campeachy",
@@ -107,14 +105,17 @@
     "Cannonball tree",
     "Canterbury bells",
     "Cape leadwort",
+    "Caper bush",
     "Caper tree",
     "Capsicum",
     "Carambola tree",
     "Caricature plant",
     "Carnation",
     "Cat's claw",
+    "Cat's claw vine",
     "Cat's whiskers",
     "Catechu",
+    "Cattleya orchid",
     "Cayenne jasmine",
     "Cayenne pepper",
     "Chaff-flower",
@@ -124,6 +125,7 @@
     "Cherry-pie",
     "Chili pepper",
     "China aster",
+    "Chinese forget-me-not",
     "Chinese forget-me-not 'my sky blue five-lobed salverform flowers in terminal cymes",
     "Chinese hibiscus",
     "Chinese lantern",
@@ -131,19 +133,25 @@
     "Chinese parsley",
     "Chinese rice flower",
     "Chinese spinach",
-    "Chinese-lantern",
+    "Chinese violet",
+    "Chinese wisteria",
     "Christ thorn",
     "Christ vine",
     "Christmas candle",
     "Chrysanthemum",
+    "Cilantro",
     "Climbing ilang-ilang",
+    "Clock vine",
+    "Cloud grass",
     "Clove pink",
+    "Clover",
     "Coconut",
     "Coffee",
     "Coleus",
     "Common allamanda",
     "Common basil",
     "Common brier",
+    "Common broom",
     "Common camellia",
     "Common cockscomb",
     "Common cockscomb Dark red floral heads",
@@ -153,12 +161,18 @@
     "Common garden verbena",
     "Common grape vine",
     "Common hyacinth",
+    "Common laburnum",
+    "Common leucas",
     "Common red ixora",
     "Common zinnia",
     "Confederate rose mallow",
+    "Conifer",
     "Copperleaf",
+    "Coral jasmine",
     "Coral plant",
+    "Coral vine",
     "Coriander",
+    "Cornflower",
     "Cotton",
     "Cotton rose",
     "Country gooseberry",
@@ -168,19 +182,29 @@
     "Crape jasmine",
     "Crape myrtle",
     "Creeping daisy",
+    "Crepe ginger",
     "Crinum lily",
+    "Crossostephium",
     "Croton",
     "Crown beauty",
+    "Crown flower",
     "Crown of thorns",
     "Cup and saucer",
     "Cup and saucer plant",
+    "Cup of gold vine",
     "Curtain creeper",
+    "Cypress vine",
     "Daffodil",
     "Dahlberg daisy",
     "Dahlia",
     "Dahlia Very large (over 16 cm",
+    "Datura",
+    "Dayflower",
+    "Dendrobium orchid",
     "Devil's weed",
     "Dhak",
+    "Dinnerplate tree",
+    "Divi-divi",
     "Dog brier",
     "Dog rose",
     "Dropseed",
@@ -189,18 +213,26 @@
     "Dutchman's pipe",
     "East Indian lotus",
     "East Indian rosebay",
+    "Easter lily cactus",
     "Easter lily vine",
     "Edelweiss",
+    "Edging lobelia",
     "Egg-plant",
+    "Eggplant",
     "Egyptian rose",
     "Egyptian star-cluster",
+    "Egyptian starcluster",
     "Elder",
     "Elderberry",
+    "Elegant clarkia",
     "Emerald fern",
     "Empress candle plant",
     "English wallflower",
+    "Epidendrum orchid",
     "Eucalyptus",
+    "Eulophia orchid",
     "European grape",
+    "Everlasting",
     "Fairy lily",
     "Fairy rose",
     "False bird of paradise",
@@ -208,46 +240,68 @@
     "Fameflower",
     "Farewell to spring",
     "Feathered amaranth",
+    "Fennel",
     "Fiddle-wood",
     "Finger-grass",
     "Fire-dragon",
     "Fire-dragon Long thin hard erect dull red catkins",
     "Firecracker flower",
+    "Five-finger morning glory",
     "Flag",
+    "Flamboyant",
     "Flame flower",
+    "Flame lily",
+    "Flame of the forest",
     "Flame tree",
     "Flame vine",
     "Flame violet",
     "Flamingo flower",
     "Fleur-de-lis",
     "Flora's paintbrush",
+    "Florist's chrysanthemum",
     "Florists' chrysanthemum",
     "Florists' gloxinia",
     "Florists' verbena",
+    "Flossflower",
     "Flower in predominantly lavender shades",
     "Flowering maple",
+    "Football lily",
     "Four-o'clock",
     "Fragrant champaca",
     "Frangipani",
     "French marigold",
+    "Fuchsia",
     "Garden balsam",
     "Garden gladiolus",
+    "Garden lupine",
+    "Garden nasturtium",
+    "Garden verbena",
     "Garlic-vine",
+    "Geiger tree",
     "Geranium",
+    "Giant milkweed",
     "Gingelly",
     "Ginger lily",
     "Globe amaranth",
     "Glory bower",
+    "Glory lily",
     "Glory tree",
+    "Glorybower",
     "Gloxinia",
     "Godetia",
     "Golden everlasting",
     "Golden fleece",
+    "Golden shower",
+    "Golden shower tree",
     "Goldenrod",
     "Good-luck plant",
     "Gout plant",
+    "Greater burnet-saxifrage",
     "Green ebony",
+    "Ground orchid",
     "Groundsel",
+    "Guava",
+    "Gulmehndi",
     "Gum tree",
     "Hawaiian good-luck plant",
     "Hawaiian hibiscus",
@@ -256,15 +310,22 @@
     "Heliotrope",
     "Henna",
     "Herald's trumpet",
+    "Hollowstem burnet saxifrage",
     "Holly",
     "Hollyhock",
+    "Holy basil",
+    "Holy mangrove",
+    "Honey mesquite",
     "Hoppers",
     "Horse-tail creeper",
+    "Hummingbird tree",
     "Hyacinth",
     "Hydrangea",
+    "Impatiens",
     "Inch plant",
     "Indian almond",
     "Indian blanket",
+    "Indian cork tree",
     "Indian cress",
     "Indian laburnum",
     "Indian laurel",
@@ -273,75 +334,114 @@
     "Indian oak",
     "Indian red water lily",
     "Indian root",
+    "Indian shot",
+    "Iris",
     "Ironbark",
     "Italian aster",
+    "Ivy",
     "Jacobs-coat",
     "Jambu mawar",
+    "Japanese cherry",
     "Japanese flowering cherry",
+    "Japanese honeysuckle",
     "Japanese snowball",
     "Jasmine",
     "Java glory bean",
     "Javanese ixora",
+    "Jerusalem thorn",
     "Jessamine",
     "Jew's apple",
     "Jewels of Opar",
     "Joseph's coat",
     "Joyweed",
     "Jungle geranium",
+    "Kadam",
     "Kaffir lily",
     "Kamani",
+    "Klip dagga",
     "Knight's star lily",
     "Knights star lily",
     "Knotted marjoram",
     "Knotweed",
+    "Kumbhi",
+    "Kurchi",
+    "Kurinji",
     "Ladies' delight",
     "Large-flowered magnolia",
+    "Larkspur",
     "Laurelwood",
+    "Lead tree",
     "Leaf cactus",
     "Leather flower",
+    "Lemon",
+    "Lemon tree",
+    "Lemongrass",
     "Life plant",
     "Lilac",
+    "Lilac tasselflower",
     "Lily of the valley",
+    "Lily thorn",
     "Ling",
+    "Lion's ear",
+    "Lip-stick tree",
+    "Little white squill",
     "Lobster claw",
+    "Logwood",
     "Love-lies-bleeding",
+    "Lupine",
     "Madagascar periwinkle",
     "Madar",
     "Madonna lily",
+    "Madre de cacao",
+    "Maiden's jealousy",
     "Malabar plum",
     "Mango",
     "Maple",
+    "Maple tree",
     "Maple-leaved bayur",
     "Margosa",
     "Marguerite",
     "Marigold",
     "Marvel of Peru",
+    "Mata Raton",
     "Matal",
     "Mealy sage",
     "Mexican bush sage",
     "Mexican shrimp plant",
     "Mexican sunflower",
+    "Midday flower",
     "Mignonette",
     "Mignonette tree",
+    "Milky way tree",
+    "Mimosa bush",
     "Mistletoe",
+    "Mogra",
     "Monkey pod",
     "Monkey-faced pansy",
     "Moon cereus",
     "Moon daisy",
+    "Moonlight cactus",
+    "Moreton Bay chestnut",
     "Morning glory",
     "Moss verbena",
+    "Moss-rose purslane",
     "Mother-in-law's tongue",
     "Mountain thistle",
     "Mournful widow",
     "Mudar",
+    "Mungo tree",
+    "Myrtle",
     "Nap at noon",
+    "Narcissus",
     "Nasturtium",
     "Native hops",
     "Neem",
     "Nepal trumpet flower",
     "Nerve plant",
     "Nicaraguan cocoa-shade",
-    "Night-blooming cereus",
+    "Night blooming cereus",
+    "Night-blooming jasmine",
+    "Night-flowering jasmine",
     "Nittu tree",
     "Old maid",
     "Oleander",
@@ -352,8 +452,10 @@
     "Oriental cherry",
     "Ox-eye daisy",
     "Oyster plant",
+    "Pagoda flower",
     "Painkiller",
     "Painted nettle",
+    "Pala indigo plant",
     "Palas",
     "Pandanus palm",
     "Pansy",
@@ -361,7 +463,10 @@
     "Paradise flower",
     "Parlor maple",
     "Passion flower",
+    "Peace lily",
     "Peacock flower",
+    "Peacock ginger",
+    "Peacock plume grass",
     "Pelican flower",
     "Peony",
     "Peregrina",
@@ -370,58 +475,97 @@
     "Petunia",
     "Philippine violet",
     "Pincushion flower",
+    "Pine",
+    "Pink kopsia",
+    "Pink lotus",
     "Pink porcelain lily",
     "Pinwheel flower",
     "Polyantha rose",
     "Pomegranate",
+    "Poppy anemone",
     "Portia tree",
+    "Pot marigold",
     "Powderpuff",
+    "Powderpuff tree",
     "Pride of India",
     "Primrose",
+    "Pseuderanthemum",
     "Pummelo",
     "Purging cassia",
     "Purple flowers",
+    "Pussy-foot",
     "Pygmy rose",
     "Pyinma",
     "Queen's crape myrtle",
+    "Quickstick",
+    "Ragwort",
+    "Rain lily",
+    "Rain tree",
     "Rainbow pink",
     "Ramona",
+    "Randia",
+    "Rangoon creeper",
+    "Rattlebox",
+    "Ravenia",
+    "Red hibiscus",
+    "Red leadwort",
+    "Red lotus",
     "Red pepper",
+    "Red powderpuff",
+    "Red silk-cotton tree",
     "Red-hot cattail",
     "Resurrection lily",
     "Rhododendron",
     "Ringworm shrub",
+    "River tamarind",
+    "Rosary pea",
     "Rose",
     "Rose apple",
+    "Rose balsam",
+    "Rose cactus",
+    "Rose moss",
+    "Rose of China",
     "Rose of-China",
-    "Rose- of-China",
-    "Rose-of-",
-    "Rose-of- China",
-    "Rose-of-China",
+    "Rose-of",
     "Rosebay",
     "Royal poinciana",
+    "Sacred basil",
     "Sacred lotus",
     "Sage",
     "Saman",
+    "Sambac jasmine",
+    "Scarlet cordia",
     "Scarlet flame bean",
+    "Scarlet mallow",
     "Scarlet orchid",
     "Scarlet sage",
     "Scotch broom",
     "Scots heather",
+    "Sea holly",
+    "Sea poison tree",
+    "Sensitive plant",
     "Sesame",
+    "Seven golden candlesticks",
     "Shaddock",
+    "Shasta daisy",
     "Shell ginger",
     "Shrimp plant",
     "Shrub verbena",
+    "Shrub vinca",
+    "Shrubby dillenia",
     "Silk-cotton tree",
+    "Silver inch plant",
     "Silver net plant",
+    "Skyblue clustervine",
     "Smartweed",
     "Snake plant",
     "Snapdragon",
     "Snapdragon Multicoloured flower",
     "Snow creeper",
     "Soap-won",
+    "Soapwort",
     "Sorrowless tree",
+    "Southern magnolia",
     "Spanish cherry",
     "Spanish flag",
     "Spicy jatropha",
@@ -432,26 +576,32 @@
     "Sprengeri",
     "Spurred snapdragon",
     "St",
+    "St. Thomas tree",
     "Star of Bethlehem",
     "Star-cluster",
     "Starfruit",
+    "Stemless carline thistle",
     "Storksbill",
     "Strawflower",
     "Stringybark",
     "Summer lilac",
     "Summer snowflake",
     "Summer torch",
+    "Sun hemp",
     "Sunflower",
     "Swallow wort",
-    "Sweet Alison",
-    "Sweet William",
     "Sweet acacia Scented wattle",
+    "Sweet Alison",
     "Sweet alyssum",
+    "Sweet fennel",
+    "Sweet indrajao",
     "Sweet marjoram",
     "Sweet pea",
     "Sweet reseda",
     "Sweet scabius",
+    "Sweet smell bush",
     "Sweet wattle",
+    "Sweet William",
     "Sword lily",
     "Tail flower",
     "Tampala",
@@ -459,22 +609,32 @@
     "Teak",
     "Temple tree",
     "Terrestrial orchid",
-    "Thomas tree",
     "Thorn",
     "Thorn apple",
+    "Thumbai",
     "Ti",
+    "Ti plant",
     "Tickweed",
     "Toadflax",
     "Transvaal daisy",
+    "Traveller's joy",
     "Tree cotton",
+    "Tree jasmine",
+    "Tree marigold",
     "Trefoil",
     "Tropical almond",
+    "Tropical hibiscus",
     "Trumpet bush",
     "Tuberose",
+    "Tulsi",
     "Turk's cap",
+    "Tuscan jasmine",
+    "Typhonium",
     "Unicorn plant",
     "Usambara violet",
+    "Vanda orchid",
     "Vasevine",
+    "Vegetable hummingbird",
     "Velvet flower",
     "Virgin's bower",
     "Wallflower",
@@ -482,19 +642,28 @@
     "Water hyacinth",
     "Water lily",
     "Wax mallow",
+    "Wax plant",
     "West Indian creeper",
     "White flower",
     "White flowers",
     "White ixora",
+    "White leadtree",
+    "White leadwort",
     "Wild ginger",
+    "Wild guava",
+    "Wild petunia",
     "Wild sage",
     "Wine grape",
     "Winter cherry",
     "Winter daffodil",
     "Wishbone flower",
     "Wooden rose",
+    "Yellow flame tree",
     "Yellow flower",
     "Yellow oleander",
+    "Yellow silk cotton",
+    "Yellow star lily",
+    "Yellow trumpet vine",
     "Youth-and-old-age",
     "Zamang",
     "Zedoary",
@@ -502,97 +671,252 @@
     "Zitherwood"
   ],
   "name_to_flower_ids": {
-    "Sacred lotus": [
-      "001",
-      "002"
+    "Acerola": [
+      "536"
     ],
-    "East Indian lotus": [
-      "001",
-      "002"
+    "Aerva": [
+      "122"
     ],
-    "Ginger lily": [
-      "003"
+    "African daisy": [
+      "280",
+      "423"
     ],
-    "Oyster plant": [
-      "004"
+    "African iris": [
+      "514"
     ],
-    "Boat lily": [
-      "004"
+    "African marigold": [
+      "398",
+      "402"
     ],
-    "Cape leadwort": [
-      "005",
-      "898"
+    "African violet": [
+      "738"
     ],
-    "Common grape vine": [
-      "006"
+    "Air plant": [
+      "861"
     ],
-    "Wine grape": [
-      "006"
+    "Alexandrian laurel": [
+      "805"
     ],
-    "European grape": [
-      "006"
+    "Alpine violet": [
+      "858"
     ],
-    "Pomegranate": [
-      "007",
-      "008",
-      "009"
+    "Amaryllis": [
+      "483",
+      "484",
+      "485",
+      "486",
+      "487",
+      "488",
+      "489",
+      "490",
+      "491"
     ],
-    "Scarlet flame bean": [
-      "011"
+    "Amazon lily": [
+      "476"
     ],
-    "Wooden rose": [
-      "012",
-      "327"
+    "Angel's trumpet": [
+      "195"
     ],
-    "Champaca": [
-      "013"
+    "Angelonia": [
+      "198"
     ],
-    "Fragrant champaca": [
-      "013"
+    "Annatto": [
+      "047"
     ],
-    "Wax mallow": [
-      "015"
+    "Annual phlox": [
+      "254",
+      "259",
+      "263"
     ],
-    "Turk's cap": [
-      "016",
-      "017"
+    "Arabian jasmine": [
+      "304"
     ],
-    "Marvel of Peru": [
-      "018",
-      "019",
-      "020",
-      "021"
+    "Areca nut palm": [
+      "785"
     ],
-    "Four-o'clock": [
-      "018",
-      "019",
-      "020",
-      "021"
+    "Asoka": [
+      "333"
     ],
-    "False jalap": [
-      "018",
-      "019",
-      "020",
-      "021"
+    "Asparagus": [
+      "425",
+      "511"
+    ],
+    "Aubergine": [
+      "409"
+    ],
+    "Australian bottle plant": [
+      "835"
+    ],
+    "Australian chestnut": [
+      "690"
+    ],
+    "Australian gold vine": [
+      "694"
+    ],
+    "Australian gum": [
+      "203"
+    ],
+    "Awl tree": [
+      "817"
+    ],
+    "Azalea": [
+      "513"
+    ],
+    "Aztec marigold": [
+      "398",
+      "402"
+    ],
+    "Baby orchid": [
+      "068"
+    ],
+    "Baby's breath": [
+      "519"
+    ],
+    "Bachelor's button": [
+      "505",
+      "507",
+      "508",
+      "509",
+      "540"
+    ],
+    "Badminton ball tree": [
+      "439"
+    ],
+    "Bael": [
+      "139"
+    ],
+    "Balsam": [
+      "357"
+    ],
+    "Barbados cherry": [
+      "536"
+    ],
+    "Barbados lily": [
+      "483",
+      "484",
+      "485",
+      "486",
+      "487",
+      "488",
+      "489",
+      "490",
+      "491"
+    ],
+    "Barbados pride": [
+      "716"
+    ],
+    "Barberton daisy": [
+      "423"
+    ],
+    "Barleria": [
+      "165"
     ],
     "Beauty of the night": [
       "018",
       "019",
       "021"
     ],
-    "Mournful widow": [
-      "022",
-      "023"
+    "Begonia": [
+      "341",
+      "342",
+      "343",
+      "344",
+      "345",
+      "346",
+      "347",
+      "348"
     ],
-    "Sweet scabius": [
-      "022",
-      "023"
+    "Bejuco de ajo": [
+      "771"
     ],
-    "Pincushion flower": [
-      "023"
+    "Bengal quince": [
+      "139"
     ],
-    "Egyptian rose": [
-      "023"
+    "Betel palm": [
+      "785"
+    ],
+    "Betel-nut-palm": [
+      "785"
+    ],
+    "Big marigold": [
+      "402"
+    ],
+    "Bird of paradise": [
+      "643"
+    ],
+    "Bird's-eye bush": [
+      "796"
+    ],
+    "Bitter gourd": [
+      "336"
+    ],
+    "Bitter melon": [
+      "336"
+    ],
+    "Bitterwood": [
+      "875"
+    ],
+    "Black bean": [
+      "690"
+    ],
+    "Black musli": [
+      "469"
+    ],
+    "Black wattle": [
+      "247"
+    ],
+    "Black-eyed Susan vine": [
+      "477"
+    ],
+    "Blade apple": [
+      "424"
+    ],
+    "Blanket flower": [
+      "051",
+      "052"
+    ],
+    "Bleeding heart": [
+      "163"
+    ],
+    "Blood flower": [
+      "687",
+      "688"
+    ],
+    "Blood lily": [
+      "637"
+    ],
+    "Blue pea": [
+      "889"
+    ],
+    "Blue potato bush": [
+      "158"
+    ],
+    "Blue sage": [
+      "679"
+    ],
+    "Blue snakeweed": [
+      "755"
+    ],
+    "Blue vanda orchid": [
+      "064"
+    ],
+    "Blue-bottle": [
+      "540"
+    ],
+    "Bluemink": [
+      "740"
+    ],
+    "Bluewings": [
+      "895"
+    ],
+    "Boat lily": [
+      "004"
+    ],
+    "Bottlebrush": [
+      "850"
+    ],
+    "Bottlebrush bush": [
+      "850"
     ],
     "Bougainvillea": [
       "024",
@@ -607,446 +931,172 @@
       "033",
       "034"
     ],
-    "Mistletoe": [
-      "035"
-    ],
-    "Chinese lantern": [
-      "036",
-      "037"
-    ],
-    "Flowering maple": [
-      "036",
-      "037"
-    ],
-    "Parlor maple": [
-      "036",
-      "037"
-    ],
-    "Indian mallow": [
-      "036",
-      "037"
-    ],
-    "Nasturtium": [
-      "039",
-      "040",
-      "042a",
-      "042b"
-    ],
-    "Indian cress": [
-      "039",
-      "040",
-      "042a",
-      "042b"
-    ],
-    "(subfamily Papilionoideae) Common laburnum": [
-      "046"
-    ],
-    "Tuberose": [
-      "049"
-    ],
-    "Indian blanket": [
-      "051",
-      "052"
-    ],
-    "Blanket flower": [
-      "052"
-    ],
-    "Dahlia Very large (over 16 cm": [
-      "053"
-    ],
-    "Orchids": [
-      "058"
-    ],
-    "Orchid": [
-      "059",
-      "060",
-      "061",
-      "062",
-      "063",
-      "067",
-      "069"
-    ],
-    "Terrestrial orchid": [
-      "067"
-    ],
-    "Scarlet orchid": [
-      "068"
-    ],
-    "Butterfly orchid": [
-      "068"
-    ],
-    "Baby orchid": [
-      "068"
-    ],
-    "Flower in predominantly lavender shades": [
-      "076"
-    ],
-    "White flower": [
-      "077",
-      "269",
-      "353"
-    ],
-    "Crape myrtle": [
-      "083"
-    ],
-    "Queen's crape myrtle": [
-      "086"
-    ],
-    "Pride of India": [
-      "086"
-    ],
-    "Pyinma": [
-      "086"
-    ],
-    "Rose": [
-      "087",
-      "089",
-      "096",
-      "104",
-      "109"
-    ],
-    "Fairy rose": [
-      "097"
-    ],
-    "Pygmy rose": [
-      "097"
-    ],
-    "Dog rose": [
-      "106"
-    ],
-    "Common brier": [
-      "106"
-    ],
-    "Dog brier": [
-      "106"
-    ],
-    "Polyantha rose": [
-      "108"
-    ],
-    "Coffee": [
-      "111"
-    ],
-    "Finger-grass": [
-      "113"
-    ],
-    "Ti": [
-      "114"
-    ],
-    "Good-luck plant": [
-      "114"
-    ],
-    "Hawaiian good-luck plant": [
-      "114"
-    ],
-    "(subfamily Papilionoideae) Garden lupine": [
-      "115"
-    ],
-    "Spider flower": [
-      "119"
-    ],
-    "Spider plant": [
-      "119"
-    ],
-    "Maple": [
-      "120"
-    ],
-    "Curtain creeper": [
-      "123"
-    ],
-    "Jungle geranium": [
-      "127"
-    ],
-    "Common red ixora": [
-      "129"
-    ],
-    "Javanese ixora": [
-      "129"
-    ],
-    "Zephyr flower": [
-      "130",
-      "131",
-      "132",
-      "133"
-    ],
-    "Fairy lily": [
-      "131"
-    ],
-    "Winter daffodil": [
-      "135"
-    ],
-    "Soap-won": [
-      "143"
-    ],
     "Bouncing Bet": [
       "143"
     ],
-    "St": [
-      "144"
+    "Bower plant": [
+      "768"
     ],
-    "Hollyhock": [
-      "145",
-      "146",
-      "147",
-      "148",
-      "149",
-      "150",
-      "151",
-      "152",
-      "153",
-      "154",
-      "155"
-    ],
-    "Blue potato bush": [
-      "158"
-    ],
-    "Farewell to spring": [
-      "161"
-    ],
-    "Godetia": [
-      "161"
-    ],
-    "Bleeding heart": [
-      "163"
-    ],
-    "Chinese forget-me-not 'my sky blue five-lobed salverform flowers in terminal cymes": [
-      "164"
-    ],
-    "Philippine violet": [
-      "168",
-      "170",
-      "766"
-    ],
-    "Garden gladiolus": [
-      "177",
-      "178",
-      "179",
-      "180",
-      "181a",
-      "181b",
-      "182",
-      "183",
-      "184",
-      "185"
-    ],
-    "Florists' gloxinia": [
-      "186",
-      "188",
-      "349"
-    ],
-    "Gloxinia": [
-      "186"
+    "Bowstring hemp": [
+      "404",
+      "655",
+      "656"
     ],
     "Brazilian gloxinia": [
       "186"
     ],
-    "Crown of thorns": [
-      "190"
+    "Bridal bouquet": [
+      "880"
     ],
-    "Christ thorn": [
-      "190"
+    "Bridal creeper": [
+      "883"
     ],
-    "Thorn apple": [
-      "191",
-      "194",
-      "312"
+    "Brinjal": [
+      "144",
+      "409"
     ],
-    "Angel's trumpet": [
-      "195"
+    "Brisbane lily": [
+      "877"
     ],
-    "Teak": [
-      "197"
+    "Broad path": [
+      "510"
     ],
-    "Indian oak": [
-      "197"
+    "Bull bay": [
+      "417"
     ],
-    "Purple flowers": [
-      "199"
+    "Bullet wood": [
+      "244"
     ],
-    "White flowers": [
-      "200"
+    "Burflower-tree": [
+      "641"
     ],
-    "Country gooseberry": [
-      "201"
+    "Burning bush": [
+      "776"
     ],
-    "Nepal trumpet flower": [
-      "202"
+    "Bush violet": [
+      "735"
     ],
-    "Herald's trumpet": [
-      "202"
+    "Busy Lizzie": [
+      "248"
     ],
-    "Easter lily vine": [
-      "202"
+    "Buttercup tree": [
+      "639"
     ],
-    "Eucalyptus": [
-      "203"
+    "Butterfly bush": [
+      "531",
+      "830"
     ],
-    "Australian gum": [
-      "203"
+    "Butterfly orchid": [
+      "068"
     ],
-    "Gum tree": [
-      "203"
+    "Butterfly tree": [
+      "743"
     ],
-    "Ironbark": [
-      "203"
+    "Cabbage palm": [
+      "114"
     ],
-    "Stringybark": [
-      "203"
+    "Cactus": [
+      "561"
     ],
-    "Pummelo": [
-      "205"
+    "Calabur": [
+      "857"
     ],
-    "Shaddock": [
-      "205"
+    "Calendula": [
+      "242"
     ],
-    "Summer torch": [
-      "206"
+    "Calico flower": [
+      "460"
     ],
-    "Common basil": [
-      "208"
+    "Caltrop": [
+      "866"
     ],
-    "Nerve plant": [
-      "212"
+    "Campeachy": [
+      "863"
     ],
-    "Silver net plant": [
-      "212"
+    "Candytuft": [
+      "318"
     ],
-    "Unicorn plant": [
-      "213"
+    "Canna lily": [
+      "078",
+      "622",
+      "623",
+      "624",
+      "626",
+      "628",
+      "629",
+      "630",
+      "631"
     ],
-    "Common foxglove": [
-      "214"
+    "Cannonball tree": [
+      "558",
+      "559"
     ],
-    "Common garden verbena": [
-      "215",
-      "217",
-      "220"
+    "Canterbury bells": [
+      "332",
+      "769"
     ],
-    "Florists' verbena": [
-      "215"
+    "Cape leadwort": [
+      "005",
+      "898"
     ],
-    "Jacobs-coat": [
-      "222",
-      "223",
-      "225"
+    "Caper bush": [
+      "124"
     ],
-    "Copperleaf": [
-      "222",
-      "223",
-      "225"
+    "Caper tree": [
+      "684"
     ],
-    "Fire-dragon": [
-      "222",
-      "223"
-    ],
-    "Chenille plant": [
-      "224"
-    ],
-    "Red-hot cattail": [
-      "224"
-    ],
-    "Fire-dragon Long thin hard erect dull red catkins": [
-      "225"
-    ],
-    "Common zinnia": [
-      "228",
-      "230",
-      "233",
-      "234",
-      "238"
-    ],
-    "Youth-and-old-age": [
-      "228",
-      "230",
-      "233",
-      "234",
-      "238"
-    ],
-    "Persian shield": [
-      "241"
-    ],
-    "Creeping daisy": [
-      "243",
-      "313"
-    ],
-    "West Indian creeper": [
-      "243"
-    ],
-    "Spanish cherry": [
-      "245"
-    ],
-    "(subfamily Caesalpinioideae)": [
-      "246",
-      "539",
-      "675",
-      "711",
-      "741",
-      "742",
-      "774",
-      "879",
-      "882"
-    ],
-    "(subfamily Mimosoideae) Black wattle": [
-      "247"
-    ],
-    "Tickweed": [
-      "249"
-    ],
-    "Crinum lily": [
-      "250",
-      "320"
-    ],
-    "Passion flower": [
-      "252",
-      "321"
-    ],
-    "Annual phlox": [
-      "259",
-      "263"
-    ],
-    "Drummond phlox": [
-      "259",
-      "263"
+    "Capsicum": [
+      "797"
     ],
     "Carambola tree": [
       "272"
     ],
-    "Starfruit": [
-      "272"
+    "Caricature plant": [
+      "788"
     ],
     "Carnation": [
       "276"
     ],
-    "Clove pink": [
-      "276"
+    "Cat's claw": [
+      "633"
     ],
-    "Rainbow pink": [
-      "277"
+    "Cat's claw vine": [
+      "633"
     ],
-    "Sweet William": [
-      "278"
+    "Cat's whiskers": [
+      "650",
+      "651"
     ],
-    "Chinese lavender": [
-      "281"
+    "Catechu": [
+      "785"
     ],
-    "Spanish flag": [
-      "282"
-    ],
-    "Madagascar periwinkle": [
-      "283",
-      "284",
-      "289"
-    ],
-    "Old maid": [
-      "283",
-      "289"
+    "Cattleya orchid": [
+      "059"
     ],
     "Cayenne jasmine": [
       "283",
       "289"
     ],
-    "Italian aster": [
-      "291",
-      "292"
+    "Cayenne pepper": [
+      "797"
+    ],
+    "Chaff-flower": [
+      "510"
+    ],
+    "Chalice vine": [
+      "421"
+    ],
+    "Champaca": [
+      "013"
+    ],
+    "Chenille plant": [
+      "224"
+    ],
+    "Cherry-pie": [
+      "733"
+    ],
+    "Chili pepper": [
+      "797"
     ],
     "China aster": [
       "293",
@@ -1055,601 +1105,11 @@
       "298",
       "300"
     ],
-    "Jasmine": [
-      "302",
-      "303"
-    ],
-    "Jessamine": [
-      "302",
-      "303"
-    ],
-    "Madonna lily": [
-      "306"
-    ],
-    "Lily of the valley": [
-      "307"
-    ],
-    "Japanese snowball": [
-      "311"
-    ],
-    "Hawthorn": [
-      "312"
-    ],
-    "Thorn": [
-      "312"
-    ],
-    "Star of Bethlehem": [
-      "314"
-    ],
-    "Nap at noon": [
-      "314"
-    ],
-    "Summer snowflake": [
-      "314"
-    ],
-    "Dropseed": [
-      "315"
-    ],
-    "Candytuft": [
-      "318"
-    ],
-    "Zedoary": [
-      "319"
-    ],
-    "Toadflax": [
-      "323"
-    ],
-    "Spurred snapdragon": [
-      "323"
-    ],
-    "Wallflower": [
-      "331"
-    ],
-    "English wallflower": [
-      "331"
-    ],
-    "Canterbury bells": [
-      "332",
-      "769"
-    ],
-    "Cup and saucer": [
-      "332"
-    ],
-    "(subfamily Caesalpinioideae) Asoka": [
-      "333"
-    ],
-    "Sorrowless tree": [
-      "333"
-    ],
-    "(subfamily Papilionoideae) Sweet pea": [
-      "334"
-    ],
-    "Sweet pea": [
-      "335"
-    ],
-    "Sweet Alison": [
-      "337"
-    ],
-    "Sweet alyssum": [
-      "337"
-    ],
-    "Holly": [
-      "338"
-    ],
-    "Mignonette": [
-      "339"
-    ],
-    "Sweet reseda": [
-      "339"
-    ],
-    "Begonia": [
-      "341",
-      "342",
-      "343",
-      "344",
-      "345",
-      "346",
-      "347",
-      "348"
-    ],
-    "Hydrangea": [
-      "354"
-    ],
-    "Sesame": [
-      "355"
-    ],
-    "Gingelly": [
-      "355"
-    ],
-    "Garden balsam": [
-      "357",
-      "358",
-      "362",
-      "363"
-    ],
-    "Java glory bean": [
-      "369"
-    ],
-    "Petunia": [
-      "373",
-      "374",
-      "375",
-      "376",
-      "377",
-      "378a",
-      "378b",
-      "381",
-      "382",
-      "385",
-      "386",
-      "387",
-      "388"
-    ],
-    "Florists' chrysanthemum": [
-      "389",
-      "390",
-      "391",
-      "392",
-      "393"
-    ],
-    "Chrysanthemum": [
-      "394"
-    ],
-    "Mignonette tree": [
-      "396"
-    ],
-    "Henna": [
-      "396"
-    ],
-    "Marigold": [
-      "397"
-    ],
-    "African marigold": [
-      "398",
-      "402"
-    ],
-    "Aztec marigold": [
-      "398",
-      "402"
-    ],
-    "French marigold": [
-      "401"
-    ],
-    "Big marigold": [
-      "402"
-    ],
-    "Mudar": [
-      "404"
-    ],
-    "Madar": [
-      "404"
-    ],
-    "Bowstring hemp": [
-      "404",
-      "655",
-      "656"
-    ],
-    "Tampala": [
-      "406"
-    ],
-    "Chinese spinach": [
-      "406"
-    ],
-    "Egg-plant": [
-      "409"
-    ],
-    "Aubergine": [
-      "409"
-    ],
-    "Brinjal": [
-      "409"
-    ],
-    "Jew's apple": [
-      "409"
-    ],
-    "Common cockscomb": [
-      "411",
-      "415"
-    ],
-    "Common cockscomb Green floral heads": [
-      "412"
-    ],
-    "Common cockscomb Yellow floral heads": [
-      "413"
-    ],
-    "Common cockscomb Dark red floral heads": [
-      "414"
-    ],
-    "Large-flowered magnolia": [
-      "417"
-    ],
-    "Virgin's bower": [
-      "419"
-    ],
-    "Leather flower": [
-      "419"
-    ],
-    "Vasevine": [
-      "419"
-    ],
-    "Chalice vine": [
-      "421"
-    ],
-    "Barberton daisy": [
-      "423"
-    ],
-    "Transvaal daisy": [
-      "423"
-    ],
-    "African daisy": [
-      "423"
-    ],
-    "Leaf cactus": [
-      "424"
-    ],
-    "Blade apple": [
-      "424"
-    ],
-    "Sprenger asparagus": [
-      "425"
-    ],
-    "Sprengeri": [
-      "425"
-    ],
-    "Emerald fern": [
-      "425"
-    ],
-    "Snapdragon": [
-      "426",
-      "427",
-      "428",
-      "429",
-      "430"
-    ],
-    "Snapdragon Multicoloured flower": [
-      "432a",
-      "432b"
-    ],
-    "Feathered amaranth": [
-      "434",
-      "435",
-      "501",
-      "502",
-      "503",
-      "504",
-      "753"
-    ],
-    "Shell ginger": [
-      "436"
-    ],
-    "Pink porcelain lily": [
-      "436"
-    ],
-    "(subfamily Mimosoideae) Mungo tree": [
-      "439"
-    ],
-    "Nittu tree": [
-      "439"
-    ],
-    "Groundsel": [
-      "443"
-    ],
-    "Flora's paintbrush": [
-      "445"
-    ],
-    "Rose apple": [
-      "450"
-    ],
-    "Jambu mawar": [
-      "450"
-    ],
-    "Malabar plum": [
-      "450"
-    ],
-    "(subfamily Mimosoideae) Lead tree": [
-      "451"
-    ],
-    "(subfamily Caesalpinioideae) Divi-divi": [
-      "452"
-    ],
-    "(subfamily Mimosoideae) Mimosa bush": [
-      "453"
-    ],
-    "Sweet wattle": [
-      "453"
-    ],
-    "Sweet acacia Scented wattle": [
-      "453"
-    ],
-    "(subfamily Mimosoideae)": [
-      "454",
-      "457",
-      "459"
-    ],
-    "(subfamily Mimosoideae) Rain tree": [
-      "455"
-    ],
-    "Saman": [
-      "455"
-    ],
-    "Monkey pod": [
-      "455"
-    ],
-    "Zamang": [
-      "455"
-    ],
-    "(subfamily Mimosoideae) Powderpuff tree": [
-      "456"
-    ],
-    "Powderpuff": [
-      "456"
-    ],
-    "(subfamily Mimosoideae) Red powderpuff": [
-      "458"
-    ],
-    "Calico flower": [
-      "460"
-    ],
-    "Dutchman's pipe": [
-      "461"
-    ],
-    "Pelican flower": [
-      "461"
-    ],
-    "Wild ginger": [
-      "462",
-      "463"
-    ],
-    "Sunflower": [
-      "464",
-      "465",
-      "466",
-      "635"
-    ],
-    "Star-cluster": [
-      "472",
-      "473",
-      "474",
-      "475"
-    ],
-    "Egyptian star-cluster": [
-      "472",
-      "473",
-      "474",
-      "475"
-    ],
-    "Black-eyed Susan vine": [
-      "477"
-    ],
-    "Spider lily": [
-      "479"
-    ],
-    "Crown beauty": [
-      "479"
-    ],
-    "Kaffir lily": [
-      "482"
-    ],
-    "Amaryllis": [
-      "483",
-      "484",
-      "485",
-      "486",
-      "487",
-      "488",
-      "489",
-      "490",
-      "491"
-    ],
-    "Knight's star lily": [
-      "483",
-      "484",
-      "485",
-      "486",
-      "487",
-      "488",
-      "489",
-      "490"
-    ],
-    "Barbados lily": [
-      "483",
-      "484",
-      "485",
-      "486",
-      "487",
-      "488",
-      "489",
-      "490",
-      "491"
-    ],
-    "Knights star lily": [
-      "491"
-    ],
-    "Sweet marjoram": [
-      "492"
-    ],
-    "Knotted marjoram": [
-      "492"
-    ],
-    "(subfamily Papilionoideae)": [
-      "493",
-      "714",
-      "775",
-      "869",
-      "870",
-      "871",
-      "884",
-      "885"
-    ],
-    "(subfamily Caesalpinioideae) Flamboyant": [
-      "494"
-    ],
-    "Peacock flower": [
-      "494"
-    ],
-    "Flame tree": [
-      "494"
-    ],
-    "Royal poinciana": [
-      "494"
-    ],
-    "Common allamanda": [
-      "496"
-    ],
-    "Globe amaranth": [
-      "505",
-      "506",
-      "507",
-      "508",
-      "509"
-    ],
-    "Bachelor's button": [
-      "505",
-      "507",
-      "508",
-      "509"
-    ],
-    "Joseph's coat": [
-      "510"
-    ],
-    "Chaff-flower": [
-      "510"
-    ],
-    "Joyweed": [
-      "510"
-    ],
-    "Broad path": [
-      "510"
-    ],
-    "Common camellia": [
-      "512"
-    ],
-    "Azalea": [
-      "513"
-    ],
-    "Rhododendron": [
-      "513"
-    ],
-    "African iris": [
-      "514"
-    ],
-    "Flag": [
-      "515"
-    ],
-    "Fleur-de-lis": [
-      "515"
-    ],
-    "Sword lily": [
-      "515"
-    ],
-    "Daffodil": [
-      "516"
-    ],
-    "Hyacinth": [
-      "518"
-    ],
-    "Dutch hyacinth": [
-      "518"
-    ],
-    "Common hyacinth": [
-      "518"
-    ],
-    "Baby's breath": [
-      "519"
-    ],
-    "Oriental cherry": [
-      "520"
-    ],
-    "Japanese flowering cherry": [
-      "520"
-    ],
-    "Morning glory": [
-      "522",
-      "842"
-    ],
-    "Peony": [
-      "526"
-    ],
-    "(subfamily Papilionoideae) Chinese wisteria": [
-      "529"
-    ],
-    "Lilac": [
-      "530"
-    ],
-    "Butterfly bush": [
-      "531",
-      "830"
-    ],
-    "Summer lilac": [
-      "531"
-    ],
-    "(subfamily Papilionoideae) Madre de cacao": [
-      "532"
-    ],
-    "Nicaraguan cocoa-shade": [
-      "532"
-    ],
-    "Coriander": [
-      "534"
-    ],
-    "Chinese parsley": [
-      "534"
-    ],
-    "Elder": [
-      "538"
-    ],
-    "Elderberry": [
-      "538"
-    ],
-    "Dahlia": [
-      "541",
-      "543",
-      "544",
-      "545",
-      "546",
-      "547",
-      "791",
-      "792",
-      "793",
-      "794"
-    ],
-    "Water lily": [
-      "548",
-      "549",
-      "550",
-      "551a",
-      "551b",
-      "552",
-      "553",
-      "554",
-      "555",
-      "556"
-    ],
-    "Indian red water lily": [
-      "553"
-    ],
-    "Mexican sunflower": [
-      "557"
-    ],
-    "Cannonball tree": [
-      "559"
-    ],
-    "Cactus": [
-      "561"
-    ],
-    "Night-blooming cereus": [
-      "563"
-    ],
-    "Moon cereus": [
-      "563"
-    ],
-    "Cotton rose": [
-      "566",
-      "579"
-    ],
-    "Confederate rose mallow": [
-      "566",
-      "579"
+    "Chinese forget-me-not": [
+      "164"
+    ],
+    "Chinese forget-me-not 'my sky blue five-lobed salverform flowers in terminal cymes": [
+      "164"
     ],
     "Chinese hibiscus": [
       "569",
@@ -1685,6 +1145,613 @@
       "618",
       "620"
     ],
+    "Chinese lantern": [
+      "036",
+      "037",
+      "859"
+    ],
+    "Chinese lavender": [
+      "281"
+    ],
+    "Chinese parsley": [
+      "534"
+    ],
+    "Chinese rice flower": [
+      "705"
+    ],
+    "Chinese spinach": [
+      "406"
+    ],
+    "Chinese violet": [
+      "071"
+    ],
+    "Chinese wisteria": [
+      "529"
+    ],
+    "Christ thorn": [
+      "190"
+    ],
+    "Christ vine": [
+      "880"
+    ],
+    "Christmas candle": [
+      "715"
+    ],
+    "Chrysanthemum": [
+      "394"
+    ],
+    "Cilantro": [
+      "534"
+    ],
+    "Climbing ilang-ilang": [
+      "673"
+    ],
+    "Clock vine": [
+      "171"
+    ],
+    "Cloud grass": [
+      "315"
+    ],
+    "Clove pink": [
+      "276"
+    ],
+    "Clover": [
+      "845"
+    ],
+    "Coconut": [
+      "855"
+    ],
+    "Coffee": [
+      "111"
+    ],
+    "Coleus": [
+      "754"
+    ],
+    "Common allamanda": [
+      "496"
+    ],
+    "Common basil": [
+      "208"
+    ],
+    "Common brier": [
+      "106"
+    ],
+    "Common broom": [
+      "713"
+    ],
+    "Common camellia": [
+      "512"
+    ],
+    "Common cockscomb": [
+      "411",
+      "415"
+    ],
+    "Common cockscomb Dark red floral heads": [
+      "414"
+    ],
+    "Common cockscomb Green floral heads": [
+      "412"
+    ],
+    "Common cockscomb Yellow floral heads": [
+      "413"
+    ],
+    "Common foxglove": [
+      "214"
+    ],
+    "Common garden verbena": [
+      "215",
+      "217",
+      "220"
+    ],
+    "Common grape vine": [
+      "006"
+    ],
+    "Common hyacinth": [
+      "518"
+    ],
+    "Common laburnum": [
+      "046"
+    ],
+    "Common leucas": [
+      "137"
+    ],
+    "Common red ixora": [
+      "129"
+    ],
+    "Common zinnia": [
+      "226",
+      "228",
+      "230",
+      "233",
+      "234",
+      "238"
+    ],
+    "Confederate rose mallow": [
+      "566",
+      "579"
+    ],
+    "Conifer": [
+      "784"
+    ],
+    "Copperleaf": [
+      "221",
+      "222",
+      "223",
+      "225"
+    ],
+    "Coral jasmine": [
+      "118"
+    ],
+    "Coral plant": [
+      "867"
+    ],
+    "Coral vine": [
+      "350"
+    ],
+    "Coriander": [
+      "534"
+    ],
+    "Cornflower": [
+      "540"
+    ],
+    "Cotton": [
+      "876"
+    ],
+    "Cotton rose": [
+      "566",
+      "579"
+    ],
+    "Country gooseberry": [
+      "201"
+    ],
+    "Cowslip creeper": [
+      "786"
+    ],
+    "Crane flower": [
+      "643"
+    ],
+    "Crape gardenia": [
+      "698",
+      "699",
+      "700"
+    ],
+    "Crape jasmine": [
+      "698",
+      "699",
+      "700"
+    ],
+    "Crape myrtle": [
+      "083"
+    ],
+    "Creeping daisy": [
+      "243",
+      "313"
+    ],
+    "Crepe ginger": [
+      "462"
+    ],
+    "Crinum lily": [
+      "250",
+      "320"
+    ],
+    "Crossostephium": [
+      "281"
+    ],
+    "Croton": [
+      "783"
+    ],
+    "Crown beauty": [
+      "479"
+    ],
+    "Crown flower": [
+      "403"
+    ],
+    "Crown of thorns": [
+      "190"
+    ],
+    "Cup and saucer": [
+      "332"
+    ],
+    "Cup and saucer plant": [
+      "710"
+    ],
+    "Cup of gold vine": [
+      "421"
+    ],
+    "Curtain creeper": [
+      "123"
+    ],
+    "Cypress vine": [
+      "156"
+    ],
+    "Daffodil": [
+      "516"
+    ],
+    "Dahlberg daisy": [
+      "692"
+    ],
+    "Dahlia": [
+      "053",
+      "541",
+      "543",
+      "544",
+      "545",
+      "546",
+      "547",
+      "791",
+      "792",
+      "793",
+      "794"
+    ],
+    "Dahlia Very large (over 16 cm": [
+      "053"
+    ],
+    "Datura": [
+      "191"
+    ],
+    "Dayflower": [
+      "356"
+    ],
+    "Dendrobium orchid": [
+      "062"
+    ],
+    "Devil's weed": [
+      "866"
+    ],
+    "Dhak": [
+      "636"
+    ],
+    "Dinnerplate tree": [
+      "640"
+    ],
+    "Divi-divi": [
+      "452"
+    ],
+    "Dog brier": [
+      "106"
+    ],
+    "Dog rose": [
+      "106"
+    ],
+    "Dropseed": [
+      "315"
+    ],
+    "Drummond phlox": [
+      "259",
+      "263"
+    ],
+    "Dutch hyacinth": [
+      "518"
+    ],
+    "Dutchman's pipe": [
+      "461"
+    ],
+    "East Indian lotus": [
+      "001"
+    ],
+    "East Indian rosebay": [
+      "698",
+      "699",
+      "700"
+    ],
+    "Easter lily cactus": [
+      "562"
+    ],
+    "Easter lily vine": [
+      "202"
+    ],
+    "Edelweiss": [
+      "653"
+    ],
+    "Edging lobelia": [
+      "160"
+    ],
+    "Egg-plant": [
+      "409"
+    ],
+    "Eggplant": [
+      "144"
+    ],
+    "Egyptian rose": [
+      "023"
+    ],
+    "Egyptian star-cluster": [
+      "472",
+      "473",
+      "474",
+      "475"
+    ],
+    "Egyptian starcluster": [
+      "472"
+    ],
+    "Elder": [
+      "538"
+    ],
+    "Elderberry": [
+      "538"
+    ],
+    "Elegant clarkia": [
+      "161"
+    ],
+    "Emerald fern": [
+      "425"
+    ],
+    "Empress candle plant": [
+      "715"
+    ],
+    "English wallflower": [
+      "331"
+    ],
+    "Epidendrum orchid": [
+      "068"
+    ],
+    "Eucalyptus": [
+      "203"
+    ],
+    "Eulophia orchid": [
+      "069"
+    ],
+    "European grape": [
+      "006"
+    ],
+    "Everlasting": [
+      "638"
+    ],
+    "Fairy lily": [
+      "131"
+    ],
+    "Fairy rose": [
+      "097"
+    ],
+    "False bird of paradise": [
+      "864"
+    ],
+    "False jalap": [
+      "018",
+      "019",
+      "020",
+      "021"
+    ],
+    "Fameflower": [
+      "789"
+    ],
+    "Farewell to spring": [
+      "161"
+    ],
+    "Feathered amaranth": [
+      "434",
+      "435",
+      "501",
+      "502",
+      "503",
+      "504",
+      "753"
+    ],
+    "Fennel": [
+      "807"
+    ],
+    "Fiddle-wood": [
+      "648"
+    ],
+    "Finger-grass": [
+      "113"
+    ],
+    "Fire-dragon": [
+      "222",
+      "223"
+    ],
+    "Fire-dragon Long thin hard erect dull red catkins": [
+      "225"
+    ],
+    "Firecracker flower": [
+      "837"
+    ],
+    "Five-finger morning glory": [
+      "325"
+    ],
+    "Flag": [
+      "515"
+    ],
+    "Flamboyant": [
+      "494"
+    ],
+    "Flame flower": [
+      "642"
+    ],
+    "Flame lily": [
+      "438"
+    ],
+    "Flame of the forest": [
+      "636"
+    ],
+    "Flame tree": [
+      "494"
+    ],
+    "Flame vine": [
+      "642"
+    ],
+    "Flame violet": [
+      "779"
+    ],
+    "Flamingo flower": [
+      "820"
+    ],
+    "Fleur-de-lis": [
+      "515"
+    ],
+    "Flora's paintbrush": [
+      "445"
+    ],
+    "Florist's chrysanthemum": [
+      "389"
+    ],
+    "Florists' chrysanthemum": [
+      "389",
+      "390",
+      "391",
+      "392",
+      "393"
+    ],
+    "Florists' gloxinia": [
+      "186",
+      "188",
+      "349"
+    ],
+    "Florists' verbena": [
+      "215"
+    ],
+    "Flossflower": [
+      "740"
+    ],
+    "Flower in predominantly lavender shades": [
+      "076"
+    ],
+    "Flowering maple": [
+      "036",
+      "037"
+    ],
+    "Football lily": [
+      "637"
+    ],
+    "Four-o'clock": [
+      "018",
+      "019",
+      "020",
+      "021"
+    ],
+    "Fragrant champaca": [
+      "013"
+    ],
+    "Frangipani": [
+      "664",
+      "665",
+      "666",
+      "667"
+    ],
+    "French marigold": [
+      "401"
+    ],
+    "Fuchsia": [
+      "525"
+    ],
+    "Garden balsam": [
+      "357",
+      "358",
+      "362",
+      "363"
+    ],
+    "Garden gladiolus": [
+      "176",
+      "177",
+      "178",
+      "179",
+      "180",
+      "181a",
+      "181b",
+      "182",
+      "183",
+      "184",
+      "185"
+    ],
+    "Garden lupine": [
+      "115"
+    ],
+    "Garden nasturtium": [
+      "039"
+    ],
+    "Garden verbena": [
+      "215"
+    ],
+    "Garlic-vine": [
+      "771"
+    ],
+    "Geiger tree": [
+      "138"
+    ],
+    "Geranium": [
+      "654"
+    ],
+    "Giant milkweed": [
+      "403"
+    ],
+    "Gingelly": [
+      "355"
+    ],
+    "Ginger lily": [
+      "003"
+    ],
+    "Globe amaranth": [
+      "505",
+      "506",
+      "507",
+      "508",
+      "509"
+    ],
+    "Glory bower": [
+      "806"
+    ],
+    "Glory lily": [
+      "438"
+    ],
+    "Glory tree": [
+      "806"
+    ],
+    "Glorybower": [
+      "368"
+    ],
+    "Gloxinia": [
+      "186"
+    ],
+    "Godetia": [
+      "161"
+    ],
+    "Golden everlasting": [
+      "638"
+    ],
+    "Golden fleece": [
+      "692"
+    ],
+    "Golden shower": [
+      "642",
+      "694"
+    ],
+    "Golden shower tree": [
+      "046",
+      "712"
+    ],
+    "Goldenrod": [
+      "696"
+    ],
+    "Good-luck plant": [
+      "114"
+    ],
+    "Gout plant": [
+      "835"
+    ],
+    "Greater burnet-saxifrage": [
+      "809"
+    ],
+    "Green ebony": [
+      "734"
+    ],
+    "Ground orchid": [
+      "066"
+    ],
+    "Groundsel": [
+      "443"
+    ],
+    "Guava": [
+      "211"
+    ],
+    "Gulmehndi": [
+      "357"
+    ],
+    "Gum tree": [
+      "203"
+    ],
+    "Hawaiian good-luck plant": [
+      "114"
+    ],
     "Hawaiian hibiscus": [
       "569",
       "575",
@@ -1719,12 +1786,752 @@
       "618",
       "620"
     ],
-    "Rose- of-China": [
+    "Hawthorn": [
+      "312"
+    ],
+    "Hearts ease": [
+      "723"
+    ],
+    "Heliotrope": [
+      "733"
+    ],
+    "Henna": [
+      "396"
+    ],
+    "Herald's trumpet": [
+      "202"
+    ],
+    "Hollowstem burnet saxifrage": [
+      "809"
+    ],
+    "Holly": [
+      "338"
+    ],
+    "Hollyhock": [
+      "145",
+      "146",
+      "147",
+      "148",
+      "149",
+      "150",
+      "151",
+      "152",
+      "153",
+      "154",
+      "155"
+    ],
+    "Holy basil": [
+      "140"
+    ],
+    "Holy mangrove": [
+      "418"
+    ],
+    "Honey mesquite": [
+      "720"
+    ],
+    "Hoppers": [
+      "861"
+    ],
+    "Horse-tail creeper": [
+      "883"
+    ],
+    "Hummingbird tree": [
+      "493"
+    ],
+    "Hyacinth": [
+      "518"
+    ],
+    "Hydrangea": [
+      "354"
+    ],
+    "Impatiens": [
+      "248"
+    ],
+    "Inch plant": [
+      "751"
+    ],
+    "Indian almond": [
+      "644"
+    ],
+    "Indian blanket": [
+      "051",
+      "052"
+    ],
+    "Indian cork tree": [
+      "500"
+    ],
+    "Indian cress": [
+      "039",
+      "040",
+      "042a",
+      "042b"
+    ],
+    "Indian laburnum": [
+      "712"
+    ],
+    "Indian laurel": [
+      "805"
+    ],
+    "Indian mallow": [
+      "036",
+      "037"
+    ],
+    "Indian mulberry": [
+      "817"
+    ],
+    "Indian oak": [
+      "197"
+    ],
+    "Indian red water lily": [
+      "553"
+    ],
+    "Indian root": [
+      "687",
+      "688"
+    ],
+    "Indian shot": [
+      "078"
+    ],
+    "Iris": [
+      "515"
+    ],
+    "Ironbark": [
+      "203"
+    ],
+    "Italian aster": [
+      "291",
+      "292"
+    ],
+    "Ivy": [
+      "070"
+    ],
+    "Jacobs-coat": [
+      "222",
+      "223",
+      "225"
+    ],
+    "Jambu mawar": [
+      "450"
+    ],
+    "Japanese cherry": [
+      "520"
+    ],
+    "Japanese flowering cherry": [
+      "520"
+    ],
+    "Japanese honeysuckle": [
+      "159"
+    ],
+    "Japanese snowball": [
+      "311"
+    ],
+    "Jasmine": [
+      "302",
+      "303"
+    ],
+    "Java glory bean": [
+      "369"
+    ],
+    "Javanese ixora": [
+      "129"
+    ],
+    "Jerusalem thorn": [
+      "539"
+    ],
+    "Jessamine": [
+      "302",
+      "303"
+    ],
+    "Jew's apple": [
+      "409"
+    ],
+    "Jewels of Opar": [
+      "789"
+    ],
+    "Joseph's coat": [
+      "510"
+    ],
+    "Joyweed": [
+      "510"
+    ],
+    "Jungle geranium": [
+      "126",
+      "127"
+    ],
+    "Kadam": [
+      "641"
+    ],
+    "Kaffir lily": [
+      "482"
+    ],
+    "Kamani": [
+      "644"
+    ],
+    "Klip dagga": [
+      "116"
+    ],
+    "Knight's star lily": [
+      "483",
+      "484",
+      "485",
+      "486",
+      "487",
+      "488",
+      "489",
+      "490"
+    ],
+    "Knights star lily": [
+      "491"
+    ],
+    "Knotted marjoram": [
+      "492"
+    ],
+    "Knotweed": [
+      "760"
+    ],
+    "Kumbhi": [
+      "495a"
+    ],
+    "Kurchi": [
+      "660"
+    ],
+    "Kurinji": [
+      "241"
+    ],
+    "Ladies' delight": [
+      "723"
+    ],
+    "Large-flowered magnolia": [
+      "417"
+    ],
+    "Larkspur": [
+      "117"
+    ],
+    "Laurelwood": [
+      "805"
+    ],
+    "Lead tree": [
+      "451"
+    ],
+    "Leaf cactus": [
+      "424"
+    ],
+    "Leather flower": [
+      "419"
+    ],
+    "Lemon": [
+      "204"
+    ],
+    "Lemon tree": [
+      "204"
+    ],
+    "Lemongrass": [
+      "275"
+    ],
+    "Life plant": [
+      "861"
+    ],
+    "Lilac": [
+      "530"
+    ],
+    "Lilac tasselflower": [
+      "445"
+    ],
+    "Lily of the valley": [
+      "307"
+    ],
+    "Lily thorn": [
+      "499"
+    ],
+    "Ling": [
+      "843"
+    ],
+    "Lion's ear": [
+      "116"
+    ],
+    "Lip-stick tree": [
+      "047"
+    ],
+    "Little white squill": [
+      "110"
+    ],
+    "Lobster claw": [
+      "864"
+    ],
+    "Logwood": [
+      "863"
+    ],
+    "Love-lies-bleeding": [
+      "752"
+    ],
+    "Lupine": [
+      "115"
+    ],
+    "Madagascar periwinkle": [
+      "283",
+      "284",
+      "289"
+    ],
+    "Madar": [
+      "404"
+    ],
+    "Madonna lily": [
+      "306"
+    ],
+    "Madre de cacao": [
+      "532"
+    ],
+    "Maiden's jealousy": [
+      "694"
+    ],
+    "Malabar plum": [
+      "450"
+    ],
+    "Mango": [
+      "847"
+    ],
+    "Maple": [
+      "120"
+    ],
+    "Maple tree": [
+      "120"
+    ],
+    "Maple-leaved bayur": [
+      "640"
+    ],
+    "Margosa": [
+      "649"
+    ],
+    "Marguerite": [
+      "848"
+    ],
+    "Marigold": [
+      "397"
+    ],
+    "Marvel of Peru": [
+      "018",
+      "019",
+      "020",
+      "021"
+    ],
+    "Mata Raton": [
+      "532"
+    ],
+    "Matal": [
+      "687",
+      "688"
+    ],
+    "Mealy sage": [
+      "886"
+    ],
+    "Mexican bush sage": [
+      "646"
+    ],
+    "Mexican shrimp plant": [
+      "662"
+    ],
+    "Mexican sunflower": [
+      "557"
+    ],
+    "Midday flower": [
+      "416"
+    ],
+    "Mignonette": [
+      "339"
+    ],
+    "Mignonette tree": [
+      "396"
+    ],
+    "Milky way tree": [
+      "310"
+    ],
+    "Mimosa bush": [
+      "453"
+    ],
+    "Mistletoe": [
+      "035"
+    ],
+    "Mogra": [
+      "304"
+    ],
+    "Monkey pod": [
+      "455"
+    ],
+    "Monkey-faced pansy": [
+      "745"
+    ],
+    "Moon cereus": [
+      "563"
+    ],
+    "Moon daisy": [
+      "848"
+    ],
+    "Moonlight cactus": [
+      "563"
+    ],
+    "Moreton Bay chestnut": [
+      "690"
+    ],
+    "Morning glory": [
+      "522",
+      "842"
+    ],
+    "Moss verbena": [
+      "780",
+      "781",
+      "782"
+    ],
+    "Moss-rose purslane": [
+      "014"
+    ],
+    "Mother-in-law's tongue": [
+      "656"
+    ],
+    "Mountain thistle": [
+      "773"
+    ],
+    "Mournful widow": [
+      "022",
+      "023"
+    ],
+    "Mudar": [
+      "404"
+    ],
+    "Mungo tree": [
+      "439"
+    ],
+    "Myrtle": [
+      "056"
+    ],
+    "Nap at noon": [
+      "314"
+    ],
+    "Narcissus": [
+      "516"
+    ],
+    "Nasturtium": [
+      "039",
+      "040",
+      "042a",
+      "042b"
+    ],
+    "Native hops": [
+      "868"
+    ],
+    "Neem": [
+      "649"
+    ],
+    "Nepal trumpet flower": [
+      "202"
+    ],
+    "Nerve plant": [
+      "212"
+    ],
+    "Nicaraguan cocoa-shade": [
+      "532"
+    ],
+    "Night blooming cereus": [
+      "560",
+      "563"
+    ],
+    "Night-blooming jasmine": [
+      "470"
+    ],
+    "Night-flowering jasmine": [
+      "118"
+    ],
+    "Nittu tree": [
+      "439"
+    ],
+    "Old maid": [
+      "283",
+      "289"
+    ],
+    "Oleander": [
+      "725",
+      "726",
+      "728",
+      "729"
+    ],
+    "Orange jessamine": [
+      "744"
+    ],
+    "Orchid": [
+      "059",
+      "060",
+      "061",
+      "062",
+      "063",
+      "067",
+      "069"
+    ],
+    "Orchid tree": [
+      "743"
+    ],
+    "Orchids": [
+      "058"
+    ],
+    "Oriental cherry": [
+      "520"
+    ],
+    "Ox-eye daisy": [
+      "848"
+    ],
+    "Oyster plant": [
+      "004"
+    ],
+    "Pagoda flower": [
+      "273"
+    ],
+    "Painkiller": [
+      "817"
+    ],
+    "Painted nettle": [
+      "754"
+    ],
+    "Pala indigo plant": [
+      "136"
+    ],
+    "Palas": [
+      "636"
+    ],
+    "Pandanus palm": [
+      "657"
+    ],
+    "Pansy": [
+      "723"
+    ],
+    "Paprika": [
+      "797"
+    ],
+    "Paradise flower": [
+      "716"
+    ],
+    "Parlor maple": [
+      "036",
+      "037"
+    ],
+    "Passion flower": [
+      "252",
+      "321"
+    ],
+    "Peace lily": [
+      "121"
+    ],
+    "Peacock flower": [
+      "494"
+    ],
+    "Peacock ginger": [
+      "533"
+    ],
+    "Peacock plume grass": [
+      "113"
+    ],
+    "Pelican flower": [
+      "461"
+    ],
+    "Peony": [
+      "526"
+    ],
+    "Peregrina": [
+      "853"
+    ],
+    "Persian shield": [
+      "241"
+    ],
+    "Persian violet": [
+      "858"
+    ],
+    "Petunia": [
+      "373",
+      "374",
+      "375",
+      "376",
+      "377",
+      "378a",
+      "378b",
+      "381",
+      "382",
+      "385",
+      "386",
+      "387",
+      "388"
+    ],
+    "Philippine violet": [
+      "165",
+      "168",
+      "170",
+      "766"
+    ],
+    "Pincushion flower": [
+      "023"
+    ],
+    "Pine": [
+      "784"
+    ],
+    "Pink kopsia": [
+      "209"
+    ],
+    "Pink lotus": [
+      "002"
+    ],
+    "Pink porcelain lily": [
+      "436"
+    ],
+    "Pinwheel flower": [
+      "698",
+      "699",
+      "700"
+    ],
+    "Polyantha rose": [
+      "108"
+    ],
+    "Pomegranate": [
+      "007",
+      "008",
+      "009"
+    ],
+    "Poppy anemone": [
+      "535"
+    ],
+    "Portia tree": [
+      "827"
+    ],
+    "Pot marigold": [
+      "242"
+    ],
+    "Powderpuff": [
+      "456"
+    ],
+    "Powderpuff tree": [
+      "456"
+    ],
+    "Pride of India": [
+      "086"
+    ],
+    "Primrose": [
+      "856"
+    ],
+    "Pseuderanthemum": [
+      "265"
+    ],
+    "Pummelo": [
+      "205"
+    ],
+    "Purging cassia": [
+      "712"
+    ],
+    "Purple flowers": [
+      "199"
+    ],
+    "Pussy-foot": [
+      "740"
+    ],
+    "Pygmy rose": [
+      "097"
+    ],
+    "Pyinma": [
+      "086"
+    ],
+    "Queen's crape myrtle": [
+      "081",
+      "086"
+    ],
+    "Quickstick": [
+      "532"
+    ],
+    "Ragwort": [
+      "443"
+    ],
+    "Rain lily": [
+      "130",
+      "480"
+    ],
+    "Rain tree": [
+      "455"
+    ],
+    "Rainbow pink": [
+      "277"
+    ],
+    "Ramona": [
+      "645"
+    ],
+    "Randia": [
+      "264"
+    ],
+    "Rangoon creeper": [
+      "364"
+    ],
+    "Rattlebox": [
+      "787"
+    ],
+    "Ravenia": [
+      "328"
+    ],
+    "Red hibiscus": [
+      "610"
+    ],
+    "Red leadwort": [
+      "663"
+    ],
+    "Red lotus": [
+      "002"
+    ],
+    "Red pepper": [
+      "797"
+    ],
+    "Red powderpuff": [
+      "458"
+    ],
+    "Red silk-cotton tree": [
+      "468"
+    ],
+    "Red-hot cattail": [
+      "224"
+    ],
+    "Resurrection lily": [
+      "739"
+    ],
+    "Rhododendron": [
+      "513"
+    ],
+    "Ringworm shrub": [
+      "715"
+    ],
+    "River tamarind": [
+      "451"
+    ],
+    "Rosary pea": [
+      "010"
+    ],
+    "Rose": [
+      "087",
+      "089",
+      "096",
+      "104",
+      "109"
+    ],
+    "Rose apple": [
+      "450"
+    ],
+    "Rose balsam": [
+      "357"
+    ],
+    "Rose cactus": [
+      "424"
+    ],
+    "Rose moss": [
+      "014"
+    ],
+    "Rose of China": [
       "569",
       "575",
       "577",
+      "578",
       "586",
       "587",
+      "588",
+      "589",
       "592",
       "593",
       "596",
@@ -1738,284 +2545,19 @@
       "609",
       "610",
       "611",
+      "612",
+      "613",
       "614",
       "615",
       "616",
       "617",
       "618"
     ],
-    "Rose-of-": [
-      "576"
-    ],
-    "Rose-of- China": [
-      "578"
-    ],
-    "Rose-of-China": [
-      "588",
-      "589",
-      "612",
-      "613"
-    ],
     "Rose of-China": [
       "602"
     ],
-    "Canna lily": [
-      "622",
-      "623",
-      "624",
-      "626",
-      "628",
-      "629",
-      "630",
-      "631"
-    ],
-    "Cat's claw": [
-      "633"
-    ],
-    "(subfamily Papilionoideae) Flame of the forest": [
-      "636"
-    ],
-    "Dhak": [
-      "636"
-    ],
-    "Palas": [
-      "636"
-    ],
-    "Blood lily": [
-      "637"
-    ],
-    "Strawflower": [
-      "638"
-    ],
-    "Golden everlasting": [
-      "638"
-    ],
-    "Silk-cotton tree": [
-      "639"
-    ],
-    "Maple-leaved bayur": [
-      "640"
-    ],
-    "Flame vine": [
-      "642"
-    ],
-    "Flame flower": [
-      "642"
-    ],
-    "Bird of paradise": [
-      "643"
-    ],
-    "Crane flower": [
-      "643"
-    ],
-    "Tropical almond": [
-      "644"
-    ],
-    "Indian almond": [
-      "644"
-    ],
-    "Kamani": [
-      "644"
-    ],
-    "Sage": [
-      "645"
-    ],
-    "Ramona": [
-      "645"
-    ],
-    "Mexican bush sage": [
-      "646"
-    ],
-    "Scarlet sage": [
-      "647"
-    ],
-    "Fiddle-wood": [
-      "648"
-    ],
-    "Zitherwood": [
-      "648"
-    ],
-    "Neem": [
-      "649"
-    ],
-    "Margosa": [
-      "649"
-    ],
-    "Cat's whiskers": [
-      "650",
-      "651"
-    ],
-    "Edelweiss": [
-      "653"
-    ],
-    "Geranium": [
-      "654"
-    ],
-    "Storksbill": [
-      "654"
-    ],
-    "Snake plant": [
-      "655",
-      "656"
-    ],
-    "Mother-in-law's tongue": [
-      "656"
-    ],
-    "Pandanus palm": [
-      "657"
-    ],
-    "(subfamily Caesalpinioideae": [
-      "658"
-    ],
-    "Shrimp plant": [
-      "662"
-    ],
-    "Mexican shrimp plant": [
-      "662"
-    ],
-    "Frangipani": [
-      "664",
-      "665",
-      "666",
-      "667"
-    ],
-    "Temple tree": [
-      "664",
-      "665",
-      "666",
-      "667"
-    ],
-    "Climbing ilang-ilang": [
-      "673"
-    ],
-    "Blue sage": [
-      "679"
-    ],
-    "Trumpet bush": [
-      "680"
-    ],
-    "Caper tree": [
-      "684"
-    ],
-    "Blood flower": [
-      "687",
-      "688"
-    ],
-    "Swallow wort": [
-      "687",
-      "688"
-    ],
-    "Matal": [
-      "687",
-      "688"
-    ],
-    "Indian root": [
-      "687",
-      "688"
-    ],
-    "Yellow oleander": [
-      "689"
-    ],
-    "(subfamily Papilionoideae) Moreton Bay chestnut": [
-      "690"
-    ],
-    "Australian chestnut": [
-      "690"
-    ],
-    "Black bean": [
-      "690"
-    ],
-    "Golden fleece": [
-      "692"
-    ],
-    "Dahlberg daisy": [
-      "692"
-    ],
-    "Goldenrod": [
-      "696"
-    ],
-    "Crape jasmine": [
-      "698",
-      "699",
-      "700"
-    ],
-    "Crape gardenia": [
-      "698",
-      "699",
-      "700"
-    ],
-    "Pinwheel flower": [
-      "698",
-      "699",
-      "700"
-    ],
-    "East Indian rosebay": [
-      "698",
-      "699",
-      "700"
-    ],
-    "(subfamily Papilionoideae) Sun hemp": [
-      "703"
-    ],
-    "Chinese rice flower": [
-      "705"
-    ],
-    "Wild sage": [
-      "707"
-    ],
-    "Cup and saucer plant": [
-      "710"
-    ],
-    "(subfamily Caesalpinioideae) Golden-shower tree": [
-      "712"
-    ],
-    "Purging cassia": [
-      "712"
-    ],
-    "Indian laburnum": [
-      "712"
-    ],
-    "(subfamily Papilionoideae) Common broom": [
-      "713"
-    ],
-    "Scotch broom": [
-      "713"
-    ],
-    "(subfamily Caesalpinioideae) Seven golden candlesticks": [
-      "715"
-    ],
-    "Ringworm shrub": [
-      "715"
-    ],
-    "Empress candle plant": [
-      "715"
-    ],
-    "Christmas candle": [
-      "715"
-    ],
-    "(subfamily Caesalpinioideae) Barbados pride": [
-      "716"
-    ],
-    "Paradise flower": [
-      "716"
-    ],
-    "(subfamily Mimosoideae) Honey mesquite": [
-      "720"
-    ],
-    "Pansy": [
-      "723"
-    ],
-    "Ladies' delight": [
-      "723"
-    ],
-    "Hearts ease": [
-      "723"
-    ],
-    "Oleander": [
-      "725",
-      "726",
-      "728",
-      "729"
+    "Rose-of": [
+      "576"
     ],
     "Rosebay": [
       "725",
@@ -2023,333 +2565,480 @@
       "728",
       "729"
     ],
-    "Heliotrope": [
-      "733"
+    "Royal poinciana": [
+      "052",
+      "054",
+      "055",
+      "494"
     ],
-    "Cherry-pie": [
-      "733"
+    "Sacred basil": [
+      "140"
     ],
-    "Green ebony": [
-      "734"
+    "Sacred lotus": [
+      "001",
+      "002"
     ],
-    "Bush violet": [
-      "735"
+    "Sage": [
+      "645"
     ],
-    "African violet": [
-      "738"
+    "Saman": [
+      "455"
     ],
-    "Usambara violet": [
-      "738"
+    "Sambac jasmine": [
+      "304"
     ],
-    "Resurrection lily": [
-      "739"
+    "Scarlet cordia": [
+      "138"
     ],
-    "(subfamily Caesalpinioideae) Butterfly tree": [
-      "743"
+    "Scarlet flame bean": [
+      "011"
     ],
-    "Orchid tree": [
-      "743"
+    "Scarlet mallow": [
+      "416"
     ],
-    "Orange jessamine": [
-      "744"
+    "Scarlet orchid": [
+      "068"
     ],
-    "Monkey-faced pansy": [
-      "745"
+    "Scarlet sage": [
+      "647"
     ],
-    "Wandering Jew": [
-      "751"
+    "Scotch broom": [
+      "713"
     ],
-    "Inch plant": [
-      "751"
+    "Scots heather": [
+      "843"
     ],
-    "Love-lies-bleeding": [
-      "752"
+    "Sea holly": [
+      "418"
     ],
-    "Velvet flower": [
-      "752"
+    "Sea poison tree": [
+      "634"
     ],
-    "Coleus": [
-      "754"
-    ],
-    "Painted nettle": [
-      "754"
-    ],
-    "Blue snakeweed": [
-      "755"
-    ],
-    "Tree cotton": [
-      "758"
-    ],
-    "Knotweed": [
-      "760"
-    ],
-    "Smartweed": [
-      "760"
-    ],
-    "Bower plant": [
-      "768"
-    ],
-    "Bejuco de ajo": [
-      "771"
-    ],
-    "Garlic-vine": [
-      "771"
-    ],
-    "Mountain thistle": [
-      "773"
-    ],
-    "Burning bush": [
-      "776"
-    ],
-    "Flame violet": [
-      "779"
-    ],
-    "Moss verbena": [
-      "780",
-      "781",
-      "782"
-    ],
-    "Croton": [
-      "783"
-    ],
-    "Betel palm": [
-      "785"
-    ],
-    "Betel-nut-palm": [
-      "785"
-    ],
-    "Areca nut palm": [
-      "785"
-    ],
-    "Catechu": [
-      "785"
-    ],
-    "Cowslip creeper": [
-      "786"
-    ],
-    "(subfamily Papilionoideae) Rattlebox": [
-      "787"
-    ],
-    "Caricature plant": [
-      "788"
-    ],
-    "Jewels of Opar": [
-      "789"
-    ],
-    "Fameflower": [
-      "789"
-    ],
-    "(subfamily Mimosoideae) Sensitive plant": [
+    "Sensitive plant": [
       "790"
     ],
-    "Bird's-eye bush": [
-      "796"
+    "Sesame": [
+      "355"
     ],
-    "Capsicum": [
-      "797"
+    "Seven golden candlesticks": [
+      "715"
     ],
-    "Paprika": [
-      "797"
+    "Shaddock": [
+      "205"
     ],
-    "Cayenne pepper": [
-      "797"
+    "Shasta daisy": [
+      "044",
+      "045"
     ],
-    "Red pepper": [
-      "797"
+    "Shell ginger": [
+      "436"
     ],
-    "Chili pepper": [
-      "797"
-    ],
-    "Alexandrian laurel": [
-      "805"
-    ],
-    "Indian laurel": [
-      "805"
-    ],
-    "Laurelwood": [
-      "805"
-    ],
-    "Glory bower": [
-      "806"
-    ],
-    "Glory tree": [
-      "806"
-    ],
-    "White ixora": [
-      "811"
+    "Shrimp plant": [
+      "662"
     ],
     "Shrub verbena": [
       "813",
       "814",
       "815"
     ],
-    "Indian mulberry": [
-      "817"
+    "Shrub vinca": [
+      "209"
     ],
-    "Awl tree": [
-      "817"
+    "Shrubby dillenia": [
+      "420"
     ],
-    "Painkiller": [
-      "817"
+    "Silk-cotton tree": [
+      "639"
     ],
-    "Flamingo flower": [
-      "820"
+    "Silver inch plant": [
+      "751"
     ],
-    "Tail flower": [
-      "820"
+    "Silver net plant": [
+      "212"
     ],
-    "Yellow flower": [
-      "824"
+    "Skyblue clustervine": [
+      "112"
     ],
-    "Portia tree": [
-      "827"
+    "Smartweed": [
+      "760"
     ],
-    "Gout plant": [
-      "835"
+    "Snake plant": [
+      "655",
+      "656"
     ],
-    "Tartogo": [
-      "835"
+    "Snapdragon": [
+      "426",
+      "427",
+      "428",
+      "429",
+      "430"
     ],
-    "Australian bottle plant": [
-      "835"
-    ],
-    "Firecracker flower": [
-      "837"
-    ],
-    "Ling": [
-      "843"
-    ],
-    "Scots heather": [
-      "843"
-    ],
-    "(subfamily Papilionoideae) Clover": [
-      "845"
-    ],
-    "Trefoil": [
-      "845"
-    ],
-    "Mango": [
-      "847"
-    ],
-    "Ox-eye daisy": [
-      "848"
-    ],
-    "Moon daisy": [
-      "848"
-    ],
-    "Marguerite": [
-      "848"
-    ],
-    "Bottlebrush bush": [
-      "850"
-    ],
-    "Bottlebrush": [
-      "850"
-    ],
-    "Peregrina": [
-      "853"
-    ],
-    "Spicy jatropha": [
-      "853"
-    ],
-    "Coconut": [
-      "855"
-    ],
-    "Primrose": [
-      "856"
-    ],
-    "Calabur": [
-      "857"
-    ],
-    "Persian violet": [
-      "858"
-    ],
-    "Alpine violet": [
-      "858"
-    ],
-    "Chinese-lantern": [
-      "859"
-    ],
-    "Winter cherry": [
-      "859"
-    ],
-    "Air plant": [
-      "861"
-    ],
-    "Life plant": [
-      "861"
-    ],
-    "Hoppers": [
-      "861"
-    ],
-    "(subfamily Caesalpinioideae) Logwood": [
-      "863"
-    ],
-    "Campeachy": [
-      "863"
-    ],
-    "False bird of paradise": [
-      "864"
-    ],
-    "Lobster claw": [
-      "864"
-    ],
-    "Caltrop": [
-      "866"
-    ],
-    "Devil's weed": [
-      "866"
-    ],
-    "Coral plant": [
-      "867"
-    ],
-    "Native hops": [
-      "868"
-    ],
-    "Bitterwood": [
-      "875"
-    ],
-    "Cotton": [
-      "876"
-    ],
-    "Brisbane lily": [
-      "877"
-    ],
-    "(subfamily Caesalpinioideae) St": [
-      "878"
-    ],
-    "Thomas tree": [
-      "878"
-    ],
-    "Bridal bouquet": [
-      "880"
-    ],
-    "Christ vine": [
-      "880"
-    ],
-    "Bridal creeper": [
-      "883"
-    ],
-    "Horse-tail creeper": [
-      "883"
+    "Snapdragon Multicoloured flower": [
+      "432a",
+      "432b"
     ],
     "Snow creeper": [
       "883"
     ],
-    "Mealy sage": [
-      "886"
+    "Soap-won": [
+      "143"
     ],
-    "(subfamily Papilionoideae) Blue pea": [
-      "889"
+    "Soapwort": [
+      "143"
+    ],
+    "Sorrowless tree": [
+      "333"
+    ],
+    "Southern magnolia": [
+      "417"
+    ],
+    "Spanish cherry": [
+      "244",
+      "245"
+    ],
+    "Spanish flag": [
+      "282"
+    ],
+    "Spicy jatropha": [
+      "853"
+    ],
+    "Spider flower": [
+      "119"
+    ],
+    "Spider lily": [
+      "479"
+    ],
+    "Spider plant": [
+      "119"
+    ],
+    "Sprenger asparagus": [
+      "425"
+    ],
+    "Sprengeri": [
+      "425"
+    ],
+    "Spurred snapdragon": [
+      "323"
+    ],
+    "St": [
+      "144"
+    ],
+    "St. Thomas tree": [
+      "878"
+    ],
+    "Star of Bethlehem": [
+      "314"
+    ],
+    "Star-cluster": [
+      "472",
+      "473",
+      "474",
+      "475"
+    ],
+    "Starfruit": [
+      "272"
+    ],
+    "Stemless carline thistle": [
+      "365"
+    ],
+    "Storksbill": [
+      "654"
+    ],
+    "Strawflower": [
+      "638"
+    ],
+    "Stringybark": [
+      "203"
+    ],
+    "Summer lilac": [
+      "531"
+    ],
+    "Summer snowflake": [
+      "314"
+    ],
+    "Summer torch": [
+      "206"
+    ],
+    "Sun hemp": [
+      "703"
+    ],
+    "Sunflower": [
+      "464",
+      "465",
+      "466",
+      "635"
+    ],
+    "Swallow wort": [
+      "687",
+      "688"
+    ],
+    "Sweet acacia Scented wattle": [
+      "453"
+    ],
+    "Sweet Alison": [
+      "337"
+    ],
+    "Sweet alyssum": [
+      "337"
+    ],
+    "Sweet fennel": [
+      "807"
+    ],
+    "Sweet indrajao": [
+      "136"
+    ],
+    "Sweet marjoram": [
+      "492"
+    ],
+    "Sweet pea": [
+      "334",
+      "335"
+    ],
+    "Sweet reseda": [
+      "339"
+    ],
+    "Sweet scabius": [
+      "022",
+      "023"
+    ],
+    "Sweet smell bush": [
+      "253"
+    ],
+    "Sweet wattle": [
+      "453"
+    ],
+    "Sweet William": [
+      "278"
+    ],
+    "Sword lily": [
+      "515"
+    ],
+    "Tail flower": [
+      "820"
+    ],
+    "Tampala": [
+      "406"
+    ],
+    "Tartogo": [
+      "835"
+    ],
+    "Teak": [
+      "197"
+    ],
+    "Temple tree": [
+      "664",
+      "665",
+      "666",
+      "667"
+    ],
+    "Terrestrial orchid": [
+      "067"
+    ],
+    "Thorn": [
+      "312"
+    ],
+    "Thorn apple": [
+      "191",
+      "194",
+      "312"
+    ],
+    "Thumbai": [
+      "137"
+    ],
+    "Ti": [
+      "114"
+    ],
+    "Ti plant": [
+      "114"
+    ],
+    "Tickweed": [
+      "249"
+    ],
+    "Toadflax": [
+      "323"
+    ],
+    "Transvaal daisy": [
+      "423"
+    ],
+    "Traveller's joy": [
+      "419"
+    ],
+    "Tree cotton": [
+      "758"
+    ],
+    "Tree jasmine": [
+      "500"
+    ],
+    "Tree marigold": [
+      "557"
+    ],
+    "Trefoil": [
+      "845"
+    ],
+    "Tropical almond": [
+      "644"
+    ],
+    "Tropical hibiscus": [
+      "610"
+    ],
+    "Trumpet bush": [
+      "680"
+    ],
+    "Tuberose": [
+      "048",
+      "049"
+    ],
+    "Tulsi": [
+      "140"
+    ],
+    "Turk's cap": [
+      "016",
+      "017"
+    ],
+    "Tuscan jasmine": [
+      "304"
+    ],
+    "Typhonium": [
+      "440"
+    ],
+    "Unicorn plant": [
+      "213"
+    ],
+    "Usambara violet": [
+      "738"
+    ],
+    "Vanda orchid": [
+      "063"
+    ],
+    "Vasevine": [
+      "419"
+    ],
+    "Vegetable hummingbird": [
+      "493"
+    ],
+    "Velvet flower": [
+      "752"
+    ],
+    "Virgin's bower": [
+      "419"
+    ],
+    "Wallflower": [
+      "331"
+    ],
+    "Wandering Jew": [
+      "751"
     ],
     "Water hyacinth": [
       "894"
     ],
+    "Water lily": [
+      "548",
+      "549",
+      "550",
+      "551a",
+      "551b",
+      "552",
+      "553",
+      "554",
+      "555",
+      "556"
+    ],
+    "Wax mallow": [
+      "015"
+    ],
+    "Wax plant": [
+      "125"
+    ],
+    "West Indian creeper": [
+      "243"
+    ],
+    "White flower": [
+      "077",
+      "269",
+      "353"
+    ],
+    "White flowers": [
+      "200"
+    ],
+    "White ixora": [
+      "811"
+    ],
+    "White leadtree": [
+      "451"
+    ],
+    "White leadwort": [
+      "005",
+      "840"
+    ],
+    "Wild ginger": [
+      "462",
+      "463"
+    ],
+    "Wild guava": [
+      "495a"
+    ],
+    "Wild petunia": [
+      "410"
+    ],
+    "Wild sage": [
+      "707"
+    ],
+    "Wine grape": [
+      "006"
+    ],
+    "Winter cherry": [
+      "859"
+    ],
+    "Winter daffodil": [
+      "135"
+    ],
     "Wishbone flower": [
       "895"
     ],
-    "Bluewings": [
-      "895"
+    "Wooden rose": [
+      "012",
+      "327"
+    ],
+    "Yellow flame tree": [
+      "246"
+    ],
+    "Yellow flower": [
+      "824"
+    ],
+    "Yellow oleander": [
+      "689"
+    ],
+    "Yellow silk cotton": [
+      "639"
+    ],
+    "Yellow star lily": [
+      "135"
+    ],
+    "Yellow trumpet vine": [
+      "498"
+    ],
+    "Youth-and-old-age": [
+      "226",
+      "228",
+      "230",
+      "233",
+      "234",
+      "238"
+    ],
+    "Zamang": [
+      "455"
+    ],
+    "Zedoary": [
+      "319"
+    ],
+    "Zephyr flower": [
+      "130",
+      "131",
+      "132",
+      "133"
+    ],
+    "Zitherwood": [
+      "648"
     ]
   }
 }

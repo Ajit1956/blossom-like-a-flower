@@ -10,13 +10,93 @@ import com.facebook.react.defaults.DefaultReactActivityDelegate
 
 import expo.modules.ReactActivityDelegateWrapper
 
+import android.content.Context
+import android.content.res.Configuration
+import android.content.res.Resources
+import android.util.DisplayMetrics
+import com.facebook.react.uimanager.DisplayMetricsHolder
+
 class MainActivity : ReactActivity() {
+  override fun applyOverrideConfiguration(overrideConfiguration: Configuration?) {
+    if (overrideConfiguration != null) {
+      overrideConfiguration.fontScale = 1.0f
+    }
+    super.applyOverrideConfiguration(overrideConfiguration)
+  }
+
+  override fun attachBaseContext(newBase: Context) {
+    val configuration = Configuration(newBase.resources.configuration)
+    configuration.fontScale = 1.0f
+    val displayMetrics = newBase.resources.displayMetrics
+    displayMetrics.scaledDensity = displayMetrics.density
+    val context = newBase.createConfigurationContext(configuration)
+    super.attachBaseContext(context)
+  }
+
+  override fun getResources(): Resources {
+    val res = super.getResources()
+    val config = res.configuration
+    val metrics = res.displayMetrics
+    if (config.fontScale != 1.0f || metrics.scaledDensity != metrics.density) {
+      val newConfig = Configuration(config)
+      newConfig.fontScale = 1.0f
+      val newMetrics = DisplayMetrics()
+      newMetrics.setTo(metrics)
+      newMetrics.scaledDensity = newMetrics.density
+      @Suppress("DEPRECATION")
+      res.updateConfiguration(newConfig, newMetrics)
+    }
+    return res
+  }
+
+  private fun enforceFontScale() {
+    try {
+      val res = resources
+      val config = res.configuration
+      val metrics = res.displayMetrics
+      if (config.fontScale != 1.0f || metrics.scaledDensity != metrics.density) {
+        val newConfig = Configuration(config)
+        newConfig.fontScale = 1.0f
+        val newMetrics = DisplayMetrics()
+        newMetrics.setTo(metrics)
+        newMetrics.scaledDensity = newMetrics.density
+        @Suppress("DEPRECATION")
+        res.updateConfiguration(newConfig, newMetrics)
+      }
+
+      DisplayMetricsHolder.initDisplayMetrics(this)
+      val screenMetrics = DisplayMetricsHolder.getScreenDisplayMetrics()
+      if (screenMetrics.scaledDensity != screenMetrics.density) {
+        screenMetrics.scaledDensity = screenMetrics.density
+        DisplayMetricsHolder.setScreenDisplayMetrics(screenMetrics)
+      }
+      val winMetrics = DisplayMetricsHolder.getWindowDisplayMetrics()
+      if (winMetrics.scaledDensity != winMetrics.density) {
+        winMetrics.scaledDensity = winMetrics.density
+        DisplayMetricsHolder.setWindowDisplayMetrics(winMetrics)
+      }
+    } catch (_: Exception) {}
+  }
+
+  override fun onConfigurationChanged(newConfig: Configuration) {
+    newConfig.fontScale = 1.0f
+    super.onConfigurationChanged(newConfig)
+    enforceFontScale()
+  }
+
   override fun onCreate(savedInstanceState: Bundle?) {
     // Set the theme to AppTheme BEFORE onCreate to support
     // coloring the background, status bar, and navigation bar.
     // This is required for expo-splash-screen.
-    setTheme(R.style.AppTheme);
+    setTheme(R.style.AppTheme)
+    enforceFontScale()
     super.onCreate(null)
+    enforceFontScale()
+  }
+
+  override fun onResume() {
+    super.onResume()
+    enforceFontScale()
   }
 
   /**

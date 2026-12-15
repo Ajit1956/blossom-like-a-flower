@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#090d16">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Blossom Usage">
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <title>Blossom App - Live Usage Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: rgba(18, 25, 43, 0.88);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-border-hover: rgba(255, 255, 255, 0.18);
+      --border-subtle: rgba(255, 255, 255, 0.05);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      
+      /* Vibrant Accents */
+      --c-blue: #38bdf8;
+      --c-teal: #14b8a6;
+      --c-green: #10b981;
+      --c-pink: #ec4899;
+      --c-purple: #8b5cf6;
+      --c-amber: #f59e0b;
+      --c-indigo: #6366f1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      background-image: 
+        radial-gradient(at 15% 15%, rgba(56, 189, 248, 0.12) 0px, transparent 45%),
+        radial-gradient(at 85% 85%, rgba(139, 92, 246, 0.12) 0px, transparent 45%),
+        radial-gradient(at 50% 50%, rgba(245, 158, 11, 0.05) 0px, transparent 50%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: stretch;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.35rem;
+      width: 100%;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      width: 100%;
+    }
+
+    .brand-icon {
+      font-size: clamp(1.6rem, 5.5vw, 2.2rem);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.3rem 0.5rem;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.45rem, 5.8vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      margin: 0;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: clamp(0.82rem, 3.2vw, 0.95rem);
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+      margin-top: 0.25rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 0.45rem 0.75rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 2s infinite;
+    }
+
+    .pulse-dot.active-pulse {
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    .refresh-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .refresh-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-1px);
+    }
+
+    /* 2-COUNTER ROW GRID (Fits 2 cards in one row on all phones) */
+    .counters-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      width: 100%;
+    }
+
+    .counter-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1rem 0.9rem 0.85rem;
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .counter-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--card-border-hover);
+    }
+
+    .counter-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .card-teal::before { background: linear-gradient(90deg, #14b8a6, #2dd4bf); }
+    .card-green::before { background: linear-gradient(90deg, #10b981, #34d399); }
+    .card-blue::before { background: linear-gradient(90deg, #38bdf8, #60a5fa); }
+    .card-purple::before { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+    .card-amber::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .card-indigo::before { background: linear-gradient(90deg, #6366f1, #818cf8); }
+
+    .counter-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.35rem, 8vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .val-teal { color: #2dd4bf; }
+    .val-green { color: #34d399; }
+    .val-blue { color: #38bdf8; }
+    .val-purple { color: #c084fc; }
+    .val-amber { color: #fbbf24; }
+    .val-indigo { color: #818cf8; }
+
+    .counter-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(0.92rem, 3.4vw, 1.05rem);
+      font-weight: 700;
+      color: #f1f5f9;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.2rem;
+      line-height: 1.2;
+    }
+
+    .counter-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+      font-weight: 500;
+    }
+
+    /* ROW 2: ACTIVE TODAY (LEFT) & TIMELINE (RIGHT) */
+    .active-timeline-row {
+      display: grid;
+      grid-template-columns: 125px minmax(0, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      align-items: stretch;
+    }
+
+    @media (max-width: 520px) {
+      .active-timeline-row {
+        grid-template-columns: 105px minmax(0, 1fr);
+        gap: 0.5rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .active-timeline-row {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+      }
+    }
+
+    .active-today-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 0;
+      padding: 1rem 0.5rem;
+    }
+
+    /* TIMELINE SECTION (ROW 2 RIGHT) */
+    .timeline-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.15rem 1rem;
+      backdrop-filter: blur(14px);
+      margin-bottom: 1.35rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .timeline-card-compact {
+      margin-bottom: 0;
+      padding: 0.85rem 0.75rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .timeline-ticks {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0 2px;
+      margin-top: 5px;
+      margin-bottom: 4px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* 6 EQUAL 4-HOUR INTERVAL COLUMNS FOR ACTIVE PHONES */
+    .timeline-intervals-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+      margin-top: 4px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      min-height: 48px;
+    }
+
+    .interval-col {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 1px;
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      min-width: 0;
+      overflow: visible;
+    }
+
+    .interval-col:last-child {
+      border-right: none;
+    }
+
+    /* BOLD COLORED NUMBER - NO BOX, MINIMAL SPACE, PLACED HORIZONTALLY */
+    .interval-num-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.92rem, 3.2vw, 1.15rem);
+      font-weight: 900;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+      position: relative;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      user-select: none;
+    }
+
+    .interval-num-btn:hover, .interval-num-btn:active {
+      transform: scale(1.35);
+      filter: brightness(1.25);
+    }
+
+    .interval-empty-placeholder {
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.1);
+      margin: auto;
+    }
+
+    .interval-tooltip {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 15, 28, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.7rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: normal;
+      width: max-content;
+      max-width: 230px;
+      text-align: left;
+      line-height: 1.4;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.15s ease;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+    }
+
+    .interval-num-btn:hover .interval-tooltip {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .timeline-detail-bar {
+      margin-top: 6px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      font-family: 'Outfit', sans-serif;
+      color: #94a3b8;
+      text-align: center;
+      min-height: 24px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      white-space: normal;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .timeline-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+
+    .timeline-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .timeline-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    /* 24-HOUR TRACK */
+    .timeline-track-wrap {
+      position: relative;
+      margin: 1.1rem 0 0.6rem;
+      padding: 0 4px;
+    }
+
+    .timeline-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 9999px;
+      position: relative;
+      overflow: visible;
+    }
+
+    .timeline-track-glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.25), rgba(16, 185, 129, 0.35), rgba(245, 158, 11, 0.35), rgba(236, 72, 153, 0.35));
+    }
+
+    /* CURRENT TIME NEEDLE */
+    .timeline-needle {
+      position: absolute;
+      top: -6px;
+      width: 2px;
+      height: 20px;
+      background: #f43f5e;
+      box-shadow: 0 0 6px #f43f5e;
+      z-index: 5;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    /* TIMELINE DOTS: Clean, glowing dots by default (number revealed on cursor hover!) */
+    .timeline-dot {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 1.5px solid #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timeline-dot-inner-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #ffffff;
+      opacity: 0;
+      line-height: 1;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+
+    .timeline-dot.stagger-up {
+      transform: translate(-50%, -95%);
+    }
+
+    .timeline-dot.stagger-down {
+      transform: translate(-50%, -5%);
+    }
+
+    /* WHEN CURSOR IS FIXED ON THE DOT: ENLARGE AND DISPLAY THE NUMBER POPUP */
+    .timeline-dot:hover, .timeline-dot:active, .timeline-dot.active-hover, .timeline-dot.highlighted {
+      transform: translate(-50%, -50%) scale(1.6) !important;
+      z-index: 35 !important;
+      box-shadow: 0 0 14px #ffffff, 0 0 20px currentColor !important;
+    }
+
+    .timeline-dot:hover .timeline-dot-inner-num,
+    .timeline-dot:active .timeline-dot-inner-num,
+    .timeline-dot.active-hover .timeline-dot-inner-num,
+    .timeline-dot.highlighted .timeline-dot-inner-num {
+      opacity: 1;
+    }
+
+    .timeline-dot.dev-1 {
+      border-color: #38bdf8;
+      background: #0284c7;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+    }
+
+    .timeline-dot.dev-2 {
+      border-color: #c084fc;
+      background: #7e22ce;
+      box-shadow: 0 0 8px rgba(168, 85, 247, 0.7);
+    }
+
+    .timeline-dot.dev-17 {
+      border-color: #34d399;
+      background: #047857;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    }
+
+    .timeline-dot.dev-other {
+      border-color: #fbbf24;
+      background: #d97706;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+    }
+
+    .timeline-dot.dimmed {
+      opacity: 0.18;
+      transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    /* FLOATING NUMBER TOOLTIP ABOVE DOT DISPLAYING THE NUMBER AND DEVICE DETAILS */
+    .timeline-dot-tooltip {
+      position: absolute;
+      bottom: calc(100% + 9px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: rgba(10, 15, 28, 0.96);
+      border: 1.5px solid var(--c-blue);
+      border-radius: 8px;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.72rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 12px rgba(56, 189, 248, 0.35);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .timeline-dot-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: inherit;
+    }
+
+    .timeline-dot:hover .timeline-dot-tooltip,
+    .timeline-dot:active .timeline-dot-tooltip,
+    .timeline-dot.active-hover .timeline-dot-tooltip,
+    .timeline-dot.highlighted .timeline-dot-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .tooltip-badge-num {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* DEVICE LEGEND ROW */
+    .timeline-device-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .device-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      border-radius: 9999px;
+      padding: 0.32rem 0.65rem 0.32rem 0.35rem;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .device-chip:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .device-chip.selected {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.15);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+    }
+
+    .chip-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .chip-badge.dev-1 { background: #0284c7; }
+    .chip-badge.dev-2 { background: #7e22ce; }
+    .chip-badge.dev-17 { background: #047857; }
+    .chip-badge.dev-other { background: #d97706; }
+
+    .chip-name {
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .chip-status {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* ALL 17 DEVICES SECTION */
+    .all-devices-toggle-wrap {
+      margin-top: 0.85rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .all-devices-toggle-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .all-devices-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #f1f5f9;
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .all-devices-container {
+      margin-top: 0.75rem;
+      max-height: 280px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .device-row-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.65rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .device-row-card:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateX(2px);
+    }
+
+    .device-row-card.highlighted-row {
+      border-color: var(--c-blue);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .device-row-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .device-row-num-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .device-row-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .device-row-title {
+      font-weight: 700;
+      color: #f1f5f9;
+      font-size: 0.78rem;
+    }
+
+    .device-row-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .device-row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .device-row-opens {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: #38bdf8;
+      font-size: 0.76rem;
+    }
+
+    .device-row-active-tag {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .chip-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: #10b981;
+      font-weight: 700;
+      font-size: 0.68rem;
+    }
+
+    .chip-live-badge::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 5px #10b981;
+    }
+
+    .timeline-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.65rem;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0 2px;
+    }
+
+    .timeline-info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-selected-time {
+      color: #38bdf8;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* FEATURE COUNTERS SECTION (ROW 4) */
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 1.35rem 0 0.85rem;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #f1f5f9;
+    }
+
+    /* 6 FEATURES (2 columns on mobile, 3 columns on tablet/desktop) */
+    .features-grid-6 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .features-grid-6 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 0.85rem 0.75rem;
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--card-border-hover);
+    }
+
+    .feature-header {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .feature-icon {
+      font-size: 1.25rem;
+      background: rgba(255, 255, 255, 0.05);
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      flex-shrink: 0;
+    }
+
+    .feature-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .feature-stats-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.45rem 0.55rem;
+    }
+
+    .fstat-col {
+      flex: 1;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .fstat-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .fstat-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .fstat-today { color: #38bdf8; }
+    .fstat-total { color: #e2e8f0; }
+
+    .fstat-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--card-border);
+    }
+
+    /* HISTORICAL LINE GRAPH CARD */
+    .chart-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.15rem 1rem 1rem;
+      backdrop-filter: blur(14px);
+      margin-top: 0.85rem;
+      width: 100%;
+      position: relative;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .chart-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .chart-main-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .chart-subtitle {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .chart-toggle-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 2.5px;
+      gap: 2px;
+    }
+
+    .chart-toggle-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.32rem 0.65rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .chart-toggle-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .chart-toggle-btn.active.mode-opens {
+      background: rgba(192, 132, 252, 0.2);
+      color: #c084fc;
+      border-color: rgba(192, 132, 252, 0.4);
+    }
+
+    .chart-selected-info {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      transition: all 0.2s ease;
+      line-height: 1.4;
+      overflow-x: auto;
+    }
+
+    .chart-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+    }
+
+    .chart-scroll-wrap::-webkit-scrollbar {
+      height: 4px;
+    }
+    .chart-scroll-wrap::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      height: 195px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease;
+      z-index: 10;
+    }
+
+    .chart-node:hover, .chart-node.active-hover {
+      transform: translate(-50%, -50%) scale(1.15);
+      z-index: 25;
+    }
+
+    .chart-node-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.12rem 0.38rem;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #38bdf8;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .chart-node.mode-opens .chart-node-badge {
+      border-color: rgba(192, 132, 252, 0.4);
+      color: #c084fc;
+    }
+
+    .chart-node.is-today .chart-node-badge {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+    }
+
+    .chart-node-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+      transition: all 0.2s ease;
+    }
+
+    .chart-node.mode-opens .chart-node-dot {
+      background: #c084fc;
+      box-shadow: 0 0 8px rgba(192, 132, 252, 0.8);
+    }
+
+    .chart-node.is-today .chart-node-dot {
+      background: #34d399;
+      box-shadow: 0 0 12px #34d399;
+      transform: scale(1.2);
+    }
+
+    .chart-node-x-label {
+      position: absolute;
+      top: 165px;
+      transform: translateX(-50%);
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .chart-node-x-label.is-today {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .chart-footer-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.65rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .legend-dot-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+    }
+
+    .legend-color-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 6px #38bdf8;
+      transition: all 0.2s ease;
+    }
+
+    .legend-note {
+      font-size: 0.68rem;
+      opacity: 0.75;
+    }
+
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <div class="brand-title-row">
+          <div class="brand-icon">🌸</div>
+          <h1>Blossom Usage</h1>
+        </div>
+        <p class="subtitle">Live Real-time App & Device Analytics</p>
+      </div>
+      <div class="header-actions">
+        <div class="status-badge">
+          <span class="pulse-dot" id="livePulseDot"></span>
+          <span id="statusText">Connecting...</span>
+        </div>
+        <button class="refresh-btn" onclick="fetchAnalytics()" id="refreshBtn">
+          <span>🔄</span> Refresh
+        </button>
+      </div>
+    </header>
+
+    <!-- ROW 1: INSTALLS (2 counters side-by-side) -->
+    <div class="counters-row-2">
+      <!-- 1. New Installs (Left) -->
+      <div class="counter-card card-teal">
+        <div class="counter-value val-teal" id="newInstallsCount">0</div>
+        <div class="counter-label">New installs</div>
+        <div class="counter-sub" id="newInstallsSub">New devices today</div>
+      </div>
+
+      <!-- 2. Total Installs (Right) -->
+      <div class="counter-card card-green">
+        <div class="counter-value val-green" id="totalInstallsCount">0</div>
+        <div class="counter-label">Total installs</div>
+        <div class="counter-sub">Cumulative devices</div>
+      </div>
+    </div>
+
+    <!-- ROW 2: ACTIVE TODAY (LEFT) & TIMELINE (RIGHT) -->
+    <div class="active-timeline-row">
+      <!-- Active Today (Left) -->
+      <div class="counter-card card-purple active-today-card">
+        <div class="counter-value val-purple" id="activeTodayCount">0</div>
+        <div class="counter-label">Active today</div>
+        <div class="counter-sub" id="activeTodaySub">Distinct phones today</div>
+      </div>
+
+      <!-- Timeline (Right, without dots) -->
+      <div class="timeline-card timeline-card-compact">
+        <div class="timeline-header">
+          <div class="timeline-title">
+            <span>🕒</span>
+            <span>Today's Activity Timeline</span>
+          </div>
+        </div>
+
+        <div class="timeline-track-wrap">
+          <div class="timeline-track" id="timelineTrack">
+            <div class="timeline-track-glow"></div>
+            <div class="timeline-needle" id="timelineNeedle" title="Current Time"></div>
+          </div>
+        </div>
+
+        <div class="timeline-ticks">
+          <span>12 AM</span>
+          <span>4 AM</span>
+          <span>8 AM</span>
+          <span>12 PM</span>
+          <span>4 PM</span>
+          <span>8 PM</span>
+          <span>12 AM</span>
+        </div>
+
+        <!-- 6 EQUAL 4-HOUR INTERVAL COLUMNS FOR ACTIVE PHONE NUMBERS -->
+        <div class="timeline-intervals-grid" id="timelineIntervalsGrid">
+          <div class="interval-col" id="intervalCol0" title="12 AM - 4 AM"></div>
+          <div class="interval-col" id="intervalCol1" title="4 AM - 8 AM"></div>
+          <div class="interval-col" id="intervalCol2" title="8 AM - 12 PM"></div>
+          <div class="interval-col" id="intervalCol3" title="12 PM - 4 PM"></div>
+          <div class="interval-col" id="intervalCol4" title="4 PM - 8 PM"></div>
+          <div class="interval-col" id="intervalCol5" title="8 PM - 12 AM"></div>
+        </div>
+
+        <div class="timeline-detail-bar" id="timelineDetailBar">Click any number to view phone & time</div>
+
+        <!-- ALL INSTALLED DEVICES ACCORDION -->
+        <div class="all-devices-toggle-wrap">
+          <button type="button" class="all-devices-toggle-btn" id="allDevicesToggleBtn" onclick="toggleAllDevicesList()">
+            <span style="display:flex;align-items:center;gap:6px;">
+              <span>📱</span>
+              <span>All Installed Devices (<span id="allDevicesCountLabel">12</span> Physical Phones)</span>
+            </span>
+            <span id="allDevicesArrow">▼</span>
+          </button>
+        </div>
+        <div class="all-devices-container" id="allDevicesContainer" style="display:none;">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 4: SIX FEATURE COUNTERS -->
+    <div class="section-title-wrap">
+      <span class="section-title">Feature Counters</span>
+    </div>
+
+    <div class="features-grid-6">
+      <!-- 1. Identify Flowers (Camera) -->
+      <div class="feature-card">
+        <div class="feature-header">
+          <span class="feature-icon">📷</span>
+          <span class="feature-name">Identify</span>
+        </div>
+        <div class="feature-stats-box">
+          <div class="fstat-col">
+            <span class="fstat-label">Today</span>
+            <span class="fstat-num fstat-today" id="featCameraToday">0</span>
+          </div>
+          <div class="fstat-divider"></div>
+          <div class="fstat-col">
+            <span class="fstat-label">Total</span>
+            <span class="fstat-num fstat-total" id="featCameraTotal">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Explore Library -->
+      <div class="feature-card">
+        <div class="feature-header">
+          <span class="feature-icon">📚</span>
+          <span class="feature-name">Explore</span>
+        </div>
+        <div class="feature-stats-box">
+          <div class="fstat-col">
+            <span class="fstat-label">Today</span>
+            <span class="fstat-num fstat-today" id="featExploreToday">0</span>
+          </div>
+          <div class="fstat-divider"></div>
+          <div class="fstat-col">
+            <span class="fstat-label">Total</span>
+            <span class="fstat-num fstat-total" id="featExploreTotal">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Themes -->
+      <div class="feature-card">
+        <div class="feature-header">
+          <span class="feature-icon">🎨</span>
+          <span class="feature-name">Themes</span>
+        </div>
+        <div class="feature-stats-box">
+          <div class="fstat-col">
+            <span class="fstat-label">Today</span>
+            <span class="fstat-num fstat-today" id="featThemesToday">0</span>
+          </div>
+          <div class="fstat-divider"></div>
+          <div class="fstat-col">
+            <span class="fstat-label">Total</span>
+            <span class="fstat-num fstat-total" id="featThemesTotal">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Games -->
+      <div class="feature-card">
+        <div class="feature-header">
+          <span class="feature-icon">🎮</span>
+          <span class="feature-name">Games</span>
+        </div>
+        <div class="feature-stats-box">
+          <div class="fstat-col">
+            <span class="fstat-label">Today</span>
+            <span class="fstat-num fstat-today" id="featGamesToday">0</span>
+          </div>
+          <div class="fstat-divider"></div>
+          <div class="fstat-col">
+            <span class="fstat-label">Total</span>
+            <span class="fstat-num fstat-total" id="featGamesTotal">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Links -->
+      <div class="feature-card">
+        <div class="feature-header">
+          <span class="feature-icon">🔗</span>
+          <span class="feature-name">Links</span>
+        </div>
+        <div class="feature-stats-box">
+          <div class="fstat-col">
+            <span class="fstat-label">Today</span>
+            <span class="fstat-num fstat-today" id="featLinksToday">0</span>
+          </div>
+          <div class="fstat-divider"></div>
+          <div class="fstat-col">
+            <span class="fstat-label">Total</span>
+            <span class="fstat-num fstat-total" id="featLinksTotal">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Flower of the Day -->
+      <div class="feature-card">
+        <div class="feature-header">
+          <span class="feature-icon">❀</span>
+          <span class="feature-name">Flower of Day</span>
+        </div>
+        <div class="feature-stats-box">
+          <div class="fstat-col">
+            <span class="fstat-label">Today</span>
+            <span class="fstat-num fstat-today" id="featFotdToday">0</span>
+          </div>
+          <div class="fstat-divider"></div>
+          <div class="fstat-col">
+            <span class="fstat-label">Total</span>
+            <span class="fstat-num fstat-total" id="featFotdTotal">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 5: FEATURE SUMMARY USES (2 counters side-by-side) -->
+    <div class="counters-row-2">
+      <!-- Left: Running count of features opened and used in the day -->
+      <div class="counter-card card-amber">
+        <div class="counter-value val-amber" id="featuresTodayCount">0</div>
+        <div class="counter-label">Features today</div>
+        <div class="counter-sub">Feature uses today</div>
+      </div>
+
+      <!-- Right: Cumulative uses of the features opened and used all-time -->
+      <div class="counter-card card-indigo">
+        <div class="counter-value val-indigo" id="totalFeaturesCount">0</div>
+        <div class="counter-label">Total features</div>
+        <div class="counter-sub">All-time feature uses</div>
+      </div>
+    </div>
+
+    <!-- DAILY USAGE & ACTIVE DEVICES LINE GRAPH -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div class="chart-title-group">
+          <div class="chart-main-title" id="chartMainTitle">📈 Daily Active Devices</div>
+          <div class="chart-subtitle" id="chartSubTitle">Unique phones that opened Blossom per day</div>
+        </div>
+        <div class="chart-toggle-group">
+          <button type="button" class="chart-toggle-btn active" id="btnChartDevices" onclick="setChartMetric('devices')">📱 Devices</button>
+          <button type="button" class="chart-toggle-btn" id="btnChartOpens" onclick="setChartMetric('opens')">⚡ Opens</button>
+        </div>
+      </div>
+
+      <!-- Detail tooltip banner on hover/tap -->
+      <div class="chart-selected-info" id="chartSelectedInfo">
+        Tap or hover any date to inspect active devices
+      </div>
+
+      <div class="chart-scroll-wrap" id="chartScrollWrap">
+        <div class="chart-canvas-wrap" id="chartCanvasWrap">
+          <svg class="chart-svg" id="chartSvg"></svg>
+          <div class="chart-nodes-overlay" id="chartNodesOverlay"></div>
+        </div>
+      </div>
+
+      <div class="chart-footer-legend">
+        <span class="legend-dot-label">
+          <span class="legend-color-dot" id="legendDotColor"></span>
+          <span id="legendMetricText">Active Phones (DAU)</span>
+        </span>
+        <span class="legend-note">Excludes mock/test IDs • Direct Firestore telemetry</span>
+      </div>
+    </div>
+
+    <footer>
+      <p>Direct Firestore REST API Connection (0 Cloud Run compute cost) · Auto-refreshes every 30s</p>
+    </footer>
+  </div>
+
+  <script>
+    const FIRESTORE_BASE = 'https://firestore.googleapis.com/v1/projects/primary-class-resource/databases/(default)/documents';
+
+    function formatTimeAMPM(d) {
+      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
+    }
+
+    async function fetchAnalytics() {
+      const refreshBtn = document.getElementById('refreshBtn');
+      if (refreshBtn) refreshBtn.style.opacity = '0.5';
+
+      try {
+        const now = new Date();
+        const todayUtcStr = now.toISOString().slice(0, 10);
+
+        // Fetch daily stats, user sessions, and feature counters directly from Firestore in parallel (0 Cloud Run cost!)
+        const [dailyRes, usersRes, featRes] = await Promise.all([
+          fetch(`${FIRESTORE_BASE}/daily_stats?pageSize=50`),
+          fetch(`${FIRESTORE_BASE}/user_sessions?pageSize=100`),
+          fetch(`${FIRESTORE_BASE}/system_stats/features`)
+        ]);
+
+        const dailyData = dailyRes.ok ? await dailyRes.json() : {};
+        const usersData = usersRes.ok ? await usersRes.json() : {};
+        const featData = featRes.ok ? await featRes.json() : {};
+
+        // 1. Process user sessions
+        const recentUsers = (usersData.documents || []).map(doc => {
+          const f = doc.fields || {};
+          const firstSeen = f.first_seen?.timestampValue || '';
+          const firstDate = f.first_date?.stringValue || (firstSeen ? firstSeen.slice(0, 10) : '');
+          return {
+            user_id: f.user_id?.stringValue || doc.name.split('/').pop(),
+            device: f.device?.stringValue || 'Unknown',
+            last_active: f.last_active?.timestampValue || '',
+            last_action: f.last_action?.stringValue || '',
+            last_date: f.last_date?.stringValue || '',
+            first_seen: firstSeen,
+            first_date: firstDate,
+            effective_install_date: (firstSeen ? firstSeen.slice(0, 10) : firstDate) || '',
+            status: f.status?.stringValue || 'active',
+            open_count: parseInt(f.open_count?.integerValue || 1, 10)
+          };
+        });
+
+        // Filter genuine devices (excluding test/mock IDs)
+        const realUsers = recentUsers.filter(u => 
+          u.user_id && !u.user_id.startsWith('test_') && u.user_id !== 'anonymous_device_id'
+        );
+
+        // Total Installs (all-time physical devices)
+        const totalInstalls = realUsers.length;
+
+        // Active Now: Devices opened and running at the moment (heartbeat within 2.5 minutes)
+        const nowMs = Date.now();
+        const activeNowDevices = realUsers.filter(u => {
+          if (!u.last_active) return false;
+          const diffMin = (nowMs - new Date(u.last_active).getTime()) / 60000;
+          return u.status === 'active' && diffMin <= 2.5;
+        });
+        const activeNowCount = activeNowDevices.length;
+
+        // 2. Process daily stats & activity timeline
+        let todayOpens = 0;
+        let todayDevices = 0;
+        let todayNewInstalls = 0;
+        let activityTimes = [];
+        const dailyHistory = {};
+
+        let todayFeatures = {
+          camera: 0,
+          explore: 0,
+          themes: 0,
+          games: 0,
+          links: 0,
+          flower_of_the_day: 0
+        };
+
+        (dailyData.documents || []).forEach(doc => {
+          const fields = doc.fields || {};
+          const dStr = fields.date?.stringValue || doc.name.split('/').pop();
+          const opens = parseInt(fields.opens?.integerValue || 0, 10);
+          const devVals = fields.active_devices?.arrayValue?.values || [];
+          const devices = devVals.map(v => v.stringValue || '').filter(Boolean);
+          const realDevices = devices.filter(d => !d.startsWith('test_') && d !== 'anonymous_device_id');
+          
+          dailyHistory[dStr] = {
+            opens: opens,
+            unique_devices: realDevices.length,
+            device_ids: realDevices
+          };
+
+          if (dStr === todayUtcStr) {
+            todayOpens = opens;
+
+            // Cross-reference with realUsers currently active today
+            const activeUsersToday = (realUsers || []).filter(u => u.last_active && (u.last_active.startsWith(todayUtcStr) || u.last_date === todayUtcStr));
+            const activeUserIdsToday = activeUsersToday.map(u => u.user_id);
+            const combinedDevices = Array.from(new Set([...realDevices, ...activeUserIdsToday]));
+            todayDevices = combinedDevices.length;
+            dailyHistory[dStr].unique_devices = combinedDevices.length;
+            dailyHistory[dStr].device_ids = combinedDevices;
+
+            // New Installs recorded for today: filter out any existing device reinstalling/updating
+            const rawNewVals = fields.new_installs?.arrayValue?.values || fields.new_devices_list?.arrayValue?.values || [];
+            const filteredNew = rawNewVals.map(v => v.stringValue || '').filter(id => id && !id.startsWith('test_') && id !== 'anonymous_device_id');
+            const genuineNewToday = filteredNew.filter(id => {
+              const u = realUsers.find(user => user.user_id === id);
+              if (!u) return true;
+              return !u.effective_install_date || u.effective_install_date === todayUtcStr;
+            });
+            todayNewInstalls = genuineNewToday.length;
+
+            // Activity timeline timestamps
+            const timeVals = fields.activity_times?.arrayValue?.values || [];
+            activityTimes = timeVals.map(v => v.stringValue || '').filter(Boolean);
+
+            const dayFeat = fields.features?.mapValue?.fields || {};
+            todayFeatures = {
+              camera: parseInt(dayFeat.camera?.integerValue || 0, 10),
+              explore: parseInt(dayFeat.explore?.integerValue || 0, 10),
+              themes: parseInt(dayFeat.themes?.integerValue || 0, 10),
+              games: parseInt(dayFeat.games?.integerValue || 0, 10),
+              links: parseInt(dayFeat.links?.integerValue || 0, 10),
+              flower_of_the_day: parseInt(dayFeat.flower_of_the_day?.integerValue || dayFeat.fotd?.integerValue || 0, 10)
+            };
+          }
+        });
+
+        // Cross-check new installs against genuine first install dates (ensuring updates/reinstalls are NEVER counted)
+        const genuineUsersInstalledToday = realUsers.filter(u => u.effective_install_date === todayUtcStr).length;
+        todayNewInstalls = Math.min(todayNewInstalls, genuineUsersInstalledToday);
+        if (todayNewInstalls === 0 && genuineUsersInstalledToday > 0) {
+          todayNewInstalls = genuineUsersInstalledToday;
+        }
+
+        // Also add today's users' last_active timestamps to activityTimes to guarantee immediate timeline visibility
+        realUsers.forEach(u => {
+          if (u.last_active && u.last_active.startsWith(todayUtcStr)) {
+            const tagged = `${u.last_active}|${u.user_id}`;
+            if (!activityTimes.some(t => t.startsWith(u.last_active) || t.includes(u.user_id))) {
+              activityTimes.push(tagged);
+            }
+          }
+        });
+
+        // 3. Process features all-time
+        const featFields = featData.fields || {};
+        const featuresTotal = {
+          camera: parseInt(featFields.camera?.integerValue || 0, 10),
+          explore: parseInt(featFields.explore?.integerValue || 0, 10),
+          themes: parseInt(featFields.themes?.integerValue || 0, 10),
+          games: parseInt(featFields.games?.integerValue || 0, 10),
+          links: parseInt(featFields.links?.integerValue || 0, 10),
+          flower_of_the_day: parseInt(featFields.flower_of_the_day?.integerValue || featFields.fotd?.integerValue || 0, 10)
+        };
+
+        renderDashboard({
+          new_installs: todayNewInstalls,
+          total_installs: totalInstalls,
+          active_now: activeNowCount,
+          active_today: todayDevices,
+          today_opens: todayOpens,
+          activity_times: activityTimes,
+          features_today: todayFeatures,
+          features_total: featuresTotal,
+          daily_history: dailyHistory,
+          todayUtcStr: todayUtcStr,
+          realUsers: realUsers
+        });
+
+      } catch (err) {
+        console.error('Error fetching analytics from Firestore:', err);
+        document.getElementById('statusText').innerText = 'Reconnecting...';
+      } finally {
+        if (refreshBtn) refreshBtn.style.opacity = '1';
+      }
+    }
+
+    function renderDashboard(data) {
+      const now = new Date();
+      document.getElementById('statusText').innerText = 'Live • ' + formatTimeAMPM(now);
+
+      const pulseDot = document.getElementById('livePulseDot');
+      if (data.active_now > 0) {
+        pulseDot.classList.add('active-pulse');
+      } else {
+        pulseDot.classList.remove('active-pulse');
+      }
+
+      // ROW 1: INSTALLS
+      document.getElementById('newInstallsCount').innerText = data.new_installs.toLocaleString();
+      document.getElementById('totalInstallsCount').innerText = data.total_installs.toLocaleString();
+      const allCountLabel = document.getElementById('allDevicesCountLabel');
+      if (allCountLabel) allCountLabel.innerText = data.total_installs;
+
+      // ROW 2: ACTIVE DEVICES
+      const activeNowEl = document.getElementById('activeNowCount');
+      if (activeNowEl) activeNowEl.innerText = data.active_now.toLocaleString();
+      document.getElementById('activeTodayCount').innerText = data.active_today.toLocaleString();
+      const activeTodaySub = document.getElementById('activeTodaySub');
+      if (activeTodaySub) {
+        activeTodaySub.innerText = `${data.active_today} phones (${(data.today_opens || 0).toLocaleString()} opens today)`;
+      }
+
+      // ROW 2 RIGHT: TIMELINE (WITHOUT DOTS, WITH ACTIVE PHONE NUMBERS & TIMES BELOW)
+      renderTimeline(data.activity_times, now, data.realUsers, data.todayUtcStr);
+
+      // ROW 4: SIX FEATURE COUNTERS
+      const ft = data.features_today || {};
+      const fc = data.features_total || {};
+
+      document.getElementById('featCameraToday').innerText = (ft.camera || 0).toLocaleString();
+      document.getElementById('featCameraTotal').innerText = (fc.camera || 0).toLocaleString();
+
+      document.getElementById('featExploreToday').innerText = (ft.explore || 0).toLocaleString();
+      document.getElementById('featExploreTotal').innerText = (fc.explore || 0).toLocaleString();
+
+      document.getElementById('featThemesToday').innerText = (ft.themes || 0).toLocaleString();
+      document.getElementById('featThemesTotal').innerText = (fc.themes || 0).toLocaleString();
+
+      document.getElementById('featGamesToday').innerText = (ft.games || 0).toLocaleString();
+      document.getElementById('featGamesTotal').innerText = (fc.games || 0).toLocaleString();
+
+      document.getElementById('featLinksToday').innerText = (ft.links || 0).toLocaleString();
+      document.getElementById('featLinksTotal').innerText = (fc.links || 0).toLocaleString();
+
+      const fotdToday = ft.flower_of_the_day || ft.fotd || 0;
+      const fotdTotal = fc.flower_of_the_day || fc.fotd || 0;
+      document.getElementById('featFotdToday').innerText = fotdToday.toLocaleString();
+      document.getElementById('featFotdTotal').innerText = fotdTotal.toLocaleString();
+
+      // ROW 5: SUMMARY USES
+      const featuresTodaySum = (ft.camera || 0) + (ft.explore || 0) + (ft.themes || 0) + (ft.games || 0) + (ft.links || 0) + fotdToday;
+      const totalFeaturesSum = (fc.camera || 0) + (fc.explore || 0) + (fc.themes || 0) + (fc.games || 0) + (fc.links || 0) + fotdTotal;
+
+      document.getElementById('featuresTodayCount').innerText = featuresTodaySum.toLocaleString();
+      document.getElementById('totalFeaturesCount').innerText = totalFeaturesSum.toLocaleString();
+
+      // LINE GRAPH (DEFAULT: ACTIVE DEVICES PER DAY)
+      renderDailyChart(data.daily_history, data.todayUtcStr, data.realUsers);
+    }
+
+    let selectedDeviceFilter = null;
+
+    // Toggle for the collapsible list of all 17 installed devices
+    function toggleAllDevicesList() {
+      const container = document.getElementById('allDevicesContainer');
+      const arrow = document.getElementById('allDevicesArrow');
+      if (!container) return;
+      if (container.style.display === 'none' || container.style.display === '') {
+        container.style.display = 'flex';
+        if (arrow) arrow.innerText = '▲';
+      } else {
+        container.style.display = 'none';
+        if (arrow) arrow.innerText = '▼';
+      }
+    }
+
+    // Build the ordered device registry using Option 2:
+    // iPhones: I1, I2, ... (Ajit's iPhone = I1)
+    // Androids: A1, A2, ... A16 (Motorola Phone = A1, subsequent installs in chronological order)
+    function buildAllDevicesRegistry(realUsers, todayUtcStr) {
+      const iphoneId = 'dev_ios_59C45AC4-4421-4ECC-8C17-AFDA705C5F1B';
+      const motoId = 'dev_android_7a15e0201fe0b563';
+
+      const iosUsers = (realUsers || []).filter(u => 
+        u.user_id === iphoneId || (u.device && u.device.toLowerCase().includes('ios')) || (u.user_id && u.user_id.startsWith('dev_ios'))
+      );
+      const androidUsers = (realUsers || []).filter(u => !iosUsers.includes(u));
+
+      // Sort iOS users (Ajit's iPhone always I1)
+      iosUsers.sort((a, b) => {
+        if (a.user_id === iphoneId) return -1;
+        if (b.user_id === iphoneId) return 1;
+        const tA = new Date(a.first_seen || a.first_date || 0).getTime();
+        const tB = new Date(b.first_seen || b.first_date || 0).getTime();
+        return tA - tB;
+      });
+
+      // Sort Android users (Motorola phone always A1)
+      androidUsers.sort((a, b) => {
+        if (a.user_id === motoId) return -1;
+        if (b.user_id === motoId) return 1;
+        const tA = new Date(a.first_seen || a.first_date || 0).getTime();
+        const tB = new Date(b.first_seen || b.first_date || 0).getTime();
+        return tA - tB;
+      });
+
+      const registry = {};
+      const palette = ['#c084fc', '#34d399', '#fbbf24', '#f472b6', '#a78bfa', '#38bdf8', '#fb923c', '#4ade80', '#818cf8', '#f87171', '#2dd4bf', '#e879f9'];
+
+      // Register iPhones: I1, I2...
+      iosUsers.forEach((u, i) => {
+        const num = i + 1;
+        const code = `I${num}`;
+        registry[u.user_id] = {
+          num: num,
+          code: code,
+          shortName: code,
+          name: num === 1 ? "Iphone-1" : `Iphone-${num}`,
+          platform: 'iOS',
+          model: u.device || 'iOS',
+          cls: 'dev-1',
+          color: '#38bdf8',
+          user: u
+        };
+      });
+
+      // Register Androids: A1 (Motorola), A2, A3... A16
+      androidUsers.forEach((u, i) => {
+        const num = i + 1;
+        const code = `A${num}`;
+        const color = num === 1 ? '#c084fc' : palette[i % palette.length];
+        registry[u.user_id] = {
+          num: num,
+          code: code,
+          shortName: code,
+          name: num === 1 ? "Android-1 (Moto)" : `Android-${num}`,
+          platform: 'Android',
+          model: u.device || 'Android',
+          cls: num === 1 ? 'dev-2' : 'dev-other',
+          color: color,
+          user: u
+        };
+      });
+
+      return registry;
+    }
+
+    // Renders the 24-Hour Timeline Track with clean glowing dots by default, revealing the device number on hover
+    function renderTimeline(times, now, realUsers, todayUtcStr) {
+      const track = document.getElementById('timelineTrack');
+      const badge = document.getElementById('timelineCountBadge');
+      const infoTime = document.getElementById('timelineSelectedTime');
+      const needle = document.getElementById('timelineNeedle');
+      const legendContainer = document.getElementById('timelineDeviceLegend');
+      const allDevicesContainer = document.getElementById('allDevicesContainer');
+
+      // 1. Build the exact 17-device registry (#1 iPhone, #2 Motorola, #3-#17 install order)
+      const registry = buildAllDevicesRegistry(realUsers, todayUtcStr);
+
+      function getDev(userId, platform) {
+        if (userId && registry[userId]) return registry[userId];
+        if (platform === 'iOS' || (userId && userId.startsWith('dev_ios'))) {
+          return registry['dev_ios_59C45AC4-4421-4ECC-8C17-AFDA705C5F1B'];
+        }
+        return registry['dev_android_7a15e0201fe0b563'] || {
+          num: 2,
+          name: "Android-2",
+          shortName: "Android-2",
+          cls: "dev-2",
+          color: "#c084fc"
+        };
+      }
+
+      // Position current time needle
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+      const currentPct = Math.min(100, Math.max(0, (currentMinutes / 1440) * 100));
+      needle.style.left = `${currentPct}%`;
+
+      // Clear existing dots
+      const oldDots = track.querySelectorAll('.timeline-dot');
+      oldDots.forEach(d => d.remove());
+
+      const points = [];
+      const seenKeys = new Set();
+
+      function addPoint(tDate, device) {
+        if (!tDate || isNaN(tDate.getTime()) || !device) return;
+        const minutes = tDate.getHours() * 60 + tDate.getMinutes();
+        const key = `${device.num}-${minutes}`;
+        if (seenKeys.has(key)) return;
+        seenKeys.add(key);
+
+        const pct = Math.min(99.2, Math.max(0.8, (minutes / 1440) * 100));
+        points.push({
+          date: tDate,
+          minutes: minutes,
+          pct: pct,
+          device: device
+        });
+      }
+
+      // 2. Process activity_times for today
+      (times || []).forEach(raw => {
+        if (!raw) return;
+        let timeStr = raw;
+        let devId = null;
+
+        if (raw.includes('|')) {
+          const parts = raw.split('|');
+          timeStr = parts[0];
+          devId = parts[1];
+        } else if (raw.includes('#')) {
+          const parts = raw.split('#');
+          timeStr = parts[0];
+          devId = parts[1];
+        }
+
+        const tDate = new Date(timeStr);
+        if (isNaN(tDate.getTime())) return;
+
+        let dev = null;
+        if (devId) {
+          dev = getDev(devId);
+        } else {
+          // If no devId is tagged, attribute to genuinely active devices today
+          const activeUsersToday = (realUsers || []).filter(u => u.last_active && (u.last_active.startsWith(todayUtcStr) || u.last_date === todayUtcStr));
+          if (activeUsersToday.length === 1) {
+            dev = getDev(activeUsersToday[0].user_id, activeUsersToday[0].device);
+          } else if (activeUsersToday.length > 1) {
+            let closestUser = null;
+            let minDiff = Infinity;
+            activeUsersToday.forEach(u => {
+              if (u.last_active) {
+                const diff = Math.abs(new Date(u.last_active).getTime() - tDate.getTime());
+                if (diff < minDiff) {
+                  minDiff = diff;
+                  closestUser = u;
+                }
+              }
+            });
+            dev = closestUser ? getDev(closestUser.user_id, closestUser.device) : null;
+          }
+        }
+
+        addPoint(tDate, dev);
+      });
+
+      // 3. Ensure every device active today has its last_active plotted
+      (realUsers || []).forEach(u => {
+        if (!u.last_active) return;
+        const uDate = new Date(u.last_active);
+        if (isNaN(uDate.getTime())) return;
+        if (u.last_active.startsWith(todayUtcStr) || u.last_date === todayUtcStr) {
+          const dev = getDev(u.user_id, u.device);
+          addPoint(uDate, dev);
+        }
+      });
+
+      // Sort points chronologically
+      points.sort((a, b) => a.minutes - b.minutes);
+
+      if (badge) badge.innerText = `${points.length} events today`;
+      if (infoTime) infoTime.innerText = 'Active phones today';
+
+      // 4. Helper to group consecutive pings (<=8 mins apart) into discrete open sessions with duration
+      function clusterSessions(datesList) {
+        if (!datesList || datesList.length === 0) return [];
+        const sorted = datesList
+          .slice()
+          .sort((a, b) => a.getTime() - b.getTime());
+
+        const sessions = [];
+        let curStart = sorted[0];
+        let curEnd = sorted[0];
+
+        for (let i = 1; i < sorted.length; i++) {
+          const d = sorted[i];
+          const diffMinutes = (d.getTime() - curEnd.getTime()) / 60000;
+          if (diffMinutes <= 8) {
+            curEnd = d;
+          } else {
+            sessions.push({ start: curStart, end: curEnd });
+            curStart = d;
+            curEnd = d;
+          }
+        }
+        sessions.push({ start: curStart, end: curEnd });
+
+        return sessions.map(s => {
+          const startStr = formatTimeAMPM(s.start);
+          const durationMin = Math.round((s.end.getTime() - s.start.getTime()) / 60000);
+          return {
+            start: s.start,
+            end: s.end,
+            startStr: startStr,
+            durationMin: durationMin,
+            text: durationMin >= 1 ? `${startStr} (~${durationMin}m)` : startStr
+          };
+        });
+      }
+
+      // Distribute active phone sessions into the 6 four-hour intervals
+      // 0: 12 AM - 4 AM | 1: 4 AM - 8 AM | 2: 8 AM - 12 PM | 3: 12 PM - 4 PM | 4: 4 PM - 8 PM | 5: 8 PM - 12 AM
+      const intervalBuckets = [new Map(), new Map(), new Map(), new Map(), new Map(), new Map()];
+
+      function addPointToInterval(dev, dDate) {
+        if (!dev || !dDate || isNaN(dDate.getTime())) return;
+        const hour = dDate.getHours();
+        const intervalIdx = Math.min(5, Math.max(0, Math.floor(hour / 4)));
+        const bucket = intervalBuckets[intervalIdx];
+
+        if (!bucket.has(dev.code)) {
+          bucket.set(dev.code, {
+            dev: dev,
+            dates: []
+          });
+        }
+        bucket.get(dev.code).dates.push(dDate);
+      }
+
+      points.forEach(pt => {
+        addPointToInterval(pt.device, pt.date);
+      });
+
+      // 5. Render active phone numbers and their sessions under each corresponding 4-hour interval
+      for (let i = 0; i < 6; i++) {
+        const col = document.getElementById(`intervalCol${i}`);
+        if (!col) continue;
+        col.innerHTML = '';
+
+        const bucket = intervalBuckets[i];
+        if (bucket.size === 0) {
+          col.innerHTML = '<span class="interval-empty-placeholder">—</span>';
+        } else {
+          // Sort phone numbers (iOS first, then Android in ascending order A1, A2, etc.)
+          const sortedDevs = Array.from(bucket.values()).sort((a, b) => {
+            if (a.dev.platform !== b.dev.platform) {
+              return a.dev.platform === 'iOS' ? -1 : 1;
+            }
+            return a.dev.num - b.dev.num;
+          });
+
+          sortedDevs.forEach(item => {
+            const sessions = clusterSessions(item.dates);
+            const numBtn = document.createElement('span');
+            numBtn.className = 'interval-num-btn';
+            numBtn.style.color = item.dev.color;
+
+            // If phone opened multiple distinct times in this 4-hour window, show count badge e.g. A1 (2)
+            const countBadge = sessions.length > 1 ? `<sup style="font-size:0.62rem;opacity:0.85;margin-left:1px;font-weight:700;">(${sessions.length})</sup>` : '';
+
+            const sessionsHtml = sessions.map(s => `• ${s.text}`).join('<br/>');
+            const sessionsBarText = sessions.map(s => s.text).join(' • ');
+
+            numBtn.innerHTML = `
+              ${item.dev.shortName}${countBadge}
+              <div class="interval-tooltip">
+                <strong>${item.dev.code}: ${item.dev.model}</strong><br/>
+                ${sessionsHtml}
+              </div>
+            `;
+
+            const showInfo = () => {
+              const detailBar = document.getElementById('timelineDetailBar');
+              if (detailBar) {
+                detailBar.innerHTML = `📱 <span style="color:${item.dev.color};font-weight:bold;">${item.dev.code} (${item.dev.model})</span> • ${sessionsBarText}`;
+              }
+            };
+
+            numBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              showInfo();
+            });
+
+            numBtn.addEventListener('mouseenter', showInfo);
+            numBtn.addEventListener('touchstart', showInfo, { passive: true });
+
+            col.appendChild(numBtn);
+          });
+        }
+      }
+
+      // 6. Render the complete "All 17 Installed Devices" list in installation order
+      if (allDevicesContainer) {
+        allDevicesContainer.innerHTML = '';
+
+        const allList = Object.values(registry).sort((a, b) => {
+          if (a.platform !== b.platform) return a.platform === 'iOS' ? -1 : 1;
+          return a.num - b.num;
+        });
+
+        allList.forEach(dev => {
+          const u = dev.user || {};
+          const row = document.createElement('div');
+          row.className = `device-row-card ${selectedDeviceFilter === dev.code ? 'highlighted-row' : ''}`;
+          row.dataset.deviceCode = dev.code;
+
+          const firstDateStr = u.first_date || (u.first_seen ? u.first_seen.slice(0, 10) : 'Unknown');
+          const opens = u.open_count || 1;
+          const isActiveToday = u.last_active && (u.last_active.startsWith(todayUtcStr) || u.last_date === todayUtcStr);
+
+          row.innerHTML = `
+            <div class="device-row-left">
+              <span class="device-row-num-badge ${dev.cls}">${dev.shortName}</span>
+              <div class="device-row-info">
+                <span class="device-row-title">${dev.code} • ${dev.model} ${isActiveToday ? '🟢' : ''}</span>
+                <span class="device-row-sub">Installed: ${firstDateStr}</span>
+              </div>
+            </div>
+            <div class="device-row-right">
+              <span class="device-row-opens">${opens} open${opens === 1 ? '' : 's'}</span>
+              <span class="device-row-active-tag">${isActiveToday ? 'Active Today' : (u.last_active ? 'Last: ' + u.last_active.slice(0, 10) : '')}</span>
+            </div>
+          `;
+
+          row.addEventListener('click', () => {
+            selectedDeviceFilter = dev.code;
+            const count = points.filter(p => p.device.code === dev.code).length;
+            if (infoTime) {
+              infoTime.innerHTML = `Filtered to <span style="color:${dev.color};font-weight:bold;">${dev.code} (${dev.model})</span> (${count} session${count === 1 ? '' : 's'} today)`;
+            }
+            updateFilterUi();
+            track.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+
+          allDevicesContainer.appendChild(row);
+        });
+      }
+
+      function highlightDevice(num) {
+        selectedDeviceFilter = (selectedDeviceFilter === num) ? null : num;
+        updateFilterUi();
+      }
+
+      function updateFilterUi() {
+        const allDots = track.querySelectorAll('.timeline-dot');
+        const allChips = legendContainer ? legendContainer.querySelectorAll('.device-chip') : [];
+        const allRows = allDevicesContainer ? allDevicesContainer.querySelectorAll('.device-row-card') : [];
+
+        allChips.forEach(c => {
+          if (selectedDeviceFilter && parseInt(c.dataset.deviceNum, 10) === selectedDeviceFilter) {
+            c.classList.add('selected');
+          } else {
+            c.classList.remove('selected');
+          }
+        });
+
+        allRows.forEach(r => {
+          if (selectedDeviceFilter && parseInt(r.dataset.deviceNum, 10) === selectedDeviceFilter) {
+            r.classList.add('highlighted-row');
+          } else {
+            r.classList.remove('highlighted-row');
+          }
+        });
+
+        allDots.forEach(d => {
+          const dNum = parseInt(d.dataset.deviceNum, 10);
+          if (!selectedDeviceFilter) {
+            d.classList.remove('dimmed');
+            d.classList.remove('highlighted');
+          } else if (dNum === selectedDeviceFilter) {
+            d.classList.remove('dimmed');
+            d.classList.add('highlighted');
+          } else {
+            d.classList.add('dimmed');
+            d.classList.remove('highlighted');
+          }
+        });
+      }
+
+      if (selectedDeviceFilter) {
+        updateFilterUi();
+      }
+    }
+
+    let currentChartMetric = 'devices'; // 'devices' | 'opens'
+    let cachedChartData = null;
+
+    function setChartMetric(metric) {
+      currentChartMetric = metric;
+      const btnDev = document.getElementById('btnChartDevices');
+      const btnOp = document.getElementById('btnChartOpens');
+      const titleEl = document.getElementById('chartMainTitle');
+      const subEl = document.getElementById('chartSubTitle');
+      const legendDot = document.getElementById('legendDotColor');
+      const legendText = document.getElementById('legendMetricText');
+
+      if (metric === 'devices') {
+        if (btnDev) { btnDev.classList.add('active'); btnDev.classList.remove('mode-opens'); }
+        if (btnOp) { btnOp.classList.remove('active'); btnOp.classList.remove('mode-opens'); }
+        if (titleEl) titleEl.innerHTML = '📈 Daily Active Devices';
+        if (subEl) subEl.innerText = 'Unique phones that opened Blossom per day';
+        if (legendDot) { legendDot.style.background = '#38bdf8'; legendDot.style.boxShadow = '0 0 6px #38bdf8'; }
+        if (legendText) legendText.innerText = 'Active Phones (DAU)';
+      } else {
+        if (btnOp) { btnOp.classList.add('active'); btnOp.classList.add('mode-opens'); }
+        if (btnDev) { btnDev.classList.remove('active'); btnDev.classList.remove('mode-opens'); }
+        if (titleEl) titleEl.innerHTML = '📊 Daily App Launches';
+        if (subEl) subEl.innerText = 'Total opens across all devices per day';
+        if (legendDot) { legendDot.style.background = '#c084fc'; legendDot.style.boxShadow = '0 0 6px #c084fc'; }
+        if (legendText) legendText.innerText = 'Total Opens per day';
+      }
+
+      if (cachedChartData) {
+        renderDailyChart(cachedChartData.dailyMap, cachedChartData.todayStr, cachedChartData.realUsers);
+      }
+    }
+
+    // Smooth Bezier Curve generator for SVG
+    function getSmoothCurvePath(points) {
+      if (!points || points.length === 0) return '';
+      if (points.length === 1) return `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+
+      let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+      for (let i = 0; i < points.length - 1; i++) {
+        const p0 = points[i === 0 ? 0 : i - 1];
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const p3 = points[i + 2] || p2;
+
+        const cp1x = p1.x + (p2.x - p0.x) / 6;
+        const cp1y = p1.y + (p2.y - p0.y) / 6;
+        const cp2x = p2.x - (p3.x - p1.x) / 6;
+        const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    // Renders historical SVG line graph
+    function renderDailyChart(dailyMap, todayStr, realUsers) {
+      cachedChartData = { dailyMap, todayStr, realUsers };
+
+      const canvasWrap = document.getElementById('chartCanvasWrap');
+      const svg = document.getElementById('chartSvg');
+      const overlay = document.getElementById('chartNodesOverlay');
+      const infoBox = document.getElementById('chartSelectedInfo');
+      const scrollWrap = document.getElementById('chartScrollWrap');
+
+      if (!svg || !overlay) return;
+
+      const dates = Object.keys(dailyMap || {}).sort();
+      if (dates.length === 0) {
+        svg.innerHTML = '';
+        overlay.innerHTML = '<div style="color:var(--text-muted);margin:auto;font-size:0.8rem;text-align:center;padding-top:60px;">No historical data available</div>';
+        return;
+      }
+
+      // Build device registry to map IDs to friendly device names in tooltips
+      const registry = buildAllDevicesRegistry(realUsers, todayStr);
+
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const values = dates.map(d => {
+        const item = dailyMap[d] || {};
+        return currentChartMetric === 'devices' ? (item.unique_devices || 0) : (item.opens || 0);
+      });
+
+      const maxVal = Math.max(...values, currentChartMetric === 'devices' ? 4 : 10);
+      const minVal = 0;
+
+      // Coordinate mapping
+      const stepX = 56; // px per day
+      const paddingLeft = 32;
+      const paddingRight = 36;
+      const totalWidth = Math.max((scrollWrap ? scrollWrap.clientWidth : 500), dates.length * stepX + paddingLeft + paddingRight);
+      const totalHeight = 195;
+      const topY = 32;       // top padding for value badges
+      const baselineY = 150; // bottom of graph
+      const graphHeight = baselineY - topY;
+
+      canvasWrap.style.width = `${totalWidth}px`;
+      svg.setAttribute('viewBox', `0 0 ${totalWidth} ${totalHeight}`);
+      svg.setAttribute('width', `${totalWidth}`);
+      svg.setAttribute('height', `${totalHeight}`);
+      svg.innerHTML = '';
+      overlay.innerHTML = '';
+
+      const points = [];
+
+      dates.forEach((dStr, idx) => {
+        const val = values[idx];
+        const x = paddingLeft + (idx * stepX);
+        const ratio = (val - minVal) / (maxVal - minVal);
+        const y = baselineY - (ratio * graphHeight);
+        points.push({
+          x: x,
+          y: y,
+          val: val,
+          dateStr: dStr,
+          data: dailyMap[dStr] || {}
+        });
+      });
+
+      // SVG Definitions: Gradients
+      const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+      const isDevMode = currentChartMetric === 'devices';
+      const gradLineId = 'chartGradLine';
+      const gradAreaId = 'chartGradArea';
+
+      defs.innerHTML = `
+        <linearGradient id="${gradLineId}" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="${isDevMode ? '#38bdf8' : '#c084fc'}" />
+          <stop offset="100%" stop-color="${isDevMode ? '#34d399' : '#ec4899'}" />
+        </linearGradient>
+        <linearGradient id="${gradAreaId}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${isDevMode ? '#38bdf8' : '#c084fc'}" stop-opacity="0.32" />
+          <stop offset="70%" stop-color="${isDevMode ? '#34d399' : '#ec4899'}" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="${isDevMode ? '#0284c7' : '#8b5cf6'}" stop-opacity="0.0" />
+        </linearGradient>
+      `;
+      svg.appendChild(defs);
+
+      // Horizontal dashed grid lines
+      const gridLevels = [0.25, 0.5, 0.75, 1.0];
+      gridLevels.forEach(lvl => {
+        const gridY = baselineY - (lvl * graphHeight);
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', `${paddingLeft - 10}`);
+        line.setAttribute('y1', `${gridY}`);
+        line.setAttribute('x2', `${totalWidth - paddingRight + 10}`);
+        line.setAttribute('y2', `${gridY}`);
+        line.setAttribute('stroke', 'rgba(255, 255, 255, 0.05)');
+        line.setAttribute('stroke-dasharray', '3 3');
+        line.setAttribute('stroke-width', '1');
+        svg.appendChild(line);
+      });
+
+      // Bottom baseline axis
+      const baseline = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      baseline.setAttribute('x1', '0');
+      baseline.setAttribute('y1', `${baselineY}`);
+      baseline.setAttribute('x2', `${totalWidth}`);
+      baseline.setAttribute('y2', `${baselineY}`);
+      baseline.setAttribute('stroke', 'rgba(255, 255, 255, 0.1)');
+      baseline.setAttribute('stroke-width', '1.5');
+      svg.appendChild(baseline);
+
+      // Area path underneath the line
+      const lineD = getSmoothCurvePath(points);
+      const firstX = points[0].x.toFixed(1);
+      const lastX = points[points.length - 1].x.toFixed(1);
+      const areaD = `${lineD} L ${lastX} ${baselineY} L ${firstX} ${baselineY} Z`;
+
+      const areaPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      areaPath.setAttribute('d', areaD);
+      areaPath.setAttribute('fill', `url(#${gradAreaId})`);
+      svg.appendChild(areaPath);
+
+      // Main curve stroke path
+      const strokePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      strokePath.setAttribute('d', lineD);
+      strokePath.setAttribute('fill', 'none');
+      strokePath.setAttribute('stroke', `url(#${gradLineId})`);
+      strokePath.setAttribute('stroke-width', '3');
+      strokePath.setAttribute('stroke-linecap', 'round');
+      strokePath.setAttribute('stroke-linejoin', 'round');
+      svg.appendChild(strokePath);
+
+      // Interactive node markers and X-axis labels
+      points.forEach(pt => {
+        const isToday = pt.dateStr === todayStr;
+        const parts = pt.dateStr.split('-');
+        const dateLabel = `${parseInt(parts[2], 10)} ${months[parseInt(parts[1], 10) - 1]}`;
+
+        // Node element (badge + glowing dot)
+        const nodeEl = document.createElement('div');
+        nodeEl.className = `chart-node ${isDevMode ? '' : 'mode-opens'} ${isToday ? 'is-today' : ''}`;
+        nodeEl.style.left = `${pt.x}px`;
+        nodeEl.style.top = `${pt.y}px`;
+
+        const badgeText = isDevMode ? `${pt.val} 📱` : `${pt.val}`;
+
+        nodeEl.innerHTML = `
+          <div class="chart-node-badge">${badgeText}</div>
+          <div class="chart-node-dot"></div>
+        `;
+
+        // Detailed hover / click handler
+        const showNodeDetail = () => {
+          overlay.querySelectorAll('.chart-node').forEach(n => n.classList.remove('active-hover'));
+          nodeEl.classList.add('active-hover');
+
+          const opensCount = (pt.data.opens || 0).toLocaleString();
+          const devCount = pt.data.unique_devices || 0;
+          const devIds = pt.data.device_ids || [];
+
+          // Map device IDs to compact, colorful chips [I1], [A1], [A2]...
+          const devChips = devIds.map(id => {
+            const dev = registry[id];
+            if (!dev) return '';
+            return `<span style="display:inline-flex;align-items:center;padding:1px 6px;border-radius:6px;background:${dev.color}22;border:1px solid ${dev.color}66;color:${dev.color};font-weight:800;font-family:'JetBrains Mono',monospace;font-size:0.72rem;margin:0 2px;" title="${dev.code} (${dev.model})">${dev.shortName}</span>`;
+          }).filter(Boolean);
+
+          const devListStr = devChips.length > 0 ? `<span style="display:inline-flex;align-items:center;gap:3px;margin:0 4px;flex-wrap:wrap;">${devChips.join('')}</span>` : '';
+
+          if (infoBox) {
+            if (isDevMode) {
+              infoBox.innerHTML = `📅 <strong>${dateLabel}${isToday ? ' (Today)' : ''}</strong>: <span style="color:#38bdf8;font-weight:800;">${devCount} Active Phone${devCount === 1 ? '' : 's'}</span> ${devListStr} • <span style="color:var(--text-muted);">${opensCount} opens</span>`;
+            } else {
+              infoBox.innerHTML = `📅 <strong>${dateLabel}${isToday ? ' (Today)' : ''}</strong>: <span style="color:#c084fc;font-weight:800;">${opensCount} Total Opens</span> across <span style="color:#38bdf8;font-weight:700;">${devCount} phones</span> ${devListStr}`;
+            }
+          }
+        };
+
+        nodeEl.addEventListener('mouseenter', showNodeDetail);
+        nodeEl.addEventListener('click', showNodeDetail);
+        nodeEl.addEventListener('touchstart', showNodeDetail, { passive: true });
+
+        overlay.appendChild(nodeEl);
+
+        // Date label below baseline
+        const xLabel = document.createElement('div');
+        xLabel.className = `chart-node-x-label ${isToday ? 'is-today' : ''}`;
+        xLabel.style.left = `${pt.x}px`;
+        xLabel.innerText = isToday ? 'Today' : dateLabel;
+        overlay.appendChild(xLabel);
+      });
+
+      // Default info banner shows today or most recent active date
+      const todayPt = points.find(p => p.dateStr === todayStr) || points[points.length - 1];
+      if (todayPt && infoBox) {
+        const parts = todayPt.dateStr.split('-');
+        const dateLabel = `${parseInt(parts[2], 10)} ${months[parseInt(parts[1], 10) - 1]}`;
+        const devCount = todayPt.data.unique_devices || 0;
+        const opensCount = (todayPt.data.opens || 0).toLocaleString();
+        const devIds = todayPt.data.device_ids || [];
+        const devChips = devIds.map(id => {
+          const dev = registry[id];
+          if (!dev) return '';
+          return `<span style="display:inline-flex;align-items:center;padding:1px 6px;border-radius:6px;background:${dev.color}22;border:1px solid ${dev.color}66;color:${dev.color};font-weight:800;font-family:'JetBrains Mono',monospace;font-size:0.72rem;margin:0 2px;" title="${dev.code} (${dev.model})">${dev.shortName}</span>`;
+        }).filter(Boolean);
+
+        const devListStr = devChips.length > 0 ? `<span style="display:inline-flex;align-items:center;gap:3px;margin:0 4px;flex-wrap:wrap;">${devChips.join('')}</span>` : '';
+
+        if (isDevMode) {
+          infoBox.innerHTML = `📅 <strong>${dateLabel} (Today)</strong>: <span style="color:#38bdf8;font-weight:800;">${devCount} Active Phone${devCount === 1 ? '' : 's'}</span> ${devListStr} • <span style="color:var(--text-muted);">${opensCount} opens</span>`;
+        } else {
+          infoBox.innerHTML = `📅 <strong>${dateLabel} (Today)</strong>: <span style="color:#c084fc;font-weight:800;">${opensCount} Total Opens</span> across <span style="color:#38bdf8;font-weight:700;">${devCount} phones</span> ${devListStr}`;
+        }
+      }
+
+      // Auto-scroll to the right so recent dates (Today) are in view
+      if (scrollWrap) {
+        setTimeout(() => {
+          scrollWrap.scrollLeft = scrollWrap.scrollWidth - scrollWrap.clientWidth;
+        }, 50);
+      }
+    }
+
+    // Initial load
+    fetchAnalytics();
+
+    // Auto-refresh every 30 seconds for live updates
+    setInterval(fetchAnalytics, 30000);
+  </script>
+</body>
+</html>

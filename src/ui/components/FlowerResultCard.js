@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { StyleSheet, View, Text, TouchableOpacity, ScrollView, Image } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity, ScrollView, Platform } from 'react-native';
+import FlowerImage from './FlowerImage';
+import FlowerImageSlider from './FlowerImageSlider';
+import { formatFlowerName } from './textUtils';
 export default function FlowerResultCard({ flower, database, onConfirmMatch }) {
   if (!flower) return null;
 
@@ -30,9 +33,16 @@ export default function FlowerResultCard({ flower, database, onConfirmMatch }) {
 
   return (
     <View style={styles.container}>
+      {flower.isLowConfidence && (
+        <View style={styles.lowConfidenceBanner}>
+          <Text style={styles.lowConfidenceText}>
+            💡 Low confidence match ({Math.round((flower.top_score || 0) * 100)}%). Tip: Snap closer (4–6 in) for higher accuracy.
+          </Text>
+        </View>
+      )}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.galleryScroll}>
         {gallery.map((match, idx) => {
-          const name = match.mothers_name || match.flower_name || match.name;
+          const name = formatFlowerName(match.mothers_name || match.flower_name || match.name);
           return (
             <TouchableOpacity 
               key={match.id} 
@@ -40,13 +50,11 @@ export default function FlowerResultCard({ flower, database, onConfirmMatch }) {
               activeOpacity={0.8}
               onPress={() => handleSelectMatch(match)}
             >
-              {match.image_url ? (
-                <Image source={{ uri: match.image_url }} style={styles.galleryImage} resizeMode="contain" />
-              ) : (
-                <View style={[styles.galleryImage, { backgroundColor: '#374151', justifyContent: 'center', alignItems: 'center' }]}>
-                  <Text style={{color: '#9ca3af'}}>No Image</Text>
-                </View>
-              )}
+              <FlowerImage 
+                flower={match} 
+                style={styles.galleryImage} 
+                contentFit="cover" 
+              />
               <View style={styles.cardContent}>
                 <Text style={styles.matchName} numberOfLines={2}>{name}</Text>
                 <View style={styles.badgeRow}>
@@ -85,14 +93,14 @@ const styles = StyleSheet.create({
   },
   galleryCard: {
     backgroundColor: '#1f2937',
-    borderRadius: 12,
+    borderRadius: 14,
     width: 220,
     marginRight: 16,
-    borderWidth: 1,
-    borderColor: '#374151',
+    borderWidth: 2,
+    borderColor: '#FFD700',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.35,
     shadowRadius: 6,
     elevation: 8,
     overflow: 'hidden',
@@ -100,16 +108,19 @@ const styles = StyleSheet.create({
   galleryImage: {
     width: '100%',
     height: 160,
+    borderBottomWidth: 2,
+    borderColor: '#FFD700',
   },
   cardContent: {
     padding: 12,
   },
   matchName: {
-    color: '#FDE047',
-    fontSize: 15,
+    color: '#FFD700',
+    fontSize: Platform.OS === 'android' ? 17 : 15,
     fontWeight: '700',
     marginBottom: 10,
     minHeight: 40,
+    includeFontPadding: false,
   },
   badgeRow: {
     flexDirection: 'row',
@@ -117,23 +128,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   badge: {
-    backgroundColor: 'rgba(79, 209, 197, 0.15)',
+    backgroundColor: 'rgba(56, 189, 248, 0.15)',
     paddingVertical: 4,
     paddingHorizontal: 8,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: 'rgba(79, 209, 197, 0.4)',
+    borderColor: 'rgba(56, 189, 248, 0.4)',
   },
   badgeText: {
-    color: '#4FD1C5',
-    fontSize: 10,
+    color: '#38BDF8',
+    fontSize: Platform.OS === 'android' ? 12 : 10,
     fontWeight: '700',
     textTransform: 'uppercase',
+    includeFontPadding: false,
   },
   idText: {
     color: '#a0aec0',
-    fontSize: 12,
+    fontSize: Platform.OS === 'android' ? 14 : 12,
     fontWeight: '600',
+    includeFontPadding: false,
   },
   noMatchCard: {
     borderColor: '#ef4444',
@@ -157,6 +170,7 @@ const styles = StyleSheet.create({
     color: '#ef4444',
     fontSize: 24,
     fontWeight: 'bold',
+    includeFontPadding: false,
   },
   noMatchTitle: {
     color: '#f87171',
@@ -164,10 +178,28 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textAlign: 'center',
     marginBottom: 4,
+    includeFontPadding: false,
   },
   noMatchSubtitle: {
     color: '#9ca3af',
     fontSize: 11,
+    textAlign: 'center',
+    includeFontPadding: false,
+  },
+  lowConfidenceBanner: {
+    backgroundColor: 'rgba(245, 158, 11, 0.15)',
+    borderColor: 'rgba(245, 158, 11, 0.4)',
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    marginBottom: 8,
+    marginRight: 20,
+  },
+  lowConfidenceText: {
+    color: '#FBBF24',
+    fontSize: 12,
+    fontWeight: '600',
     textAlign: 'center',
   }
 });

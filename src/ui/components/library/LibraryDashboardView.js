@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { StyleSheet, View, Text, ScrollView, TouchableOpacity, Platform } from 'react-native';
 import DashboardBtn from './DashboardBtn';
 
 export default function LibraryDashboardView({ mode, onSelectCategory, onSelectPsychologyCategory, onSelectFlowerOfTheDay }) {
@@ -7,10 +7,10 @@ export default function LibraryDashboardView({ mode, onSelectCategory, onSelectP
   const showExplore = mode === 'explore' || !mode || mode === 'all';
 
   return (
-    <ScrollView style={[styles.dashboardScroll, mode === 'themes' && { marginTop: -10 }]} contentContainerStyle={styles.dashboardContainer} showsVerticalScrollIndicator={false}>
+    <ScrollView style={[styles.dashboardScroll, mode === 'themes' && { marginTop: 0 }]} contentContainerStyle={styles.dashboardContainer} showsVerticalScrollIndicator={false}>
       {showThemes && (
         <>
-          <Text style={[styles.sectionHeader, { marginTop: mode === 'themes' ? 2 : 12 }]}>THE DIVINE</Text>
+          <Text style={[styles.sectionHeader, { marginTop: mode === 'themes' ? 11 : 12 }]}>THE DIVINE</Text>
           <View style={styles.grid}>
             <DashboardBtn title="Aspects" onPress={() => onSelectCategory('divine_being')} color="#9F7AEA" />
           </View>
@@ -21,7 +21,6 @@ export default function LibraryDashboardView({ mode, onSelectCategory, onSelectP
             <DashboardBtn title="Lower Hemisphere" onPress={() => onSelectCategory('lower_hemisphere')} color="#ED8936" />
             <DashboardBtn title="Nature" onPress={() => onSelectCategory('nature')} color="#ED8936" />
             <DashboardBtn title="New Creation" onPress={() => onSelectCategory('new_creation')} color="#ED8936" />
-            <DashboardBtn title="Flowers for Auroville" onPress={() => onSelectCategory('auroville')} color="#ED8936" />
           </View>
 
           <Text style={styles.sectionHeader}>HUMAN BEING</Text>
@@ -48,14 +47,14 @@ export default function LibraryDashboardView({ mode, onSelectCategory, onSelectP
             </TouchableOpacity>
           </View>
 
-          {/* Row 2 under Difficulties: 2 buttons (Aesthetics, Riches) */}
+          {/* Row 2 under Difficulties: 2 buttons (Aesthetics, Wealth) */}
           <View style={styles.twoColRow}>
             <TouchableOpacity style={[styles.twoColBtn, { borderColor: '#ED8936' }]} onPress={() => onSelectCategory('aesthetics')} activeOpacity={0.7}>
               <Text style={[styles.btnText, { color: '#ED8936' }]}>Aesthetics</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity style={[styles.twoColBtn, { borderColor: '#48BB78' }]} onPress={() => onSelectCategory('riches')} activeOpacity={0.7}>
-              <Text style={[styles.btnText, { color: '#48BB78' }]}>Riches</Text>
+            <TouchableOpacity style={[styles.twoColBtn, { borderColor: '#48BB78' }]} onPress={() => onSelectCategory('wealth')} activeOpacity={0.7}>
+              <Text style={[styles.btnText, { color: '#48BB78' }]}>Wealth</Text>
             </TouchableOpacity>
           </View>
         </>
@@ -133,7 +132,15 @@ export default function LibraryDashboardView({ mode, onSelectCategory, onSelectP
 const styles = StyleSheet.create({
   dashboardScroll: { flex: 1 },
   dashboardContainer: { paddingBottom: 40 },
-  sectionHeader: { color: '#FDE047', fontSize: 14, fontWeight: '800', letterSpacing: 1.5, marginBottom: 12, marginTop: 12 },
+  sectionHeader: { 
+    color: '#FFD700', 
+    fontSize: Platform.OS === 'android' ? 16.5 : 14, 
+    fontWeight: '800', 
+    letterSpacing: 1.5, 
+    marginBottom: 12, 
+    marginTop: 12,
+    includeFontPadding: false,
+  },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   threeColRow: {
     flexDirection: 'row',
@@ -182,8 +189,9 @@ const styles = StyleSheet.create({
     minHeight: 56,
   },
   btnText: {
-    fontSize: 16,
+    fontSize: Platform.OS === 'android' ? 18.5 : 16,
     fontWeight: '700',
     textAlign: 'center',
+    includeFontPadding: false,
   },
 });

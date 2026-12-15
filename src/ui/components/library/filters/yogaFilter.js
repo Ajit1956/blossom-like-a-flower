@@ -44,6 +44,18 @@ export function filterYoga(database, exploreView, selectedQuality) {
     if (sq === 'entire self-giving') {
       return fullString.includes('entire self-giving');
     }
+    if (sq === 'consecration') {
+      return fullString.includes('consecrat') || fid === '306' || fid === '511' || fid === '733' || fidClean === '306' || fidClean === '511' || fidClean === '733';
+    }
+    if (sq.includes('purity arising from perfect')) {
+      return fid === '306' || fidClean === '306' || fullString.includes('purity arising from perfect');
+    }
+    if (sq.includes('beauty arising from consecration')) {
+      return fid === '511' || fidClean === '511' || fullString.includes('beauty arising from consecration');
+    }
+    if (sq.includes('vital consecration')) {
+      return fid === '733' || fidClean === '733' || fullString.includes('vital consecration');
+    }
     return fullString.includes(sq);
   }).sort((a, b) => (a.mothers_name || '').localeCompare(b.mothers_name || ''));
 }

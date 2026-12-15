@@ -1,13 +1,8 @@
 import { useMemo } from 'react';
 import flowerGroups from '../../../data/models/flower_groups.json';
 import englishCommonNamesIndex from '../../../../assets/data/english_common_names_index.json';
-import englishCommonNames500Ids from '../../../../assets/data/english_common_names_500_ids.json';
 import localFlowerData from '../../../../assets/data/flower_data.json';
 import indianCommonNames225 from '../../../../assets/data/indian_common_names_225.json';
-
-const commonIndianFlowers = (localFlowerData || []).filter(f => f.regional_names);
-const commonFlowerGroups = [];
-import { getRegionalNamesForFlower } from '../../../logic/regionalNamesService.js';
 
 import { filterNature } from './filters/natureFilter.js';
 import { filterNewCreation } from './filters/newCreationFilter.js';
@@ -16,6 +11,11 @@ import { filterPsychology } from './filters/psychologyFilter.js';
 import { filterYoga } from './filters/yogaFilter.js';
 import { filterAttributes } from './filters/attributesFilter.js';
 import { filterCommonAndGenus } from './filters/commonNamesFilter.js';
+import { filterHemispherePlanes } from './filters/hemisphereFilter.js';
+import { buildEnglishCommonNamesList } from './filters/englishCommonNamesService.js';
+import { buildRegionalCommonNamesList } from './filters/regionalCommonNamesService.js';
+
+const commonFlowerGroups = [];
 
 // Static 225 rank & item maps at module scope
 const RANK_MAP_225 = new Map();
@@ -39,6 +39,64 @@ if (Array.isArray(indianCommonNames225)) {
   });
 }
 
+function levenshteinDist(s1, s2) {
+  if (s1 === s2) return 0;
+  if (!s1.length) return s2.length;
+  if (!s2.length) return s1.length;
+  const row = Array.from({ length: s2.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= s1.length; i++) {
+    let prev = i;
+    for (let j = 1; j <= s2.length; j++) {
+      let val = s1[i - 1] === s2[j - 1] ? row[j - 1] : Math.min(row[j - 1] + 1, prev + 1, row[j] + 1);
+      row[j - 1] = prev;
+      prev = val;
+    }
+    row[s2.length] = prev;
+  }
+  return row[s2.length];
+}
+
+export function matchesFlexibleSearch(target, query) {
+  if (!query || !query.trim()) return true;
+  if (!target) return false;
+
+  const rawTarget = target.toLowerCase();
+  const rawQuery = query.toLowerCase().replace(/^['"`’“”\s]+|['"`’“”\s]+$/g, '').trim();
+
+  // 1. Direct substring match
+  if (rawTarget.includes(rawQuery)) return true;
+
+  // 2. Normalized: replace hyphens, underscores, slashes, punctuation, smart quotes with spaces
+  const normTarget = rawTarget.replace(/[-_.,;:'"`’“”()[\]/\\#&!]/g, ' ').replace(/\s+/g, ' ').trim();
+  const normQuery = rawQuery.replace(/[-_.,;:'"`’“”()[\]/\\#&!]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (normTarget.includes(normQuery)) return true;
+
+  // 3. Collapsed: strip all spaces and punctuation (e.g. youthandoldage matches youth-and-old-age)
+  const collTarget = rawTarget.replace(/[^a-z0-9]/g, '');
+  const collQuery = rawQuery.replace(/[^a-z0-9]/g, '');
+  if (collQuery && collTarget.includes(collQuery)) return true;
+
+  // 4. Token-based: all keywords in query must match with typo-tolerance (e.g. "goldern" matches "golden")
+  const queryTokens = normQuery.split(/\s+/).filter(Boolean);
+  const targetTokens = normTarget.split(/\s+/).filter(Boolean);
+
+  if (queryTokens.length > 0) {
+    const allTokensMatch = queryTokens.every(qTok => {
+      if (normTarget.includes(qTok) || collTarget.includes(qTok)) return true;
+
+      const maxDist = qTok.length > 5 ? 2 : qTok.length > 3 ? 1 : 0;
+      if (maxDist > 0) {
+        return targetTokens.some(tTok => tTok.startsWith(qTok) || levenshteinDist(qTok, tTok) <= maxDist);
+      }
+      return false;
+    });
+
+    if (allTokensMatch) return true;
+  }
+
+  return false;
+}
+
 export default function useLibraryFilter({
   database,
   exploreView,
@@ -48,7 +106,6 @@ export default function useLibraryFilter({
   commonNameFilter,
   flowerScope = 'all'
 }) {
-
   const allFlowerLetters = useMemo(() => {
     if (!database) return [];
     const letters = new Set();
@@ -56,9 +113,7 @@ export default function useLibraryFilter({
       const name = f.mothers_name;
       if (name) {
         const firstChar = name.trim().charAt(0).toUpperCase();
-        if (/[A-Z]/.test(firstChar)) {
-          letters.add(firstChar);
-        }
+        if (/[A-Z]/.test(firstChar)) letters.add(firstChar);
       }
     });
     return Array.from(letters).sort();
@@ -82,7 +137,7 @@ export default function useLibraryFilter({
   }, []);
 
   const sortedGenusGroupsAll = useMemo(() => {
-    return [...flowerGroups]
+    return (Array.isArray(flowerGroups) ? [...flowerGroups] : [])
       .map(g => ({
         genus: g.genus,
         name: g.genus,
@@ -120,237 +175,28 @@ export default function useLibraryFilter({
     return database;
   }, [database, flowerScope, commonFlowerIdsSet]);
 
-  const englishCommonNamesList = useMemo(() => {
-    if (!targetDb || !targetDb.length) return [];
+  const englishCommonNamesList = useMemo(
+    () => buildEnglishCommonNamesList(targetDb, flowerScope, RANK_MAP_225, ITEM_MAP_225, englishCommonNamesIndex),
+    [targetDb, flowerScope]
+  );
 
-    const dbMap = new Map();
-    targetDb.forEach(f => {
-      const fid = String(f.id).trim();
-      dbMap.set(fid, f);
-      dbMap.set(fid.padStart(3, '0'), f);
-      dbMap.set(fid.replace(/^0+/, ''), f);
-    });
-
-    if (flowerScope === 'common') {
-      const nameToDataMap = new Map();
-      const getPrimaryName = (raw) => {
-        if (!raw) return '';
-        let str = '';
-        if (Array.isArray(raw)) {
-          str = raw[0] || '';
-        } else if (typeof raw === 'string') {
-          str = raw.split(';')[0].split(',')[0];
-        }
-        return str.trim();
-      };
-
-      targetDb.forEach(f => {
-        const fid = String(f.id).trim();
-        const fid3 = fid.padStart(3, '0');
-        const fidClean = fid.replace(/^0+/, '');
-        const rank = RANK_MAP_225.get(fid) ?? RANK_MAP_225.get(fid3) ?? RANK_MAP_225.get(fidClean) ?? 9999;
-        const item225 = ITEM_MAP_225.get(fid) || ITEM_MAP_225.get(fid3) || ITEM_MAP_225.get(fidClean);
-
-        const mName = (f.mothers_name || f.mothersName || '').toLowerCase().trim();
-        const bName = (f.botanical_name || f.botanicalName || '').toLowerCase().trim();
-
-        const primaryEng = getPrimaryName(item225?.english_common_name || f.common_names || f.common_name || f.english_common_name);
-        if (primaryEng) {
-          const lower = primaryEng.toLowerCase();
-          if (lower !== mName && lower !== bName) {
-            if (!nameToDataMap.has(primaryEng)) {
-              nameToDataMap.set(primaryEng, { flowers: [], rank });
-            }
-            const entry = nameToDataMap.get(primaryEng);
-            if (rank < entry.rank) entry.rank = rank;
-            if (!entry.flowers.some(existing => String(existing.id) === String(f.id))) {
-              entry.flowers.push(f);
-            }
-          }
-        }
-      });
-
-      const set1 = [];
-      const set2 = [];
-      Array.from(nameToDataMap.entries()).forEach(([name, data]) => {
-        const item = {
-          key: name,
-          name,
-          count: data.flowers.length,
-          flowers: data.flowers,
-          rank: data.rank
-        };
-        if (data.rank <= 175) {
-          set1.push(item);
-        } else {
-          set2.push(item);
-        }
-      });
-
-      set1.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
-      set2.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
-
-      return [...set1, ...set2];
-    }
-
-    // flowerScope === 'all' -> Use english_common_names_500_ids.json forward mapping name_to_flower_ids
-    const nameToFlowersMap = new Map();
-
-    const nameMap = englishCommonNames500Ids?.name_to_flower_ids || {};
-    Object.keys(nameMap).forEach(cName => {
-      const ids = nameMap[cName] || [];
-      const flowers = ids
-        .map(id => {
-          const sId = String(id).trim();
-          return dbMap.get(sId) || dbMap.get(sId.padStart(3, '0')) || dbMap.get(sId.replace(/^0+/, ''));
-        })
-        .filter(Boolean);
-
-      if (flowers.length > 0) {
-        nameToFlowersMap.set(cName.trim(), flowers);
-      }
-    });
-
-    const list = Array.from(nameToFlowersMap.entries()).map(([name, flowers]) => ({
-      key: name,
-      name,
-      count: flowers.length,
-      flowers
-    }));
-
-    return list.sort((a, b) => a.name.localeCompare(b.name));
-  }, [targetDb, flowerScope]);
-
-  const regionalCommonNamesList = useMemo(() => {
-    if (!targetDb || !selectedQuality || selectedQuality === 'English') return [];
-
-    const getPrimaryName = (raw) => {
-      if (!raw) return '';
-      let str = '';
-      if (Array.isArray(raw)) {
-        str = raw[0] || '';
-      } else if (typeof raw === 'string') {
-        str = raw.split(';')[0].split(',')[0];
-      }
-      return str.trim();
-    };
-
-    if (selectedQuality === 'French') {
-      const nameToDataMap = new Map();
-      targetDb.forEach(f => {
-        const fid = String(f.id).trim();
-        const fid3 = fid.padStart(3, '0');
-        const fidClean = fid.replace(/^0+/, '');
-        const rank = RANK_MAP_225.get(fid) ?? RANK_MAP_225.get(fid3) ?? RANK_MAP_225.get(fidClean) ?? 9999;
-        const item225 = ITEM_MAP_225.get(fid) || ITEM_MAP_225.get(fid3) || ITEM_MAP_225.get(fidClean);
-
-        const primaryFrench = getPrimaryName(item225?.french_common_name || f.french_common_name || f.french_name);
-        if (primaryFrench) {
-          if (!nameToDataMap.has(primaryFrench)) {
-            nameToDataMap.set(primaryFrench, { flowers: [], rank });
-          }
-          const entry = nameToDataMap.get(primaryFrench);
-          if (rank < entry.rank) entry.rank = rank;
-          if (!entry.flowers.some(existing => String(existing.id) === String(f.id))) {
-            entry.flowers.push(f);
-          }
-        }
-      });
-
-      const set1 = [];
-      const set2 = [];
-      Array.from(nameToDataMap.entries()).forEach(([name, data]) => {
-        const item = {
-          key: name,
-          name,
-          count: data.flowers.length,
-          flowers: data.flowers,
-          rank: data.rank
-        };
-        if (data.rank <= 175) {
-          set1.push(item);
-        } else {
-          set2.push(item);
-        }
-      });
-
-      set1.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
-      set2.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
-
-      return [...set1, ...set2];
-    }
-
-    const targetLang = selectedQuality.toLowerCase();
-    const set1Map = new Map(); // Traditional Authentic Indian (Ranks 1 to 175)
-    const set2Map = new Map(); // Introduced Exotic Garden Flowers (Ranks 176 to 225)
-
-    targetDb.forEach(f => {
-      const fid = String(f.id).trim();
-      const fid3 = fid.padStart(3, '0');
-      const fidClean = fid.replace(/^0+/, '');
-      const rank = RANK_MAP_225.get(fid) ?? RANK_MAP_225.get(fid3) ?? RANK_MAP_225.get(fidClean) ?? 999;
-      const isSet1 = rank <= 175;
-
-      const item225 = ITEM_MAP_225.get(fid) || ITEM_MAP_225.get(fid3) || ITEM_MAP_225.get(fidClean);
-      let regObj = f.regional_names;
-      const langData = regObj ? regObj[targetLang] : null;
-
-      let primary = langData ? (langData.primary || langData.primary_name || '') : '';
-      let primaryTranslit = langData ? (langData.transliteration || langData.primary_transliteration || '') : '';
-
-      if (!primary && !primaryTranslit && item225) {
-        primary = item225[`${selectedQuality} Primary Name`] || '';
-        primaryTranslit = item225[`${selectedQuality} Primary Transliteration`] || '';
-      }
-
-      let displayName = primary || primaryTranslit;
-      let translit = primary ? primaryTranslit : '';
-
-      if (!displayName && !isSet1) {
-        const eng = f.common_names || f.common_name || (item225 ? item225.english_common_name : '');
-        if (eng) {
-          displayName = Array.isArray(eng) ? eng[0] : eng.split(';')[0].split(',')[0].trim();
-          translit = 'Introduced Exotic';
-        }
-      }
-
-      if (!displayName) return;
-
-      const key = displayName + (translit ? ` (${translit})` : '');
-      const targetMap = isSet1 ? set1Map : set2Map;
-
-      if (!targetMap.has(key)) {
-        targetMap.set(key, { name: displayName, transliteration: translit, flowers: [], rank });
-      }
-      if (!targetMap.get(key).flowers.some(existing => String(existing.id) === String(f.id))) {
-        targetMap.get(key).flowers.push(f);
-      }
-    });
-
-    const list1 = Array.from(set1Map.entries())
-      .map(([key, data]) => ({ key, name: data.name, transliteration: data.transliteration, count: data.flowers.length, flowers: data.flowers, rank: data.rank }))
-      .sort((a, b) => a.rank - b.rank || (a.transliteration || a.name).localeCompare(b.transliteration || b.name));
-
-    const list2 = Array.from(set2Map.entries())
-      .map(([key, data]) => ({ key, name: data.name, transliteration: data.transliteration, count: data.flowers.length, flowers: data.flowers, rank: data.rank }))
-      .sort((a, b) => a.rank - b.rank || (a.transliteration || a.name).localeCompare(b.transliteration || b.name));
-
-    return [...list1, ...list2];
-  }, [targetDb, selectedQuality]);
+  const regionalCommonNamesList = useMemo(
+    () => buildRegionalCommonNamesList(targetDb, selectedQuality, RANK_MAP_225, ITEM_MAP_225),
+    [targetDb, selectedQuality]
+  );
 
   const activeCommonNamesList = useMemo(() => {
-    if (selectedQuality === 'English') {
+    if (selectedQuality === 'English' || (flowerScope === 'all' && (!selectedQuality || selectedQuality === 'English'))) {
       return englishCommonNamesList;
     }
     return regionalCommonNamesList;
-  }, [selectedQuality, englishCommonNamesList, regionalCommonNamesList]);
+  }, [selectedQuality, flowerScope, englishCommonNamesList, regionalCommonNamesList]);
 
   const displayedCommonNames = useMemo(() => {
     if (!commonNameFilter.trim()) return activeCommonNamesList;
-    const q = commonNameFilter.trim().toLowerCase();
     return activeCommonNamesList.filter(item => {
-      const nameMatch = (item.name || '').toLowerCase().includes(q);
-      const translitMatch = item.transliteration && item.transliteration.toLowerCase().includes(q);
+      const nameMatch = matchesFlexibleSearch(item.name, commonNameFilter);
+      const translitMatch = item.transliteration && matchesFlexibleSearch(item.transliteration, commonNameFilter);
       return nameMatch || translitMatch;
     });
   }, [activeCommonNamesList, commonNameFilter]);
@@ -361,49 +207,32 @@ export default function useLibraryFilter({
     if (exploreView === 'nature') {
       return filterNature(database, selectedQuality);
     }
-
-    if (exploreView === 'new_creation' || exploreView === 'new_world') {
-      return filterNewCreation(database, selectedQuality);
+    if (exploreView === 'new_creation' || exploreView === 'new_world' || exploreView === 'auroville') {
+      return filterNewCreation(database, selectedQuality || exploreView);
     }
-
-    if (['divine_being', 'auroville', 'joy', 'beauty', 'love', 'riches'].includes(exploreView)) {
+    if (['divine_being', 'joy', 'beauty', 'love', 'riches', 'wealth', 'aesthetics', 'art_and_aesthetics'].includes(exploreView)) {
       return filterThemes(database, exploreView);
     }
-
-    if (['parts_of_being', 'human_being', 'human_psychology', 'psychology', 'positive_attributes'].includes(exploreView)) {
+    if (['parts_of_being', 'human_being', 'human_psychology', 'psychology', 'positive_attributes', 'twelve_qualities'].includes(exploreView)) {
       return filterPsychology(database, exploreView, selectedQuality);
     }
-
     if (['relation_to_divine', 'union_with_divine', 'yoga'].includes(exploreView)) {
       return filterYoga(database, exploreView, selectedQuality);
     }
-
+    if (exploreView === 'higher_hemisphere' || exploreView === 'lower_hemisphere') {
+      return filterHemispherePlanes(database, selectedQuality);
+    }
     if (exploreView === 'attributes') {
       return filterAttributes(database, selectedQuality, flowerScope, commonFlowerIdsSet);
     }
 
     return filterCommonAndGenus(
-      database,
-      exploreView,
-      selectedQuality,
-      selectedGenusCategory,
-      selectedCommonName,
-      flowerScope,
-      commonFlowerIdsSet,
-      englishCommonNamesList,
-      regionalCommonNamesList,
-      englishCommonNamesIndex
+      database, exploreView, selectedQuality, selectedGenusCategory, selectedCommonName,
+      flowerScope, commonFlowerIdsSet, englishCommonNamesList, regionalCommonNamesList, englishCommonNamesIndex
     );
   }, [
-    database,
-    exploreView,
-    selectedQuality,
-    selectedGenusCategory,
-    selectedCommonName,
-    flowerScope,
-    commonFlowerIdsSet,
-    englishCommonNamesList,
-    regionalCommonNamesList
+    database, exploreView, selectedQuality, selectedGenusCategory, selectedCommonName,
+    flowerScope, commonFlowerIdsSet, englishCommonNamesList, regionalCommonNamesList
   ]);
 
   return {

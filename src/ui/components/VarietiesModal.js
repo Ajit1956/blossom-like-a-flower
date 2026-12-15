@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View, Text, Modal, TouchableOpacity, ScrollView, Platform } from 'react-native';
-import { Image } from 'expo-image';
+import FlowerImage from './FlowerImage';
 
 import { balanceText } from './textUtils';
 
@@ -10,13 +10,11 @@ export default function VarietiesModal({ varieties, onPushScreen, onPopScreen, o
   return (
     <View style={styles.overlay}>
       <View style={styles.modalContainer}>
-          <View style={styles.header}>
-            <TouchableOpacity onPress={onPopScreen} style={styles.btnBackArrow}>
-              <Text style={styles.btnBackArrowText}>←</Text>
-            </TouchableOpacity>
-            <Text style={styles.headerTitle}>All Varieties ({varieties.length})</Text>
-            <TouchableOpacity onPress={onGoHome || onPopScreen} style={styles.btnHome}>
-              <Text style={styles.btnHomeText}>🏠 Home</Text>
+          {/* Title Box with Close Button in Top Right Corner */}
+          <View style={styles.titleBox}>
+            <Text style={styles.headerTitle} numberOfLines={1}>All Varieties ({varieties.length})</Text>
+            <TouchableOpacity onPress={onPopScreen} style={styles.btnClosePill} activeOpacity={0.7}>
+              <Text style={styles.btnClosePillText}>✕ Close</Text>
             </TouchableOpacity>
           </View>
 
@@ -28,20 +26,25 @@ export default function VarietiesModal({ varieties, onPushScreen, onPopScreen, o
                 activeOpacity={0.7}
                 onPress={() => onPushScreen && onPushScreen('FLOWER', { flower: item, isFromVariety: true })}
               >
-                <Image 
-                  source={{ uri: item.image_url }} 
+                <FlowerImage 
+                  flower={item} 
                   style={styles.image}
                   contentFit="cover"
-                  transition={500}
+                  transition={200}
                 />
                 <View style={styles.cardInfo}>
                   <Text style={styles.mothersName}>{balanceText(item.mothers_name)}</Text>
                   <Text style={styles.botanicalName}>{item.botanical_name}</Text>
-                  {item.common_names && item.common_names.length > 0 && (
-                    <Text style={styles.commonName} numberOfLines={1}>
-                      {item.common_names[0]}
-                    </Text>
-                  )}
+                  {(() => {
+                    const raw = Array.isArray(item.common_names) ? item.common_names[0] : (typeof item.common_names === 'string' ? item.common_names : (item.common_name || ''));
+                    const displayCommon = typeof raw === 'string' ? raw.trim() : String(raw || '').trim();
+                    if (!displayCommon) return null;
+                    return (
+                      <Text style={styles.commonName} numberOfLines={1}>
+                        {displayCommon}
+                      </Text>
+                    );
+                  })()}
                 </View>
               </TouchableOpacity>
             ))}
@@ -53,56 +56,33 @@ export default function VarietiesModal({ varieties, onPushScreen, onPopScreen, o
 
 const styles = StyleSheet.create({
   overlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0,0,0,0.75)',
-    justify: 'center',
-    alignItems: 'center',
-    padding: 12,
-    zIndex: 9999,
-    position: Platform.OS === 'web' ? 'fixed' : 'absolute',
+    flex: 1,
+    backgroundColor: '#134e4a',
   },
   modalContainer: {
     backgroundColor: '#1f2937',
-    borderRadius: 24,
     width: '100%',
-    maxWidth: 500,
-    maxHeight: '90%',
+    height: '100%',
+    flex: 1,
     overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.5,
-    shadowRadius: 20,
-    elevation: 20,
-    borderWidth: 1,
-    borderColor: '#374151',
   },
-  header: {
+  titleBox: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    paddingVertical: 12,
     paddingHorizontal: 16,
-    paddingVertical: Platform.OS === 'web' ? 14 : 12,
     borderBottomWidth: 1,
     borderBottomColor: '#374151',
     backgroundColor: '#111827',
   },
   headerTitle: {
     color: '#FFD700',
-    fontSize: 20,
-    fontWeight: '700',
-  },
-  closeBtn: {
-    width: 36,
-    height: 36,
-    backgroundColor: '#374151',
-    borderRadius: 18,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  closeBtnText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: Platform.OS === 'android' ? 20 : 17,
+    fontWeight: '800',
+    letterSpacing: 0.5,
+    lineHeight: Platform.OS === 'android' ? 26 : 23,
+    includeFontPadding: false,
   },
   scrollArea: {
     padding: 16,
@@ -117,7 +97,7 @@ const styles = StyleSheet.create({
     padding: 12,
     marginBottom: 12,
     borderLeftWidth: 4,
-    borderLeftColor: '#4FD1C5',
+    borderLeftColor: '#38BDF8',
     alignItems: 'center',
   },
   image: {
@@ -132,23 +112,25 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   mothersName: {
-    color: '#FDE047',
-    fontSize: 16,
+    color: '#FFD700',
+    fontSize: Platform.OS === 'android' ? 18 : 16,
     fontWeight: '700',
     marginBottom: 4,
   },
   botanicalName: {
     color: '#9ca3af',
-    fontSize: 14,
+    fontSize: Platform.OS === 'android' ? 16 : 14,
     fontStyle: 'italic',
     marginBottom: 2,
   },
   commonName: {
     color: '#6b7280',
-    fontSize: 12,
+    fontSize: Platform.OS === 'android' ? 14 : 12,
   },
-  btnBackArrow: { padding: 4, width: 36 },
-  btnBackArrowText: { color: '#ffffff', fontSize: 24, fontWeight: '700' },
-  btnHome: { paddingVertical: 6, paddingHorizontal: 12, backgroundColor: 'rgba(255, 255, 255, 0.1)', borderRadius: 12 },
-  btnHomeText: { color: '#ffffff', fontSize: 13, fontWeight: '600' },
+  btnBackArrow: { padding: 4, minWidth: Platform.OS === 'android' ? 48 : 36, justifyContent: 'center' },
+  btnBackArrowText: { color: '#ffffff', fontSize: Platform.OS === 'android' ? 38 : 24, fontWeight: Platform.OS === 'android' ? 'bold' : '800', lineHeight: Platform.OS === 'android' ? 42 : undefined },
+  btnClosePill: { paddingVertical: 6, paddingHorizontal: 12, backgroundColor: 'rgba(239, 68, 68, 0.2)', borderRadius: 12, borderWidth: 1, borderColor: 'rgba(239, 68, 68, 0.4)' },
+  btnClosePillText: { color: '#f87171', fontSize: Platform.OS === 'android' ? 14.5 : 13, fontWeight: '700' },
+  btnHome: { minWidth: 84, paddingVertical: 5, paddingHorizontal: 10, backgroundColor: 'rgba(255, 255, 255, 0.15)', borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  btnHomeText: { color: '#ffffff', fontSize: Platform.OS === 'android' ? 14.5 : 13, fontWeight: '600' },
 });

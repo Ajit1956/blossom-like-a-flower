@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, TouchableOpacity, Text } from 'react-native';
+import { StyleSheet, TouchableOpacity, Text, Platform } from 'react-native';
 
 export default function DashboardBtn({ title, onPress, color = '#a0aec0', bgColor, borderColor, textColor, borderWidth }) {
   return (
@@ -25,10 +25,11 @@ const styles = StyleSheet.create({
     width: '100%',
     backgroundColor: '#1f2937', 
     paddingVertical: 16, 
-    paddingHorizontal: 20, 
+    paddingHorizontal: 18, 
     borderRadius: 12, 
-    borderWidth: 1,
-    justifyContent: 'center'
+    borderWidth: 1, 
+    justifyContent: 'center',
+    minHeight: 56,
   },
-  dashBtnText: { fontSize: 16, fontWeight: '700' },
+  dashBtnText: { fontSize: Platform.OS === 'android' ? 18.5 : 16, fontWeight: '700', includeFontPadding: false },
 });

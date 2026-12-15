@@ -1,4 +1,4 @@
-const EXCLUDED_RICHES_IDS = ['513', '552', '772'];
+const EXCLUDED_RICHES_IDS = ['513', '772'];
 
 export function filterThemes(database, exploreView) {
   if (!database) return [];
@@ -64,23 +64,36 @@ export function filterThemes(database, exploreView) {
     return sortPrefixFirst(matches, ['love']);
   }
 
-  if (exploreView === 'riches') {
-    return database.filter(f => {
-      const fid = String(f.id);
+  if (exploreView === 'wealth' || exploreView === 'riches') {
+    const matches = database.filter(f => {
+      const fid = String(f.id).replace(/^0+/, '');
       if (EXCLUDED_RICHES_IDS.includes(fid)) return false;
       const name = (f.mothers_name || '').toLowerCase();
-      return name.includes('riches') || name.includes('wealth') || name.includes('abundance') || name.includes('prosperity') || name.includes('fortune');
-    }).sort((a, b) => (a.mothers_name || '').localeCompare(b.mothers_name || ''));
+      return name.includes('wealth') || name.includes('riches') || name.includes('abundance') || name.includes('prosperity') || name.includes('fortune');
+    });
+    return sortPrefixFirst(matches, ['wealth']);
+  }
+
+  if (exploreView === 'aesthetics' || exploreView === 'art_and_aesthetics') {
+    const matches = database.filter(f => {
+      const name = (f.mothers_name || '').toLowerCase();
+      return name.includes('aesthetic') || /\bart/i.test(name);
+    });
+    return sortPrefixFirst(matches, ['aesthetic', 'art']);
   }
 
   return [];
 }
 
 function sortPrefixFirst(list, prefixes) {
-  const pList = (Array.isArray(prefixes) ? prefixes : [prefixes]).map(p => p.trim().toLowerCase());
+  const pList = (Array.isArray(prefixes) ? prefixes : [prefixes]).map(p => String(p || '').trim().toLowerCase());
+  const getName = (f) => {
+    const raw = f.mothers_name || f.spiritual_name || f.name || (Array.isArray(f.common_names) ? f.common_names[0] : f.common_names) || (Array.isArray(f.common_name) ? f.common_name[0] : f.common_name) || '';
+    return (typeof raw === 'string' ? raw : String(raw || '')).trim();
+  };
   return [...list].sort((a, b) => {
-    const nameA = (a.mothers_name || a.spiritual_name || a.common_name || a.name || '').trim();
-    const nameB = (b.mothers_name || b.spiritual_name || b.common_name || b.name || '').trim();
+    const nameA = getName(a);
+    const nameB = getName(b);
     const lowA = nameA.toLowerCase();
     const lowB = nameB.toLowerCase();
     const aStarts = pList.some(p => lowA.startsWith(p));

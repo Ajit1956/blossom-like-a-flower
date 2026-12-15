@@ -65,7 +65,7 @@ id,fragrance,flowering_season,bloom_time,plant_type,primary_color
 062,,,,Epiphyte,Yellow
 063,,,,Epiphyte,Rose
 064,,,,Epiphyte,Lavender
-065,,,,Epiphyte,Yellow
+065,,,,Epiphyte,Purple
 066,,,,Herb,Pink
 067,,,,Herb,White
 068,,,,Epiphyte,Red
@@ -102,7 +102,7 @@ id,fragrance,flowering_season,bloom_time,plant_type,primary_color
 099,,,,Shrub,Rose
 100,,,,Shrub,Golden Yellow
 101,,,,Shrub,Golden Yellow
-102,,,,Shrub,Golden Yellow
+102,,,,Shrub,Pink
 103,,,,Shrub,Red
 104,,,,Shrub,Rose
 105,,,,Shrub,Orange
@@ -120,7 +120,7 @@ id,fragrance,flowering_season,bloom_time,plant_type,primary_color
 117,,,,Herb,Violet
 118,,,,Small Tree,White
 119,,,,Herb,Pink
-120,,,,Tree,Golden Yellow
+120,,,,Tree,Red
 121,,,,Herb,White
 122,,,,Shrub,White
 123,,,,Vine / Climber,Mauve
@@ -204,7 +204,7 @@ id,fragrance,flowering_season,bloom_time,plant_type,primary_color
 200,,,,Herb,White
 201,,,,Shrub / Small Tree,White
 202,,,,Vine / Climber,Yellow
-203,,,,Tree,Yellow
+203,,,,Tree,White
 204,,,,Shrub / Small Tree,Yellow
 205,,,,Small Tree,White
 206,,,,Herb,Orange
@@ -282,7 +282,7 @@ id,fragrance,flowering_season,bloom_time,plant_type,primary_color
 278,,,,Herb,Red
 279,,,,Herb,Pink
 280,,,,Herb,White
-281,,,,Shrub,Yellow
+281,,,,Shrub,White
 282,,,,Vine / Climber,Red
 283,,,,Herb,Pink
 284,,,,Herb,Magenta
@@ -343,7 +343,7 @@ id,fragrance,flowering_season,bloom_time,plant_type,primary_color
 339,,,,Herb,Yellow
 340,,,,Herb,Red
 341,,,,Herb,White
-342,,,,Herb,Yellow
+342,,,,Herb,Pink
 343,,,,Herb,Rose
 344,,,,Herb,Pink
 345,,,,Herb,Yellow
@@ -613,7 +613,7 @@ id,fragrance,flowering_season,bloom_time,plant_type,primary_color
 604,,,,Shrub,White
 605,,,,Shrub,Golden Yellow
 606,,,,Shrub,White
-607,,,,Shrub,Yellow
+607,,,,Shrub,White
 608,,,,Shrub,Yellow
 609,,,,Shrub,Pink
 610,,,,Shrub,Red
@@ -630,17 +630,17 @@ id,fragrance,flowering_season,bloom_time,plant_type,primary_color
 621,,,,Herb,Orange
 622,,,,Herb,Orange
 623,,,,Herb,Orange
-624,,,,Herb,Golden Yellow
+624,,,,Herb,Red
 625,,,,Herb,Pink
 626,,,,Herb,Red
 627,,,,Herb,Orange
 628,,,,Herb,Orange
-629,,,,Herb,Yellow
+629,,,,Herb,White
 630,,,,Herb,Golden Yellow
 631,,,,Herb,Orange
 632,,,,Herb,White
 633,,,,Vine / Climber,Golden Yellow
-634,,,,Tree,White
+634,,,,Tree,Pink
 635,,,,Herb,Orange
 636,,,,Tree,Orange
 637,,,,Herb,Orange
@@ -899,7 +899,7 @@ id,fragrance,flowering_season,bloom_time,plant_type,primary_color
 889,,,,Vine / Climber,Blue Violet
 890,,,,Herb,Lavender
 891,,,,Herb,Purple
-892,,,,Shrub,Yellow
+892,,,,Shrub,Green
 893,,,,Herb,Purple
 894,,,,Aquatic,Lavender
 895,,,,Herb,White

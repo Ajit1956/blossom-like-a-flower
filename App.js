@@ -1,102 +1,35 @@
+import './src/ui/fixFontScaling.js';
 import React, { useState, useEffect } from 'react';
-import { StyleSheet, View, TouchableOpacity, Text, ActivityIndicator, BackHandler, Platform, useWindowDimensions } from 'react-native';
+import { StyleSheet, View, TouchableOpacity, Text, ActivityIndicator, BackHandler, Platform, useWindowDimensions, AppState, Keyboard } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import WelcomeScreen from './src/ui/components/WelcomeScreen';
 import CameraHomeScreen from './src/ui/components/CameraHomeScreen';
-import FlowerDetailCard from './src/ui/components/FlowerDetailCard.js';
 import LibrarySearchScreen from './src/ui/components/LibrarySearchScreen.js';
 import LinksScreen from './src/ui/components/LinksScreen.js';
 import GamesScreen from './src/ui/components/GamesScreen.js';
-import ViewDetailsModal from './src/ui/components/ViewDetailsModal.js';
-import VarietiesModal from './src/ui/components/VarietiesModal.js';
-import CommonNamesModal from './src/ui/components/CommonNamesModal.js';
+import NavStackView from './src/ui/components/navigation/NavStackView.js';
+import ErrorBoundary from './src/ui/components/ErrorBoundary.js';
+import { setupWebViewport } from './src/ui/webViewport.js';
+import { setupGlobalTextConfig } from './src/ui/fixFontScaling.js';
+import { styles } from './src/ui/appStyles.js';
 import localFlowerData from './assets/data/flower_data.json';
-import { API_BASE_URL, sendAppLaunchPing } from './src/config/api.js';
+import { sendAppLaunchPing, sendHeartbeat, warmupAiEngine } from './src/config/api.js';
+import { runAutomaticStorageProtection } from './src/logic/storageProtection.js';
+import { emitResetSearchMode, emitFlowerCardClosed } from './src/logic/searchModeResetService.js';
+import { checkForAppUpdates } from './src/logic/appUpdateService.js';
+import { requireOptionalNativeModule } from 'expo';
 
-if (Platform.OS === 'web' && typeof document !== 'undefined') {
-  // 1. Inject or update viewport meta tag for full edge-to-edge iOS viewport-fit=cover
-  let metaViewport = document.querySelector('meta[name="viewport"]');
-  if (!metaViewport) {
-    metaViewport = document.createElement('meta');
-    metaViewport.name = 'viewport';
-    document.head.appendChild(metaViewport);
-  }
-  metaViewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
+// Automatically disable the Expo Go floating developer menu button
+try {
+  const DevMenuPreferences = requireOptionalNativeModule('DevMenuPreferences');
+  DevMenuPreferences?.setPreferencesAsync({
+    showFloatingActionButton: false,
+  });
+} catch (_) {}
 
-  // 2. Inject iOS Web App Full-Screen capability
-  let metaCapable = document.querySelector('meta[name="apple-mobile-web-app-capable"]');
-  if (!metaCapable) {
-    metaCapable = document.createElement('meta');
-    metaCapable.name = 'apple-mobile-web-app-capable';
-    metaCapable.content = 'yes';
-    document.head.appendChild(metaCapable);
-  }
-
-  let metaStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-  if (!metaStatus) {
-    metaStatus = document.createElement('meta');
-    metaStatus.name = 'apple-mobile-web-app-status-bar-style';
-    metaStatus.content = 'black-translucent';
-    document.head.appendChild(metaStatus);
-  }
-
-  // 3. Inject unified background & 100% viewport height CSS rules
-  const styleId = 'mobile-app-frame-css';
-  let styleEl = document.getElementById(styleId);
-  if (!styleEl) {
-    styleEl = document.createElement('style');
-    styleEl.id = styleId;
-    document.head.appendChild(styleEl);
-  }
-  styleEl.innerHTML = `
-    html, body {
-      background-color: #051b1a !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      height: 100% !important;
-      height: 100dvh !important;
-      width: 100% !important;
-      overflow: hidden !important;
-      -webkit-user-select: none;
-      user-select: none;
-    }
-    #root {
-      background-color: #051b1a !important;
-      display: flex !important;
-      height: 100% !important;
-      height: 100dvh !important;
-      width: 100% !important;
-      justify-content: center !important;
-      align-items: center !important;
-    }
-    .app-phone-shell {
-      width: 100% !important;
-      max-width: 100% !important;
-      height: 100% !important;
-      height: 100dvh !important;
-      max-height: 100% !important;
-      border-radius: 0 !important;
-      border: none !important;
-      box-shadow: none !important;
-      background-color: #051b1a !important;
-    }
-    /* Large Desktop Monitors (> 950px with mouse): Centered Frame */
-    @media (min-width: 951px) and (hover: hover) {
-      #root {
-        background-color: #031413 !important;
-      }
-      .app-phone-shell {
-        max-width: 480px !important;
-        height: 100vh !important;
-        max-height: 940px !important;
-        border-radius: 24px !important;
-        border: 1px solid rgba(255, 255, 255, 0.15) !important;
-        box-shadow: 0 0 50px rgba(0, 0, 0, 0.7) !important;
-      }
-    }
-  `;
-}
+setupWebViewport();
+setupGlobalTextConfig();
 
 export default function App() {
   const [screen, setScreen] = useState('WELCOME');
@@ -116,34 +49,119 @@ export default function App() {
   };
 
   const fetchDatabase = async () => {
+    // 1. Immediately load any previously synced & cached database from phone storage
+    let hasLocalData = false;
     try {
-      const baseUrl = API_BASE_URL;
-      const response = await fetch(`${baseUrl}/api/flowers`);
+      const cached = await AsyncStorage.getItem('@cached_flower_database');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setDatabase(parsed);
+          hasLocalData = true;
+          console.log(`[Database] Loaded ${parsed.length} flowers from local storage cache.`);
+        }
+      }
+    } catch (_) {}
+
+    // Throttle cloud database sync: only sync once every 7 days (or if no local cache exists)
+    // This prevents everyday app opens from needlessly waking Cloud Run!
+    try {
+      const lastSyncStr = await AsyncStorage.getItem('@last_db_sync_time');
+      const lastSyncTime = lastSyncStr ? parseInt(lastSyncStr, 10) : 0;
+      const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+      if (hasLocalData && (Date.now() - lastSyncTime < SEVEN_DAYS_MS)) {
+        return;
+      }
+    } catch (_) {}
+
+    // 2. Silent background sync with 10-second timeout (never blocks UI)
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10-second timeout
+
+      const storageDbUrl = 'https://storage.googleapis.com/primary-class-resource.firebasestorage.app/flower-ai-assets/flower_database.json';
+      const response = await fetch(storageDbUrl, { signal: controller.signal });
+      clearTimeout(timeoutId);
+
       if (response.ok) {
         const data = await response.json();
         if (Array.isArray(data) && data.length > 0) {
+          const hasVal = (v) => {
+            if (v === null || v === undefined) return false;
+            if (Array.isArray(v)) return v.length > 0;
+            if (typeof v === 'string') return v.trim().length > 0;
+            if (typeof v === 'object') return Object.keys(v).length > 0;
+            return true;
+          };
+
           const merged = data.map(item => {
             const fid = String(item.id || '').padStart(3, '0');
             const localMatch = (localFlowerData || []).find(l => String(l.id || '').padStart(3, '0') === fid);
             return {
+              ...localMatch,
               ...item,
-              mothers_name: (localMatch && localMatch.mothers_name) ? localMatch.mothers_name : item.mothers_name,
+              image_url: (() => {
+                const incoming = (item.image_url && typeof item.image_url === 'string') ? item.image_url.trim() : '';
+                const local = (localMatch && localMatch.image_url) ? localMatch.image_url : '';
+                if (!incoming) return local;
+                if (!incoming.includes('?') && local.includes('?v=')) {
+                  const versionParam = local.split('?')[1];
+                  return `${incoming}?${versionParam}`;
+                }
+                return incoming;
+              })(),
+              mothers_name: hasVal(localMatch?.mothers_name) ? localMatch.mothers_name : item.mothers_name,
               mothers_significance: (localMatch && localMatch.mothers_significance !== undefined) ? localMatch.mothers_significance : item.mothers_significance,
-              plant_type: item.plant_type || (localMatch ? localMatch.plant_type : ''),
-              primary_color: item.primary_color || (localMatch ? localMatch.primary_color : '')
+              plant_type: hasVal(localMatch?.plant_type) ? localMatch.plant_type : item.plant_type,
+              primary_color: hasVal(localMatch?.primary_color) ? localMatch.primary_color : item.primary_color,
+              fragrance: hasVal(localMatch?.fragrance) ? localMatch.fragrance : item.fragrance,
+              flowering_season: hasVal(localMatch?.flowering_season) ? localMatch.flowering_season : item.flowering_season,
+              bloom_time: hasVal(localMatch?.bloom_time) ? localMatch.bloom_time : item.bloom_time,
+              common_names: hasVal(localMatch?.common_names) ? localMatch.common_names : item.common_names,
+              botanical_name: hasVal(localMatch?.botanical_name) ? localMatch.botanical_name : item.botanical_name,
+              family: hasVal(localMatch?.family) ? localMatch.family : item.family,
+              regional_names: hasVal(localMatch?.regional_names) ? localMatch.regional_names : item.regional_names,
+              french_common_name: hasVal(localMatch?.french_common_name) ? localMatch.french_common_name : item.french_common_name
             };
           });
           setDatabase(merged);
+          // Save to local offline storage so all future sessions have new names/quotes even offline!
+          await AsyncStorage.setItem('@cached_flower_database', JSON.stringify(merged));
+          await AsyncStorage.setItem('@last_db_sync_time', String(Date.now()));
+          console.log('[BackgroundSync] Successfully synced and cached updated flower database.');
         }
       }
     } catch (error) {
-      console.warn('Network fetch fallback to local database:', error.message);
+      console.log('[BackgroundSync] Network offline or timed out; using local database seamlessly.');
     }
   };
 
   useEffect(() => {
     sendAppLaunchPing();
+    sendHeartbeat('active');
+    warmupAiEngine(); // Silently wake Cloud Run AI engine on app open
     fetchDatabase();
+    runAutomaticStorageProtection();
+    checkForAppUpdates();
+
+    // 60-second lightweight foreground heartbeat to maintain "Active now" & timeline dots
+    const heartbeatInterval = setInterval(() => {
+      if (AppState.currentState === 'active') {
+        sendHeartbeat('active');
+      }
+    }, 60000);
+
+    // Listen for whenever user resumes/returns or backgrounds the app
+    const appStateSub = AppState.addEventListener('change', (nextAppState) => {
+      if (nextAppState === 'active') {
+        sendAppLaunchPing();
+        sendHeartbeat('active');
+        warmupAiEngine();
+        checkForAppUpdates();
+      } else if (nextAppState === 'background' || nextAppState === 'inactive') {
+        sendHeartbeat('background');
+      }
+    });
 
     const restoreSavedState = async () => {
       try {
@@ -162,6 +180,11 @@ export default function App() {
     };
 
     restoreSavedState();
+
+    return () => {
+      clearInterval(heartbeatInterval);
+      appStateSub.remove();
+    };
   }, []);
 
   useEffect(() => {
@@ -191,6 +214,7 @@ export default function App() {
       persistItem('app_navStack', next);
       return next;
     });
+    emitFlowerCardClosed();
   };
 
   const handleSnapshotProcessed = (uri, result) => {
@@ -203,16 +227,18 @@ export default function App() {
     handlePushScreen('FLOWER', { flower: fullFlower, photoUri: uri });
   };
 
-  const handleSelectFlower = (flower) => {
+  const handleSelectFlower = (flower, extraParams = {}) => {
     if (!flower) return;
+    Keyboard.dismiss();
     const fid = String(flower.id || '').padStart(3, '0');
     const fullFlower = (database && Array.isArray(database) && database.length > 0)
       ? (database.find(f => String(f.id || '').padStart(3, '0') === fid) || flower)
       : flower;
-    handlePushScreen('FLOWER', { flower: fullFlower });
+    handlePushScreen('FLOWER', { flower: fullFlower, ...extraParams });
   };
 
   const handleReset = async () => {
+    emitResetSearchMode();
     setNavStack([]);
     setScreen('WELCOME');
     setInitialTab(0);
@@ -241,109 +267,78 @@ export default function App() {
       <View style={[styles.outerWebContainer, { backgroundColor: currentBgColor }]}>
         <View style={[styles.phoneWrapper, { backgroundColor: currentBgColor }]} dataSet={{ class: 'app-phone-shell' }}>
           <SafeAreaView style={[styles.container, { backgroundColor: currentBgColor }]}>
-            {isFetchingDb ? (
-              <View style={styles.loadingContainer}>
-                <ActivityIndicator size="large" color="#ffffff" />
-                <Text style={styles.loadingText}>Loading flower database...</Text>
-              </View>
-            ) : fetchError ? (
-              <View style={styles.loadingContainer}>
-                <Text style={styles.loadingText}>Failed to load database.</Text>
-                <TouchableOpacity style={styles.btnRetry} onPress={fetchDatabase}>
-                  <Text style={styles.btnText}>Retry</Text>
-                </TouchableOpacity>
-              </View>
-            ) : screen === 'WELCOME' ? (
-              <WelcomeScreen onNavigate={handleWelcomeNavigate} />
-            ) : (
-              <>
-                <View style={{ flex: 1, display: navStack.length > 0 ? 'none' : 'flex' }}>
-                  {initialTab === 3 ? (
-                    <GamesScreen onGoHome={handleReset} />
-                  ) : initialTab === 2 ? (
-                    <LinksScreen onGoHome={handleReset} />
-                  ) : initialTab === 1 ? (
-                    <LibrarySearchScreen 
+            <ErrorBoundary onReset={handleReset} fallbackButtonText="🏠 Return Home">
+              {isFetchingDb ? (
+                <View style={styles.loadingContainer}>
+                  <ActivityIndicator size="large" color="#ffffff" />
+                  <Text style={styles.loadingText}>Loading flower database...</Text>
+                </View>
+              ) : fetchError ? (
+                <View style={styles.loadingContainer}>
+                  <Text style={styles.loadingText}>Failed to load database.</Text>
+                  <TouchableOpacity style={styles.btnRetry} onPress={fetchDatabase}>
+                    <Text style={styles.btnText}>Retry</Text>
+                  </TouchableOpacity>
+                </View>
+              ) : screen === 'WELCOME' ? (
+                <>
+                  <View style={{ flex: 1, display: navStack.length > 0 ? 'none' : 'flex' }}>
+                    <WelcomeScreen 
+                      onNavigate={handleWelcomeNavigate} 
                       database={database}
-                      dashboardMode={dashboardMode}
                       onSelectFlower={handleSelectFlower}
-                      onGoHome={handleReset}
-                      onPushScreen={handlePushScreen}
                     />
-                  ) : (
-                    <CameraHomeScreen 
-                      database={database} 
-                      initialTab={initialTab}
-                      onSnapshotProcessed={handleSnapshotProcessed} 
-                      onSelectFlower={handleSelectFlower}
-                      onGoHome={handleReset}
-                      onPushScreen={handlePushScreen}
-                    />
-                  )}
-                </View>
+                  </View>
 
-                <View style={[styles.cardContainer, { display: navStack.length > 0 ? 'flex' : 'none', backgroundColor: '#134e4a' }]}>
-                  {navStack.map((screenItem, index) => {
-                    if (index !== navStack.length - 1) return null;
-                    return (
-                      <View key={index} style={StyleSheet.absoluteFill}>
-                        {screenItem.type === 'FLOWER' && (
-                          <View style={{ flex: 1, paddingHorizontal: 16, paddingTop: Platform.OS === 'web' ? 14 : 8 }}>
-                            <View style={styles.cardHeader}>
-                              {screenItem.params && screenItem.params.hideBackBtn ? (
-                                <View style={styles.btnBackArrow} />
-                              ) : (
-                                <TouchableOpacity onPress={handlePopScreen} style={styles.btnBackArrow}>
-                                  <Text style={styles.btnBackArrowText}>←</Text>
-                                </TouchableOpacity>
-                              )}
-                              <TouchableOpacity onPress={handleReset} style={styles.btnHome}>
-                                <Text style={styles.btnHomeText}>🏠 Home</Text>
-                              </TouchableOpacity>
-                            </View>
-                            <FlowerDetailCard 
-                              flower={screenItem.params.flower} 
-                              photoUri={screenItem.params.photoUri} 
-                              database={database}
-                              onPushScreen={handlePushScreen}
-                              isFromVariety={screenItem.params.isFromVariety}
-                            />
-                          </View>
-                        )}
-                        {screenItem.type === 'DETAILS' && (
-                          <ViewDetailsModal 
-                            flower={screenItem.params.flower}
-                            database={screenItem.params.database}
-                            isFromVariety={screenItem.params.isFromVariety}
-                            onPushScreen={handlePushScreen}
-                            onPopScreen={handlePopScreen}
-                            onGoHome={handleReset}
-                          />
-                        )}
-                        {screenItem.type === 'COMMON_NAMES' && (
-                          <CommonNamesModal 
-                            visible={true}
-                            onClose={handlePopScreen}
-                            onGoHome={handleReset}
-                            flower={screenItem.params.flower}
-                            isCommonFlower={screenItem.params.isCommonFlower}
-                            localMatch={screenItem.params.localMatch}
-                          />
-                        )}
-                        {screenItem.type === 'VARIETIES' && (
-                          <VarietiesModal 
-                            varieties={screenItem.params.varieties}
-                            onPushScreen={handlePushScreen}
-                            onPopScreen={handlePopScreen}
-                            onGoHome={handleReset}
-                          />
-                        )}
-                      </View>
-                    );
-                  })}
-                </View>
-              </>
-            )}
+                  <NavStackView
+                    navStack={navStack}
+                    database={database}
+                    onPopScreen={handlePopScreen}
+                    onPushScreen={handlePushScreen}
+                    onGoHome={handleReset}
+                  />
+                </>
+              ) : (
+                <>
+                  <View style={{ flex: 1, display: navStack.length > 0 ? 'none' : 'flex' }}>
+                    {initialTab === 3 ? (
+                      <GamesScreen 
+                        database={database}
+                        onGoHome={handleReset} 
+                        onPushScreen={handlePushScreen}
+                      />
+                    ) : initialTab === 2 ? (
+                      <LinksScreen onGoHome={handleReset} />
+                    ) : initialTab === 1 ? (
+                      <LibrarySearchScreen 
+                        database={database}
+                        dashboardMode={dashboardMode}
+                        onSelectFlower={handleSelectFlower}
+                        onGoHome={handleReset}
+                        onPushScreen={handlePushScreen}
+                      />
+                    ) : (
+                      <CameraHomeScreen 
+                        database={database} 
+                        initialTab={initialTab}
+                        onSnapshotProcessed={handleSnapshotProcessed} 
+                        onSelectFlower={handleSelectFlower}
+                        onGoHome={handleReset}
+                        onPushScreen={handlePushScreen}
+                      />
+                    )}
+                  </View>
+
+                  <NavStackView
+                    navStack={navStack}
+                    database={database}
+                    onPopScreen={handlePopScreen}
+                    onPushScreen={handlePushScreen}
+                    onGoHome={handleReset}
+                  />
+                </>
+              )}
+            </ErrorBoundary>
           </SafeAreaView>
         </View>
       </View>
@@ -351,30 +346,3 @@ export default function App() {
   );
 }
 
-const styles = StyleSheet.create({
-  outerWebContainer: {
-    flex: 1,
-    width: '100%',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  phoneWrapper: {
-    flex: 1,
-    width: '100%',
-    overflow: 'hidden',
-    alignSelf: 'center',
-  },
-  container: {
-    flex: 1,
-    width: '100%',
-  },
-  cardContainer: { flex: 1, width: '100%', paddingBottom: 0 },
-  cardHeader: { width: '100%', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, zIndex: 999 },
-  btnBackArrow: { padding: 8, width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
-  btnBackArrowText: { color: '#ffffff', fontSize: 24, fontWeight: '700' },
-  btnHome: { paddingVertical: 8, paddingHorizontal: 14, backgroundColor: 'rgba(255, 255, 255, 0.15)', borderRadius: 12, borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.2)' },
-  btnHomeText: { color: '#ffffff', fontSize: 14, fontWeight: '700' },
-  loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  loadingText: { color: '#ffffff', marginTop: 16, fontSize: 16, fontWeight: '500' },
-  btnRetry: { marginTop: 24, backgroundColor: '#1a202c', paddingVertical: 12, paddingHorizontal: 24, borderRadius: 10 }
-});

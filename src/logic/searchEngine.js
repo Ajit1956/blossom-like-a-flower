@@ -41,13 +41,35 @@ export function getVocabulary(database = [], mode = 'mothers') {
   const vocab = new Set();
   database.forEach(f => {
     let text = '';
-    if (mode === 'mothers' || mode === 'keyword') {
+    if (mode === 'mothers') {
       text = (f.mothers_name || f.spiritual_name || f.name || '');
+    } else if (mode === 'keyword') {
+      const m = f.mothers_name || f.spiritual_name || f.name || '';
+      const c = Array.isArray(f.common_names) ? f.common_names.join(' ') : String(f.common_names || f.common_name || '');
+      const b = f.botanical_name || '';
+      const fr = f.french_common_name || '';
+      text = `${m} ${c} ${b} ${fr}`;
     } else {
+      // mode === 'common': include common, botanical, french, and all regional names/transliterations
       const raw = f.common_names || f.common_name || [];
-      text = Array.isArray(raw) ? raw.join(' ') : String(raw);
+      const c = Array.isArray(raw) ? raw.join(' ') : String(raw);
+      const b = f.botanical_name || '';
+      const fr = f.french_common_name || '';
+      let regText = '';
+      const reg = f.regional_names || f.regional;
+      if (reg && typeof reg === 'object') {
+        Object.values(reg).forEach(r => {
+          if (r && typeof r === 'object') {
+            if (r.primary) regText += ' ' + r.primary;
+            if (r.transliteration) regText += ' ' + r.transliteration;
+            if (r.alt1) regText += ' ' + r.alt1;
+            if (r.alt1_transliteration) regText += ' ' + r.alt1_transliteration;
+          }
+        });
+      }
+      text = `${c} ${b} ${fr} ${regText}`;
     }
-    const words = text.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 1);
+    const words = text.toLowerCase().split(/[^a-z0-9\u0900-\u0D7F]+/).filter(w => w.length > 1);
     words.forEach(w => vocab.add(w));
   });
   return Array.from(vocab);
@@ -60,16 +82,36 @@ export function getCorrectedQueryWords(rawWords = [], database = [], mode = 'mot
   const vocabList = getVocabulary(database, mode);
 
   const hasDirectMatches = (w) => {
-    if (mode === 'mothers' || mode === 'keyword') {
+    if (mode === 'mothers') {
       return database.some(f => {
         const name = (f.mothers_name || f.spiritual_name || f.name || '').toLowerCase();
         return name.includes(w);
       });
+    } else if (mode === 'keyword') {
+      return database.some(f => {
+        const full = `${f.mothers_name || ''} ${f.common_names || ''} ${f.botanical_name || ''} ${f.french_common_name || ''}`.toLowerCase();
+        return full.includes(w);
+      });
     } else {
+      // mode === 'common'
       return database.some(f => {
         const raw = f.common_names || f.common_name || [];
-        const t = Array.isArray(raw) ? raw.join(' ').toLowerCase() : String(raw).toLowerCase();
-        return t.includes(w);
+        const t = (Array.isArray(raw) ? raw.join(' ') : String(raw)).toLowerCase();
+        if (t.includes(w)) return true;
+        if (f.botanical_name && f.botanical_name.toLowerCase().includes(w)) return true;
+        if (f.french_common_name && f.french_common_name.toLowerCase().includes(w)) return true;
+        const reg = f.regional_names || f.regional;
+        if (reg && typeof reg === 'object') {
+          for (const r of Object.values(reg)) {
+            if (r && typeof r === 'object') {
+              if (r.primary && r.primary.toLowerCase().includes(w)) return true;
+              if (r.transliteration && r.transliteration.toLowerCase().includes(w)) return true;
+              if (r.alt1 && r.alt1.toLowerCase().includes(w)) return true;
+              if (r.alt1_transliteration && r.alt1_transliteration.toLowerCase().includes(w)) return true;
+            }
+          }
+        }
+        return false;
       });
     }
   };
@@ -100,38 +142,88 @@ export function scoreFlower(flower, qWords, rawQuery, mode = 'mothers') {
 
   let targetText = '';
   let primaryName = '';
+  let allIndividualNames = [];
 
-  if (mode === 'mothers' || mode === 'keyword') {
+  if (mode === 'mothers') {
     targetText = (flower.mothers_name || flower.spiritual_name || flower.name || '').toLowerCase();
     primaryName = targetText;
+    allIndividualNames = [primaryName];
+  } else if (mode === 'keyword') {
+    const m = (flower.mothers_name || flower.spiritual_name || flower.name || '').toLowerCase();
+    const rawCommon = flower.common_names || flower.common_name || [];
+    const c = (Array.isArray(rawCommon) ? rawCommon.join(' ') : String(rawCommon)).toLowerCase();
+    const b = (flower.botanical_name || '').toLowerCase();
+    const fr = (flower.french_common_name || '').toLowerCase();
+    targetText = `${m} ${c} ${b} ${fr}`;
+    primaryName = m;
+    allIndividualNames = [m, c, b, fr].filter(Boolean);
   } else {
+    // mode === 'common': build list of English, Botanical, French, and Regional names
     const raw = flower.common_names || flower.common_name || [];
     const list = (Array.isArray(raw) ? raw : String(raw).split(';')).map(c => String(c).trim().toLowerCase()).filter(Boolean);
-    targetText = list.join(' ');
     primaryName = list.length > 0 ? list[0] : '';
+
+    if (flower.botanical_name) {
+      list.push(flower.botanical_name.trim().toLowerCase());
+    }
+    if (flower.french_common_name) {
+      flower.french_common_name.split(';').forEach(fn => {
+        if (fn && fn.trim()) list.push(fn.trim().toLowerCase());
+      });
+    }
+    const reg = flower.regional_names || flower.regional;
+    if (reg && typeof reg === 'object') {
+      Object.values(reg).forEach(r => {
+        if (r && typeof r === 'object') {
+          if (r.primary) list.push(r.primary.trim().toLowerCase());
+          if (r.transliteration) list.push(r.transliteration.trim().toLowerCase());
+          if (r.alt1) list.push(r.alt1.trim().toLowerCase());
+          if (r.alt1_transliteration) list.push(r.alt1_transliteration.trim().toLowerCase());
+        }
+      });
+    }
+    allIndividualNames = list;
+    targetText = list.join(' ');
   }
 
   if (!targetText) return 0;
 
-  const targetWords = targetText.split(/[^a-z0-9]+/).filter(w => w.length > 0);
+  const targetWords = targetText.split(/[^a-z0-9\u0900-\u0D7F]+/).filter(w => w.length > 0);
 
-  // All query words must match as whole word or word prefix (e.g. 'mental' matches 'mental'/'mentalised', but not 'supramental')
+  const matchWord = (qw, tw) => {
+    if (tw === qw) return true;
+    if (tw.startsWith(qw)) return true;
+    if (qw.endsWith('s') && qw.slice(0, -1) === tw) return true;
+    if (qw.endsWith('es') && qw.slice(0, -2) === tw) return true;
+    if (qw.replace(/chch/g, 'ch') === tw.replace(/chch/g, 'ch')) return true;
+    return false;
+  };
+
   const allMatch = qWords.every(qw => {
-    return targetWords.some(tw => tw === qw || tw.startsWith(qw));
+    return targetWords.some(tw => matchWord(qw, tw));
   });
 
   if (!allMatch) return 0;
 
   let score = 50;
-  if (primaryName === q || targetText === q) score += 200;
-  else if (primaryName.startsWith(q) || targetText.startsWith(q)) score += 150;
-  else if (targetText.includes(q)) score += 100;
+  // Highest priority: exact match with any individual name (e.g. "kamal", "nelumbo", "padma", "thamarai")
+  if (allIndividualNames.some(n => n === q)) {
+    score += 250;
+  } else if (primaryName === q || targetText === q) {
+    score += 200;
+  } else if (allIndividualNames.some(n => n.startsWith(q))) {
+    score += 180;
+  } else if (primaryName.startsWith(q) || targetText.startsWith(q)) {
+    score += 150;
+  } else if (targetText.includes(q)) {
+    score += 100;
+  }
 
   return score;
 }
 
 export function matchFlowerKeyword(flower, searchQuery) {
-  const rawWords = (searchQuery || '').trim().toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const rawWords = (searchQuery || '').trim().toLowerCase().split(/[^a-z0-9\u0900-\u0D7F]+/).filter(Boolean);
   return scoreFlower(flower, rawWords, searchQuery, 'mothers') > 0;
 }
 
@@ -140,8 +232,8 @@ export function filterFlowers(searchQuery, mode = 'mothers', database = []) {
     return [];
   }
   
-  const q = searchQuery.trim().toLowerCase();
-  const rawWords = q.split(/[^a-z0-9]+/).filter(w => w.length > 0);
+  const q = searchQuery.trim().toLowerCase().replace(/^['"`’“”\s]+|['"`’“”\s]+$/g, '');
+  const rawWords = q.split(/[^a-z0-9\u0900-\u0D7F]+/).filter(w => w.length > 0);
   if (rawWords.length === 0) return [];
 
   const qWords = getCorrectedQueryWords(rawWords, database, mode);

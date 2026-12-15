@@ -55,14 +55,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16, 
     paddingRight: 80, 
     paddingVertical: 12, 
-    fontSize: 16,
-    fontWeight: '500',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.4)'
+    fontSize: 16, 
+    fontWeight: '500', 
+    borderWidth: 1, 
+    borderColor: 'rgba(255, 255, 255, 0.4)',
+    includeFontPadding: false
   },
   rightActionContainer: { position: 'absolute', right: 4, top: 0, bottom: 0, flexDirection: 'row', alignItems: 'center' },
   actionBtn: { width: 36, height: '100%', justifyContent: 'center', alignItems: 'center' },
-  clearBtnText: { color: '#a0aec0', fontSize: 18, fontWeight: '700' },
+  clearBtnText: { color: '#a0aec0', fontSize: 18, fontWeight: '700', includeFontPadding: false },
   searchBtnRound: { width: 32, height: 32, borderRadius: 16, backgroundColor: '#FFD700', justifyContent: 'center', alignItems: 'center', marginLeft: 4, marginRight: 4 },
-  searchBtnText: { fontSize: 14, color: '#1a202c' }
+  searchBtnText: { fontSize: 14, color: '#1a202c', includeFontPadding: false }
 });

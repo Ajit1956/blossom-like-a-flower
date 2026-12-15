@@ -139,7 +139,7 @@ export function filterCommonAndGenus(
       const found = englishCommonNamesList.find(x => x.name.toLowerCase() === selectedCommonName.toLowerCase());
       if (found && found.flowers && found.flowers.length > 0) return found.flowers;
 
-      const nameMap = englishCommonNames500Ids?.name_to_flower_ids || {};
+      const nameMap = englishCommonNamesIndex?.name_to_flower_ids || {};
       const ids = nameMap[selectedCommonName] || [];
       const refIds = new Set(ids.map(r => String(r).replace(/^0+/, '')));
       return database.filter(f => refIds.has(String(f.id).replace(/^0+/, ''))).sort((a, b) => (a.mothers_name || '').localeCompare(b.mothers_name || ''));
@@ -154,7 +154,38 @@ export function filterCommonAndGenus(
     return [];
   }
 
-  return database.filter(f => 
-    (f.mothers_name || f.spiritual_name || f.common_name || f.name || '').toLowerCase().includes(selectedQuality.toLowerCase())
-  ).sort((a, b) => (a.mothers_name || '').localeCompare(b.mothers_name || ''));
+  const sq = (selectedQuality || '').toLowerCase().trim();
+  return database.filter(f => {
+    const full = (f.mothers_name || f.spiritual_name || f.common_name || f.name || '').toLowerCase();
+    const fid = String(f.id).padStart(3, '0');
+    const fidClean = String(f.id).replace(/^0+/, '');
+
+    if (sq === 'sachidananda') {
+      return full.includes('sachidananda') || full.includes('sachchidananda') || fid === '003' || fidClean === '3';
+    }
+
+    if (sq === 'existence') {
+      if (fid === '600' || fidClean === '600') return false;
+      return full.includes('existence');
+    }
+
+    if (sq === 'ananda') {
+      if (fid === '003' || fidClean === '3') return false;
+      return full.includes('ananda');
+    }
+
+    return full.includes(sq);
+  }).sort((a, b) => {
+    const nameA = (a.mothers_name || a.spiritual_name || a.name || '').trim();
+    const nameB = (b.mothers_name || b.spiritual_name || b.name || '').trim();
+
+    if (sq === 'supramental' || sq === 'spiritual') {
+      const startsWithA = nameA.toLowerCase().startsWith(sq);
+      const startsWithB = nameB.toLowerCase().startsWith(sq);
+      if (startsWithA && !startsWithB) return -1;
+      if (!startsWithA && startsWithB) return 1;
+    }
+
+    return nameA.localeCompare(nameB);
+  });
 }
